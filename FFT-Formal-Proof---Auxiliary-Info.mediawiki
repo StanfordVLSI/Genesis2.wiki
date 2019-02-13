@@ -1,21 +1,3 @@
-
-
-w100px [[ files/Takala_equations.jpg | width = 100px ]]
-
-
-h100px [[ files/Takala_equations.jpg | height = 100px ]]
-
-iw100 <img src="files/Takala_equations.jpg" width="100px" border="1"></img>
-
-def<img src="files/Takala_equations.jpg" width="600px" border="1"></img>
-
-defg <img src="files/Takala_equations.jpg" width="600px" border="1"></img>
-
-[[Image:files/Takala_equations.jpg|600px|border]]
-
-[[files/Takala_equations.jpg]]
-
-
 = Housekeeping/Schedule (or: how/when I'm gonna be done with this) =
 
 Checkoff list:
@@ -59,8 +41,7 @@ http://ieeexplore.ieee.org/xpls/abs_all.jsp?arnumber=1205957&tag=1
 
 http://genesis2.stanford.edu/mediawiki/index.php/File:Takala_equations.jpg
 
-[[files/Takala_equations.jpg | 600px | border]]
-[[files/Takala_equations.jpg]]
+[[ files/Takala_equations.jpg | width = 300px ]]
 
 = TODO/NEXT/CONTINUE FROM HERE ---------------------------- =
 
