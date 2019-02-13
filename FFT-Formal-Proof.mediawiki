@@ -2,7 +2,9 @@
 
 [[#nomenclature-symbols]]
 
-[[#foo]]
+[#foo]
+
+<a href="#foo">foofoo</a>
 
 [[ #foo ]]
 
