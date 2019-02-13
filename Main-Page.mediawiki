@@ -1,9 +1,6 @@
 = What is Genesis2? =
 Genesis2 is a <i>chip generator</i> originally developed at Stanford University.
 
-[[Main Page | test link to main page / self]]
-
-
 == What is a chip generator? ==
 ;In a nutshell...
 :The Chip Generator (CG) is a design system for automatically producing custom application-specific integrated circuits (ASICs).
@@ -12,13 +9,13 @@ Genesis2 is a <i>chip generator</i> originally developed at Stanford University.
 :Because of technology scaling, power dissipation is today’s major performance limiter. Moreover, the traditional way to achieve power efficiency, application-specific designs, is prohibitively expensive. These power and cost issues necessitate rethinking digital design. To reduce design costs, we need to stop building chip instances, and start making chip generators instead. Domain-specific chip generators are templates that codify designer knowledge and design trade-offs to create different application-optimized chips.
 
 ;I really want to understand...
-:Please read &quot;Rethinking Digital Design: Why Design Must Change,&quot; O. Shacham, O. Azizi, M. Wachs, W. Qadeer, Z. Asgar, K. Kelley, J.P. Stevenson, A. Solomatnikov, A. Firoozshahian, B.C. Lee, S. Richardson, M. Horowitz  IEEE Micro, Nov/Dec 2010. ([http://ieeexplore.ieee.org/xpl/articleDetails.jsp?arnumber=5567087 IEEE Explore])
+:Please read "Rethinking Digital Design: Why Design Must Change," O. Shacham, O. Azizi, M. Wachs, W. Qadeer, Z. Asgar, K. Kelley, J.P. Stevenson, A. Solomatnikov, A. Firoozshahian, B.C. Lee, S. Richardson, M. Horowitz  IEEE Micro, Nov/Dec 2010. ([http://ieeexplore.ieee.org/xpl/articleDetails.jsp?arnumber=5567087 IEEE Explore])
 
 = Download and Install Genesis2 =
 
 <!-- To download Genesis2 tar ball, please contact Ofer Shacham [mailto:shacham@stanford.edu email]. -->
 <!-- Genesis2 tar ball should be available by clicking this link:  -->
-<!-- * [http://genesis2.stanford.edu/mediawiki/images/6/60/R11879-bsd.tar.bz2 Genesis2 tar ball &quot;R11879-bsd.tar.bz2&quot;] -->
+<!-- * [http://genesis2.stanford.edu/mediawiki/images/6/60/R11879-bsd.tar.bz2 Genesis2 tar ball "R11879-bsd.tar.bz2"] -->
 
 == Github ==
 
