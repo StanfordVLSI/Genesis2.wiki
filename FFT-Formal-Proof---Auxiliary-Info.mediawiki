@@ -5,11 +5,7 @@ w100px [[ files/Takala_equations.jpg | width = 100px ]]
 
 h100px [[ files/Takala_equations.jpg | height = 100px ]]
 
-[[ files/Takala_equations.jpg | border = 1 ]]
-
-[[ files/Takala_equations.jpg | width = 600px border = 1 ]]
-
-<img src="files/Takala_equations.jpg" width="600px" border="1"></img>
+iw100 <img src="files/Takala_equations.jpg" width="100px" border="1"></img>
 
 def<img src="files/Takala_equations.jpg" width="600px" border="1"></img>
 
