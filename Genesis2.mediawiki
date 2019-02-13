@@ -168,6 +168,7 @@ Close and restart Emacs. Good Luck!
 
 <i>"Vim users unite..."</i> Thanks to James Mao and Glen Gibb, there is now a Genesis2 syntax highlighting mode for Vim. Actually two... To install it:
 # Download [[files/vim-genesis2.tar.bz2]]
+# Download [files/vim-genesis2.tar.bz2 files/vim-genesis2.tar.bz2]
 # Extract the files <pre> tar -xjf vim-genesis2.tar.bz2 -C ./ </pre>
 # Call "make install"
 
