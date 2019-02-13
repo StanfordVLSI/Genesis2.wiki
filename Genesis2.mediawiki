@@ -9,7 +9,7 @@ Put differently, Genesis2 enables not only an easier, standardized method for cr
 
 '''The rest of this page describes Genesis2 and how to use it.'''
 
-Comments are welcome: Ofer Shacham, [[File:ShachamAtStanfordDotEdu.jpg | Ofer Shacham]]
+Comments are welcome: Ofer Shacham, [[files/ShachamAtStanfordDotEdu.jpg | Ofer Shacham]]
 
 = Installing Genesis2 =
 
@@ -76,7 +76,7 @@ Meanwhile, you can access Genesis2 via the public Stanford GUI [http://vlsiweb.s
 = Getting Started With Genesis2 =
 == Setting Your Environment ==
 === Setting Genesis2 Mode for Emacs/Xemacs ===
-If you use ''emacs'' or ''xemacs'' and would like to use genesis2-mode, download [[File:Mmm.tar.bz2|Mmm.tar.bz2 tar file]] and then...
+If you use ''emacs'' or ''xemacs'' and would like to use genesis2-mode, download [[files/Mmm.tar.bz2|Mmm.tar.bz2 tar file]] and then...
 
 # Unpack the mmm files and directory: <pre>tar xjf Mmm.tar.bz2</pre>
 # Install the new code in your .emacs and/or .xemacs/init.el file(s):<pre>./mmm-install.csh</pre>
@@ -167,7 +167,7 @@ Close and restart Emacs. Good Luck!
 === Setting Genesis2 Mode for Vim===
 
 <i>"Vim users unite..."</i> Thanks to James Mao and Glen Gibb, there is now a Genesis2 syntax highlighting mode for Vim. Actually two... To install it:
-# Download [[File:vim-genesis2.tar.bz2]]
+# Download [[files/vim-genesis2.tar.bz2]]
 # Extract the files <pre> tar -xjf vim-genesis2.tar.bz2 -C ./ </pre>
 # Call "make install"
 
@@ -177,11 +177,11 @@ That's it.
 
 For more advanced users, a slightly modified version from Glen (vim-genesis2.tar.gz). It requires three things:
 # The Verilog/SystemVerilog syntax highlighting file in verilog_systemverilog.tar.gz
-## Download [[File:verilog_systemverilog.tar.bz2]]
+## Download [[files/verilog_systemverilog.tar.bz2]]
 ## Extract the files <pre> tar -xjf verilog_systemverilog.tar.bz2 -C ./ </pre>
 # A recent version of the vim-perl syntax highlighting available from: https://github.com/vim-perl/vim-perl
 # The new genesis2 mode
-## Download [[File:vim-genesis2-v2.tar.bz2]]
+## Download [[files/vim-genesis2-v2.tar.bz2]]
 ## Extract the files <pre> tar -xjf vim-genesis2-v2.tar.bz2 -C ./ </pre>
 This version changes the highlighting of //; and `, and with the latest vim-perl file it improves the highlighting of Perl code slightly.
 
