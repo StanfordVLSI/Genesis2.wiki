@@ -1,6 +1,6 @@
 [[files/Many_iterative_wallace_trees.zip]]
 
-[[files/Ofer_Shacham.jpg]]
+[[files/Shacham_email.jpg]]
 
 
 == Small Design Examples ==
