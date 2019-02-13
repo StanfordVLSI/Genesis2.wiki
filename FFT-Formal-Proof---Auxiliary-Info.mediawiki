@@ -1,4 +1,8 @@
 abc
+
+[[ files/Takala_equations.jpg | height = 100px ]]
+
+
 <img src="files/Takala_equations.jpg" width="600px" border="1"></img>
 
 def<img src="files/Takala_equations.jpg" width="600px" border="1"></img>
