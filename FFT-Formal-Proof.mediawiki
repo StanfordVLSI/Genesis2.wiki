@@ -4,6 +4,8 @@
 
 [[#foo]]
 
+[[ #foo ]]
+
 = foo =
 
 = DO NOT READ THIS PAPER!!! =
