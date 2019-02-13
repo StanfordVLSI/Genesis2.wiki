@@ -140,8 +140,8 @@ The easiest way to add a new design is by way of the GUI's own
 "choosedesign" feature (see screenshots below).  Or, just use
 your favorite text editor to edit the design list directly.
 
-[[File:Add-GUI-Design.jpg|600px]]
-<!-- [[File:Add-GUI-Design.jpg|right|thumbnail]] -->
+<!-- [[File:Add-GUI-Design.jpg|600px]] -->
+[[files/Add-GUI-Design.jpg | width = 600px]]
 
 I THINK the GUI is supposed to create everything it needs for the new
 design all on its own.  In case it doesn't, however, you might want to
