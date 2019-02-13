@@ -1,3 +1,8 @@
+[[files/Many_iterative_wallace_trees.zip]]
+
+[[files/Ofer_Shacham.jpg]]
+
+
 == Small Design Examples ==
 
 For each example, a zip file is provided. To extract use:
