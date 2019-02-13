@@ -1,9 +1,3 @@
-[#foo][#foo]
-
-<a href="#foo">foofoo</a>
-
-= foo =
-
 = DO NOT READ THIS PAPER!!! =
 
 I mean, sure, you can read it if you want to, but it's pretty awful.  All the information is there, but it's just not arranged very well (IMO as the author).  I'm starting all over with a second attempt here:
@@ -23,7 +17,7 @@ Cooley-Tukey algorithm <b>[ref]</b>, e.g. for ''D''=8 datapoints and
 one butterfly unit, as shown in Figure 1.  (Note: for your
 convenience, symbols and conventions used in the ensuing discussion
 are elaborated in the 
-[[#nomenclature-symbols | ''Nomenclature'' section]] 
+<a href="#nomenclature-symbols>''Nomenclature'' section</a>
 at the end of the paper).
 
 <center>
