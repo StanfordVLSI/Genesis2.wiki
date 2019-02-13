@@ -37,7 +37,7 @@
 * <b>"Chip multiprocessor generator: automatic generation of custom and heterogeneous compute platforms,"</b> O. Shacham. PhD Thesis, Stanford University 2011 ([http://purl.stanford.edu/wv793rg3775 Stanford Digital Repository])
 
 
-* <b>"Generating/Programming/Validating the Uncore,"</b> M. Wachs. C2S2 Annual Review Presentation 2010 ([https://github.com/StanfordVLSI/Genesis2/wiki/2010c2s2_slides_Wachs.pdf Slides in pdf format])
+* <b>"Generating/Programming/Validating the Uncore,"</b> M. Wachs. C2S2 Annual Review Presentation 2010 ([https://github.com/StanfordVLSI/Genesis2/wiki/files/2010c2s2_slides_Wachs.pdf Slides in pdf format])
 
 
 * <b>"Rethinking Digital Design: Why Design Must Change,"</b> O. Shacham, O. Azizi, M. Wachs, W. Qadeer, Z. Asgar, K. Kelley, J.P. Stevenson, A. Solomatnikov, A. Firoozshahian, B.C. Lee, S. Richardson, M. Horowitz.  IEEE Micro, Nov/Dec 2010. ([http://ieeexplore.ieee.org/xpls/abs_all.jsp?arnumber=5567087| IEEE Explore] or [http://www.computer.org/portal/web/computingnow/0211/whatsnew/micro| IEEE Computer Society])
