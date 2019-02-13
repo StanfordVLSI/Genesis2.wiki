@@ -1,6 +1,9 @@
 = What is Genesis2? =
 Genesis2 is a &lt;i&gt;chip generator&lt;/i&gt; originally developed at Stanford University.
 
+[[Main Page | test link to main page / self]]
+
+
 == What is a chip generator? ==
 ;In a nutshell...
 :The Chip Generator (CG) is a design system for automatically producing custom application-specific integrated circuits (ASICs).
