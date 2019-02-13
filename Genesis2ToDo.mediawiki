@@ -1,7 +1,7 @@
 = Genesis2 To Do List =
 This page purpose is to serve as my own memory of things that people point out as needed to improve the user experience with Genesis2. 
 
-Please, if you add an item to the list, make sure to also back it up with an email to Ofer Shacham [[File:ShachamAtStanfordDotEdu.jpg | Ofer Shacham]] or Steve Richardson [[File:SteveAtStanfordDotEdu.jpg | Steve Richardson]]!
+Please, if you add an item to the list, make sure to also back it up with an email to Ofer Shacham [[files/ShachamAtStanfordDotEdu.jpg | Ofer Shacham]] or Steve Richardson [[files/SteveAtStanfordDotEdu.jpg | Steve Richardson]]!
 
 == Genesis2 Engine ==
 * Improve debug statements: make the perl debug line number correspond to the .vp file instead of the .pm file.
