@@ -17,7 +17,7 @@ Cooley-Tukey algorithm <b>[ref]</b>, e.g. for ''D''=8 datapoints and
 one butterfly unit, as shown in Figure 1.  (Note: for your
 convenience, symbols and conventions used in the ensuing discussion
 are elaborated in the 
-[[#nomenclature-symbols''Nomenclature'' section]] 
+[[#nomenclature-symbols | ''Nomenclature'' section]] 
 at the end of the paper).
 
 <center>
