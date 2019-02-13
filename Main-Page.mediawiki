@@ -2,9 +2,12 @@
 Genesis2 is a <i>chip generator</i> originally developed at Stanford University.
 
 [[File:Shacham_email.jpg | Ofer Shacham]]
+
 [[File:wiki_files/Shacham_email.jpg | Ofer Shacham]]
+
 [[https://raw.githubusercontent.com/wiki/StanfordVLSI/Genesis2/wiki_files/Shacham_email.jpg | foo]]
 
+[[wiki_files/Shacham_email.jpg | foo]]
 
 == What is a chip generator? ==
 ;In a nutshell...
