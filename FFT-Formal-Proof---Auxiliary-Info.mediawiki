@@ -1,0 +1,590 @@
+= Housekeeping/Schedule (or: how/when I'm gonna be done with this) =
+
+Checkoff list:
+
+   Target     Actual
+   Finish     Finish    Task
+  ---------  ---------  ----------------------------------------------
+  Tue 11/19  Tue 11/19  Move the old stuff to an auxiliary page. DONE!
+  ...
+  Tue 11/19  Tue 11/19  Clean up the outline, figure out where to put
+                        the "nomenclature" section (see below)
+  ...
+  Tue 11/19  xxx xx/xx  Build a timeline for what gets done when, 
+                        working like twelve hours a week or whatever.
+  ...
+  Tue 11/19  Tue 11/19  Start on nomenclature section: what is N, n, N_B etc. 
+  ...
+  Thu 11/19  Tue 11/19  Finish nomenclature section: what is N, n, N_B etc. 
+  ...
+  Thu 11/19  xxx xx/xx  Continue with the proof, in order of sections not finished
+  ...
+  TBD List of sections, including when each one will be done
+  ...
+  xxx xx/xx  xxx xx/xx  Section 5
+  xxx xx/xx  xxx xx/xx    5.1 The equation so far
+  xxx xx/xx  xxx xx/xx    5.2 Boundary condition, odd number of bits
+  xxx xx/xx  xxx xx/xx    5.3 Boundary condition, even number of bits
+  xxx xx/xx  xxx xx/xx    5.4 Final equation for r==2 and B==1
+  xxx xx/xx  xxx xx/xx    Final polish of section 5
+  ...
+  xxx xx/xx  xxx xx/xx  Section 6
+  xxx xx/xx  xxx xx/xx    6.1 Extension to more than one butterfly unit (B > 1).
+  xxx xx/xx  xxx xx/xx    6.2 Extension to radix r > 2.
+  xxx xx/xx  xxx xx/xx    6.3 Extension to longer pipelines.
+
+= Takala equation and paper =
+
+http://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=1205957
+
+http://ieeexplore.ieee.org/xpls/abs_all.jsp?arnumber=1205957&tag=1
+
+http://genesis2.stanford.edu/mediawiki/index.php/File:Takala_equations.jpg
+
+[[File:Takala_equations.jpg|600px|border]]
+
+= TODO/NEXT/CONTINUE FROM HERE ---------------------------- =
+
+=== SCRUBBED TO HERE MAYBE ===
+
+= Notes - bank num encoding table =
+
+{|
+! &nbsp;&nbsp;Bank num ''m'' &nbsp;&nbsp;
+! align="center" | Bits ''m''<sub>''n''+1</sub>''m''<sub>''n''</sub>''m''<sub>''n''-1</sub>...''m''<sub>0</sub>
+|-
+| align="center" | <b>m0</b>         || ''m''<sub>''n''+1</sub>''m''<sub>''n''</sub>''m''<sub>''n''-1</sub>...''m''<sub>0</sub> &nbsp;&nbsp; = &nbsp;&nbsp; 00...00<sub>2</sub> &nbsp;&nbsp; = &nbsp;&nbsp; 0
+|-
+| align="center" | <b>m1</b>         || ''m''<sub>''n''+1</sub>''m''<sub>''n''</sub>''m''<sub>''n''-1</sub>...''m''<sub>1</sub> &nbsp;&nbsp; = &nbsp;&nbsp; 00...01<sub>2</sub> &nbsp;&nbsp; = &nbsp;&nbsp; 1
+|-
+| align="center" | &darr;            || &darr;
+|-
+| align="center" | <b>m''n''</b>     || ''m''<sub>''n''+1</sub>''m''<sub>''n''</sub>''m''<sub>''n''-1</sub>...''m''<sub>0</sub> &nbsp;&nbsp; = &nbsp;&nbsp; 11...10<sub>2</sub> &nbsp;&nbsp; = &nbsp;&nbsp; 4''B''-2
+|-
+| align="center" | <b>m(''n''+1)</b> || ''m''<sub>''n''+1</sub>''m''<sub>''n''</sub>''m''<sub>''n''-1</sub>...''m''<sub>0</sub> &nbsp;&nbsp; = &nbsp;&nbsp; 11...11<sub>2</sub> &nbsp;&nbsp; = &nbsp;&nbsp; 4''B''-1
+|}
+
+
+
+* bank m0: ''m''<sub>''n''+1</sub>''m''<sub>''n''</sub>''m''<sub>''n''-1</sub>...''m''<sub>0</sub> = 00...00<sub>2</sub>
+* bank m1: ''m''<sub>''n''+1</sub>''m''<sub>''n''</sub>''m''<sub>''n''-1</sub>...''m''<sub>1</sub> = 00...01<sub>2</sub>
+* ...
+* bank m''n'': ''m''<sub>''n''+1</sub>''m''<sub>''n''</sub>''m''<sub>''n''-1</sub>...''m''<sub>0</sub> = 11...10<sub>2</sub>
+* bank m(''n''+1): ''m''<sub>''n''+1</sub>''m''<sub>''n''</sub>''m''<sub>''n''-1</sub>...''m''<sub>0</sub> = 11...11<sub>2</sub>
+
+
+
+OLD
+* ''m''<sub>''n''+1</sub>''m''<sub>''n''</sub>''m''<sub>''n''-1</sub>...''m''<sub>0</sub>={(00...00<sub>2</sub>),(00...01<sub>2</sub>), ... (11...10<sub>2</sub>),(11...11<sub>2</sub>)} i.e. 
+* m0=00..00<sub>2</sub>, m1=00..01<sub>2</sub>, m''n''=11..10<sub>2</sub> and m(''n''+1)=11..11<sub>2</sub>.
+
+= The Proof (old) =
+
+<big>'''''Note this part of the proof is old and possibly unnecessary; all the key information is in the section currently labeled "The Problem," above.'''''</big>
+
+Here is an algorithm for an FFT schedule free of interstage memory access conflicts along with an embedded formal proof of correctness.  
+The proof is developed for an FFT implemented as a single time-sliced and pipelined radix-2 butterfly unit, e.g. one radix-two butterfly transforming eight datapoints.  The proof will later be extended to cover any power-of-2 number of butterfly units at any power-of-2 radix, e.g. four radix-four butterflies transforming 1024 datapoints.  
+
+The initial proof posits an FFT based on the 
+<b>Cooley-Tukey [verify] </b>
+algorithm, implemented as a single radix-2 butterfly.  The butterfly unit repeatedly reads two input operands, calculates two results, then writes the results back to memory, repeating with new input operands until the FFT operation is complete.
+The butterfly unit is pipelined such that in continuous operation, the read of two new operands happens at the same time as the writeback of the two previous results.  
+<b>[maybe include pipeline diagram here]</b>
+This obviously requires a minimum of four memory accesses per cycle, using say a single four-ported memory bank, two dual-ported memory banks, or four independent single-ported memory banks.  Our schedule targets the most efficient of these choices, four independent banks of single-ported memory.
+
+Given the constraints outlined above, our schedule must place operands in memory and schedule the operand accesses such that any given group of four operands (two reads plus two writes) reside in four separate memory banks.  As an example, consider the FFT schedule in 
+<b>Fig. 1 below,</b>
+for N=8 datapoints.  When implemented as a single time-sliced butterfly unit, the memory accesses occur as shown in Fig 2.  For simplicity we assume that datapoint dp0 resides at memory location m0, dp1 at m1 and so on.
+
+<b>Fig. 1 goes here: std butterfly network for eight datapoints</b>
+
+<b>Fig. 2: stretched-out version of Fig. 1 I guess</b>
+
+In cycle 0 of Fig. 1, the butterfly unit accesses datapoints from memory locations m0 and m1.  In cycle 1, the butterfly unit writes its results back to m0 and m1 and reads new datapoints from m2 and m3.  For this to happen without a stall, m0, m1, m2 and m3 must all reside in separate memory banks.  Working through the entire diagram, we find the following nine groups of memory locations such that, during some cycle of execution, each memory location within the group gets accessed at the same time as each of the other three members of the group, and thus all four must live in separate banks for conflict-free operation.
+
+ {m0,m1,m2,m3} {m2,m3,m4,m5} {m4,m5,m6,m7}
+ {m0,m2,m4,m6} {m4,m6,m1,m5} {m1,m5,m3,m7}
+ {m0,m4,m1,m5} {m1,m5,m2,m6} {m2,m6,m3,m7}
+
+So, for example, locations m0, m1, m2 and m3 can live in banks b0, b1, b2 and b3 respectively, thus satisfying the separateness requirements for group 1.  In group 2, locations m2 and m3 have already been assigned to b2 and b3, and thus m4 and m5 must be assigned to b0 and b1.  If we follow this through to group 3, we find that m6 and m7 have to reside in banks b2 and b3.  By the time we get to group 4, we've already assigned m0, m2, m4 and m6 to b0, b2, b0 and b2, which is a problem because this causes collisions in both banks b0 and b2.
+
+Finding the correct assignment, such that no collisions occur in any of the nine groups, is a very hard problem that may not be solvable for all values of N, much less for our little example where N=8.  However, we can change the rules slightly.  Note that the operations within a given FFT stage can occur in any order and still yield correct results.  Thus in place of the hard-to-schedule network of Fig. 2 we could substitute a different ordering, such as that given by Fig. 3.
+
+<b>Fig. 3: tractable reordered schedule</b>
+
+Now the groups that must reside in separate banks are as follows:
+
+ m0 m1 m2 m3    m2 m3 m5 m4    m5 m4 m7 m6
+ m0 m2 m4 m6    m4 m6 m5 m1    m5 m1 m7 m3
+ m0 m4 m7 m3    m7 m3 m5 m1    m5 m1 m2 m6
+
+
+Given this schedule, we can achieve our goal by placing datapoints m0 and m5 in bank b0, m1 and m4 in bank b1, m2 and m7 in bank b2, and m3 and m6 in bank b3:
+
+<b>[Below, replace A, B, C and D with b0, b1, b2 and b3 respectively maybe]</b>
+
+<pre>
+  A  B  C  D     C  D  A  B     A  B  C  D
+ m0 m1 m2 m3    m2 m3 m5 m4    m5 m4 m7 m6
+
+  A  C  B  D     B  D  A  C     A  C  B  D
+ m0 m2 m4 m6    m4 m6 m5 m1    m5 m1 m7 m3
+
+  A  B  C  D     C  D  A  B     A  B  C  D
+ m0 m4 m7 m3    m7 m3 m5 m1    m5 m1 m2 m6
+</pre>
+
+<b>[maybe this (above) is gonna work better graphically...???]</b>
+
+The remainder of this proof will show how to deterministically achieve a schedule and a mapping for similar conflict-free operation
+given any number of datapoints N=2^i, where i is any integer greater than 2 (cases for i <= 2 are trivial and obvious).
+
+=Sketching out the remainder of the proof=
+
+The Cooley-Tukey algorithm '''[check]''' for sixteen datapoints yields the following schedule:
+
+  stage 0:  0 1 2 3  4 5 6 7  8 9 a b  c d e f
+  stage 1:  0 2 4 6  8 a c e  1 3 5 7  9 b d f
+  stage 2:  0 4 8 c  1 5 9 d  2 6 a e  3 7 b f
+  stage 3:  0 8 1 9  2 a 3 b  4 c 5 d  6 e 7 f
+
+If we write these operands in binary form it looks something like this:
+
+<pre>
+  stage 0    stage 1    stage 2    stage 3
+  -------    -------    -------    -------    
+  0 0 0 0    0 0 0 0    0 0 0 0    0 0 0 0
+  0 0 0 1    0 0 1 0    0 1 0 0    1 0 0 0
+  0 0 1 0    0 1 0 0    1 0 0 0    0 0 0 1
+  0 0 1 1    0 1 1 0    1 1 0 0    1 0 0 1
+
+  0 1 0 0    1 0 0 0    0 0 0 1    0 0 1 0
+  0 1 0 1    1 0 1 0    0 1 0 1    1 0 1 0
+  0 1 1 0    1 1 0 0    1 0 0 1    0 0 1 1
+  0 1 1 1    1 1 1 0    1 1 0 1    1 0 1 1
+
+  1 0 0 0    0 0 0 1    0 0 1 0    0 1 0 0
+  1 0 0 1    0 0 1 1    0 1 1 0    1 1 0 0
+  1 0 1 0    0 1 0 1    1 0 1 0    0 1 0 1
+  1 0 1 1    0 1 1 1    1 1 1 0    1 1 0 1
+
+  1 1 0 0    1 0 0 1    0 0 1 1    0 1 1 0
+  1 1 0 1    1 0 1 1    0 1 1 1    1 1 1 0
+  1 1 1 0    1 1 0 1    1 0 1 1    0 1 1 1
+  1 1 1 1    1 1 1 1    1 1 1 1    1 1 1 1
+</pre>
+
+Note that, in any given group of four within any given stage, only two bits toggle while the remaining bits stay the same.  For the purposes of this discussion, we'll number the bits 0 to 3, right to left, where bit 0 is the least significant bit (LSB) and bit 3 is the most significant bit (MSB).  
+
+In stage 0, bits 0 and 1 toggle while bits 2 and 3 stay at 00 (in the first group of four), then 01 (in the second group), then 10 and then 11.
+
+In stage 1 it is bits 1 and 2 that toggle while bits 3 and 0 remain constant within each group of four.
+
+In general, for stage ''s,'' bits ''s+1'' and ''s'' within any group of four will count 00,01,10,11 while the remaining bits ''s-1,'' ''s-2,'' ... increment only at group-of-four boundaries, where ''s-i'' wraps back to the MSB if ''s-i'' is less than 0.  More precisely, given ''S'' stages [0..(S-1]], then within each group of four in stage ''s,'' bits 
+
+&nbsp;&nbsp;&nbsp;&nbsp;
+''b<sub>[(s+1) mod S]</sub>''
+''b<sub>s</sub>''
+
+count (00,01,10,11) while the remaining bits
+
+&nbsp;&nbsp;&nbsp;&nbsp; 
+''b<sub>[(s+S) mod S]</sub>''
+''b<sub>[(s+(S-1)) mod S]</sub>''
+''b<sub>[(s+(S-2)) mod S]</sub>''
+...
+''b<sub>[(s+2) mod S]</sub>''
+
+increment (0,1,10,11,100,101...) at each group-of-four boundary.
+
+Our example illustrates this for ''N''=16 datapoints, but the principle holds for any arbitrarily large number of datapoints.  Bits ''s+1'' and ''s'' count 00 to 11 while the remaining bits increment at the end of each group of four, counting up e.g. if N=1024 then the second group-of-four in stage 2 would be 0000001(00)0, 0000001(01)0, 0000001(10)0, 0000001(11)0.
+
+Note that things get a little "funny" in the final stage of execution, when we run out of bits.  In our example, at stage 3, it is not bits 3 and 4 that count up from 00 to 11 in each group of four (bit 4 doesn't exist); it is bits 3 and 0.  That is, the toggling pair has wrapped back around to the beginning of the word.  Things get even "funnier" when there is an odd number of bits, we'll talk about this later.
+
+We're going to use the property we've just discovered to produce a conflict-free schedule.  In particular, we're going to make sure that 1) within each group of four, the four operands will map to the four separate banks b0, b1, b2 and b3 in some order.  And then 2) we're going to reorder the operations within each group of four such that bank accesses are strictly ordered within the group, namely b0 then b1 then b2 then b3 for even-numbered stages and b0 then b2 then b1 then b3 for odd-numbered stages(!)
+
+== extending to nbutts > 1 ==
+
+Note that in any group of EIGHT operands, bits (s, s+1, s+2) count 000,001,010,011,100,101,110,111 while the remaining bits stay the same.  Similarly for groups of 16, 32, 64, etc. etc.  This allows us to extend our earlier proof in the following way...
+
+== extending to radix > 2 ==
+
+Note that the formulation for a radix-four schedule is similar to that for two radix-2 butterflies operating in parallel.  This is the basis for an obvious extension to any power-of-two radix greater than two etc. etc.
+
+= Trash =
+
+== trash 1/27/2014 ==
+
+Yes it is because within any given group of four, the order of operations is unimportant; also the order of pairs within a given operation is unimportant.  In other words, looking again at the last four operands in Stage 1 of our example above, the given order is (d1,d3)(d5,d7) but all EIGHT of the following possible sequences are equally valid:
+
+* (d1,d3)(d5,d7); &nbsp;&nbsp; (d1,d3)(d7,d5); &nbsp;&nbsp; (d3,d1)(d5,d7); &nbsp;&nbsp; (d3,d1)(d7,d5);
+* (d5,d7)(d1,d3); &nbsp;&nbsp; (d5,d7)(d3,d1); &nbsp;&nbsp; (d7,d5)(d1,d3); &nbsp;&nbsp; (d7,d5)(d3,d1).
+
+Further suppose that, when stage number ''s'' is even and when P<sub>od</sub> is about to count (1,1,0,0), we change ''d''<sub>''s''+1</sub> (a component of P<sub>od</sub>, because we know ''s+1'' is odd) such that it counts (1,1,0,0) instead of (0,0,1,1).  (In our example sequence (d1,d3,d5,d7) we would not need to make this change, because P<sub>od</sub> already counts the way we want it to.)  
+Is it okay to change the sequence like this?
+Yes it is because this is a valid reordering, as discussed above.  And now P<sub>od</sub> for the new ordering counts (0,0,1,1) instead of the original (1,1,0,0).
+
+When the stage number is odd, we know that d<sub>s</sub> is an odd bit and
+thus it is P<sub>od</sub> that will be either (0,1,0,1) or (1,0,1,0) while P<sub>ev</sub> is (0,0,1,1) or (1,1,0,0). 
+Bank number P<sub>od</sub>P<sub>ev</sub> for a quad will thus be one of:  
+(00,10,01,11); 
+(01,11,00,10); 
+(10,00,11,01); or 
+(11,01,10,00).
+
+Now let's conspire to make the memory banks count consistently (m0,m1,m2,m3, m0,m1,m2,m3,...) for even-numbered stages.  For this to happen, 
+Pev will need to consistently count (0,1,0,1,    0,1,0,1,    ...) and
+Pod will need to consistently count (0,0,1,1,    0,0,1,1,    ...) such that memory bank number
+PodPev will count (00,01,10,11,   00,01,10,11,   ...)
+
+If, however, we replace b(s) with P<sub>ev</sub> then we know that '''P<sub>ev</sub> will always count (0,1,0,1)''' (why?)
+
+in particular if po/pe==00 then the bank order will be (00,01,10,11);
+if pope==01 the order will be (01,00,11,10);
+if pope==10 the order will be (10,11,00,01); and
+if pope==11 the order will be (11,10,01,00).
+
+IF WE REPLACE BS+1/BS WITH POPE WE ALWAYS GET THE ORDER (00,01,10,11) (WHY?)
+
+Note that IN ALL CASES within any group of four, the operands map one each to the four separate banks 00, 01, 10 and 11 in some order.
+
+== trash ==
+
+  A  B  C  D
+ m0 m1 m2 m3
+ m5 m4 m7 m6
+ m0 m2 m4 m6
+ m5 m1 m7 m3
+ m0 m4 m7 m3
+ m5 m1 m2 m6
+
+
+-----
+INSIGHT NUMBER TWO:  Within any given group of four, the order of operations is unimportant; also the order of pairs within a given operation is unimportant.  In other words, looking again at the last four operands in stage 1 or our example, the given order is (d1,d3)(d5,d7) but all EIGHT of the following possible sequences are equally valid:
+
+ * (d1,d3)(d5,d7)  (d1,d3)(d7,d5)  (d3,d1)(d5,d7)  (d3,d1)(d7,d5)
+ * (d5,d7)(d1,d3)  (d5,d7)(d3,d1)  (d7,d5)(d1,d3)  (d7,d5)(d3,d1)
+
+<!--
+(d1,d3)(d5,d7);&nbsp;&nbsp;&nbsp;&nbsp;
+(d1,d3)(d7,d5);&nbsp;&nbsp;&nbsp;&nbsp;
+(d3,d1)(d5,d7);&nbsp;&nbsp;&nbsp;&nbsp;
+(d3,d1)(d7,d5)
+
+(d5,d7)(d1,d3);&nbsp;&nbsp;&nbsp;&nbsp;
+(d5,d7)(d3,d1);&nbsp;&nbsp;&nbsp;&nbsp;
+(d7,d5)(d1,d3);&nbsp;&nbsp;&nbsp;&nbsp;
+(d7,d5)(d3,d1)
+-->
+
+When we change the order of operands, we change the order of bank numbers being accessed; in particular, because stage 1 is odd, our eight reorderings correspond to the following eight possible bank sequences:
+
+ * (01,11)(00,10)  (01,11)(10,00)  (11,01)(00,10)  (11,01)(10,00)
+ * (00,10)(01,11)  (00,10)(11,01)  (10,00)(01,11)  (10,00)(11,01)
+
+<!--
+(01,11)(00,10);&nbsp;&nbsp;&nbsp;&nbsp;
+(01,11)(10,00);&nbsp;&nbsp;&nbsp;&nbsp;
+(11,01)(00,10);&nbsp;&nbsp;&nbsp;&nbsp;
+(11,01)(10,00)
+
+(00,10)(01,11);&nbsp;&nbsp;&nbsp;&nbsp;
+(00,10)(11,01);&nbsp;&nbsp;&nbsp;&nbsp;
+(10,00)(01,11);&nbsp;&nbsp;&nbsp;&nbsp;
+(10,00)(11,01)
+-->
+
+
+
+IN PARTICULAR IF WE REPLACE THE TOGGLING BITS B(S+1),B(S) WITH THEIR PARITAL EQUIVALENTS P(S+1)P(S) WE ALWAYS GET A GROUP-OF-FOUR BANK ORDER (00,01,10,11) FOR THE EVEN STAGES AND (00,10,01,11) FOR THE ODD STAGES (IS THIS TRUE!!??)
+
+
+
+In the general case, there are only four cases possible for the non-toggling bits, based on the parity of the even-numbered bits p(e) vs. the odd-numbered bits p(o).  The four cases are p(o)p(e) = 00, 01, 10 and 11 respectively.  We will assign banks to operands such that banknum = f(Po,Pe) where Po is the parity of ALL odd bits and Pe is the parity of ALL even bits.  This means that any given sequential block of four operands will map to four separate banks.  In our example,
+* p(o) = parity(b<sub>3</sub>) = parity(0) = 0 and
+* p(e) = parity(b<sub>4</sub>b<sub>0</sub> = parity(01) = 1
+
+
+
+Next we will come up with four formulas to handle the four cases
+
+  (po,pe)(b(s+1)b(s)) = 00(00,01,10,11) 01(00,01,10,11) 10(00,01,10,11) and 11(00,01,10,11)
+
+respectively, such that in each case the banknum counts (00,01,10,11) when s is even and consequently will count (00,10,01,11) when s is odd.
+
+In our example (d1,d3,d5,d7) it is bits 1 and 2 that count while the remaining bit b0 is always 1.  For this group, then, po is 0 (the empty set, actually) and pe is 1.  Solving for group (d1,d3,d5,d7) solves for all groups such that s is odd, po is 0 and p1 is 1, such as
+
+  (d1,d3,d5,d7) (d25,d28,d30,d32) (41,d43,d45,d47)
+  (d1,d9,d17,d25) (d2,d10,d18,d26) (d7,d15,d23,d31)
+   etc.
+
+<b>[maybe go for a simpler example above?]</b>
+
+
+== Trash: clean example table ==
+
+{| class="wikitable"
+|+ '''An example table'''
+|-
+! &nbsp;&nbsp; Datapoint                   &nbsp;&nbsp;
+! &nbsp;&nbsp; Address (binary)            &nbsp;&nbsp;
+! &nbsp;&nbsp; P<sub>1</sub>,P<sub>0</sub> &nbsp;&nbsp;
+! &nbsp;&nbsp; bank                        &nbsp;&nbsp;
+|-
+| align="center" | d00<br>d01<br>d02<br>d03 || align="center" | 0 0 0 0<br>0 0 0 1<br>0 0 1 0<br>0 0 1 1 || align="center" | 0,0<br>0,1<br>1,0<br>1,1 || align="center" | m0<br>m1<br>m2<br>m3
+|-
+| align="center" | d04<br>d05<br>d06<br>d07 || align="center" | 0 1 0 0<br>0 1 0 1<br>0 1 1 0<br>0 1 1 1 || align="center" | 0,1<br>0,0<br>1,1<br>1,0 || align="center" | m1<br>m0<br>m3<br>m2
+|-
+| align="center" | d08<br>d09<br>d10<br>d11 || align="center" | 1 0 0 0<br>1 0 0 1<br>1 0 1 0<br>1 0 1 1 || align="center" | 1,1<br>1,0<br>0,1<br>0,0 || align="center" | m3<br>m2<br>m1<br>m0
+|-
+| align="center" | d12<br>d13<br>d14<br>d15 || align="center" | 1 1 0 0<br>1 1 0 1<br>1 1 1 0<br>1 1 1 1 || align="center" | 1,0<br>1,1<br>0,0<br>0,1 || align="center" | m2<br>m3<br>m0<br>m1
+|}
+
+== Trash: non-adjacent toggle bits table ==
+
+{| style="text-align:center; margin: 1em auto 1em auto"
+|-
+! colspan=3 | <small><=== ''(Stages 0, 1, 2, same as before)'' ===></small>
+! ''(new)''
+|-
+! width="80" | <small>Stage 0</small> 
+! width="80" | <small>Stage 1</small> 
+! width="80" | <small>Stage 2</small> 
+! width="100" | Stage 3 
+|-
+|  <hr> ||  <hr> || <hr> || <hr>
+|-
+| <small>d0=00<u>'''00'''</u></small> || <small>d0=0<u>'''00'''</u>0</small> || <small>d0=<u>'''00'''</u>00</small> || d0=<u>'''0'''</u>00<u>'''0'''</u>
+|-
+| <small>d1=00<u>'''01'''</u></small> || <small>d2=0<u>'''01'''</u>0</small> || <small>d2=<u>'''01'''</u>00</small> || d4=<u>'''1'''</u>00<u>'''0'''</u>
+|-
+| <small>d2=00<u>'''10'''</u></small> || <small>d4=0<u>'''10'''</u>0</small> || <small>d4=<u>'''10'''</u>00</small> || d1=<u>'''0'''</u>00<u>'''1'''</u>
+|-
+| <small>d3=00<u>'''11'''</u></small> || <small>d6=0<u>'''11'''</u>0</small> || <small>d6=<u>'''11'''</u>00</small> || d5=<u>'''1'''</u>00<u>'''1'''</u>
+|-
+|  <hr> ||  <hr> || <hr> || <hr>
+|-
+| <small>d4=01<u>'''00'''</u></small> || <small>d1=0<u>'''00'''</u>1</small> || <small>d1=<u>'''00'''</u>01</small> || d2=<u>'''0'''</u>01<u>'''0'''</u>
+|-
+| <small>d5=01<u>'''01'''</u></small> || <small>d3=0<u>'''01'''</u>1</small> || <small>d3=<u>'''01'''</u>01</small> || d6=<u>'''1'''</u>01<u>'''0'''</u>
+|-
+| <small>d6=01<u>'''10'''</u></small> || <small>d5=0<u>'''10'''</u>1</small> || <small>d5=<u>'''10'''</u>01</small> || d3=<u>'''0'''</u>01<u>'''1'''</u>
+|-
+| <small>d7=01<u>'''11'''</u></small> || <small>d7=0<u>'''11'''</u>1</small> || <small>d7=<u>'''11'''</u>01</small> || d7=<u>'''1'''</u>01<u>'''1'''</u>
+|-
+|  <hr> ||  <hr> || <hr> || <hr>
+|-
+|  ... ||  ... ||  ... ||  ...
+|-
+| <small>d7=11<u>'''10'''</u></small> || <small>d7=1<u>'''10'''</u>1</small> || <small>d7=<u>'''10'''</u>11</small> || d7=<u>'''0'''</u>11<u>'''1'''</u>
+|-
+| <small>d7=11<u>'''11'''</u></small> || <small>d7=1<u>'''11'''</u>1</small> || <small>d7=<u>'''11'''</u>11</small> || d7=<u>'''1'''</u>11<u>'''1'''</u>
+|}
+
+== Trash: Algorithm 1: One radix-2 butterfly <i>(R==2 and B==1)</i> and even number of address bits ==
+
+Given
+*  a transform with ''N'' datapoints such that ''N'' is a power of two and ''N''&nbsp;&ge;&nbsp;16; and
+* an even number of stages ''S'', that is, ''S''=log<sub>2</sub>(''N'') is an even number where ''N'' is the number of datapoints to be transformed (note that the number of address bits is also equal to ''S'').
+
+For the algorithm to work correctly for one butterfly (''B''=1), we should have four memory banks (''M''=4) numbered 00<sub>2</sub> to 11<sub>2</sub> i.e. ''m''<sub>1</sub>''m''<sub>0</sub>={00<sub>2</sub>,01<sub>2</sub>,10<sub>2</sub>,11<sub>2</sub>} i.e. m0=00<sub>2</sub>, m1=01<sub>2</sub>, m2=10<sub>2</sub> and m3=11<sub>2</sub>.
+
+The following equation(s) transform a given stage's datapoint sequence
+: (''dp''<sub>(''N''-1)</sub> ''dp''<sub>(''N''-2)</sub>...''dp''<sub>1</sub>,''dp''<sub>0</sub>) 
+into an equivalent sequence
+: (<i>dp</i>'<sub>(''N''-1)</sub> <i>dp</i>'<sub>(''N''-2)</sub>...<i>dp</i>'<sub>1</sub>,<i>dp</i>'<sub>0</sub>)
+such that each datapoint <i>dp</i>'<sub>''i''</sub> maps to a memory bank ''mb''<sub>''i''</sub> where the corresponding memory bank sequence
+: (<i>mb</i>'<sub>(''N''-1)</sub> <i>mb</i>'<sub>(''N''-2)</sub>...<i>mb</i>'<sub>0</sub>,<i>mb</i>'<sub>1</sub>)
+is the repeating series
+: (m0,m1,m2,m3,    m0,m1,m2,m3 ... m0,m1,m2,m3),
+where m0 = memory bank 00<sub>2</sub>, m1 = memory bank 01<sub>2</sub>, m2 = memory bank 10<sub>2</sub> and m3 = memory bank 11<sub>2</sub>.
+
+So:
+
+For each ''S''-bit datapoint <i>dp</i><sub>s,i</sub> in a given transform stage ''s''&nbsp;&isin;&nbsp;(0..''S''-1),
+: <i>dp</i><sub>''s,i''</sub> = <i>d</i><sub>''S''-1</sub><i>d</i><sub>''S''-2</sub>...<i>d</i><sub>1</sub><i>d</i><sub>0</sub>
+
+and ''i''&nbsp;&isin;&nbsp;(0..''N''-1), redefine it as a new datapoint
+: <i>dp</i>'<sub>''s,i''</sub> = <i>d'</i><sub>''S''-1</sub><i>d'</i><sub>''S''-2</sub>...<i>d'</i><sub>1</sub><i>d'</i><sub>0</sub>
+
+where
+{|
+| &nbsp;&nbsp;&nbsp; ''if'' (''s''==''S''-1) ''then'' 
+| &nbsp;&nbsp;&nbsp;&nbsp; <i>d'</i><sub>0</sub> = P<sub>0</sub>        &nbsp;&nbsp; ''and'' <i>d'</i><sub>''s''</sub> = P<sub>1</sub> 
+| &nbsp;&nbsp; ''and all other'' <i>d'</i><sub>''j''</sub> = ''d<sub>j</sub>'' '', where'' ''j'' &isin; (1..''S''-2)
+|-
+| &nbsp;&nbsp;&nbsp; ''else''                         
+| &nbsp;&nbsp;&nbsp;&nbsp; <i>d'</i><sub>''s''</sub> = P<sub>''s''</sub> &nbsp;&nbsp; ''and'' <i>d'</i><sub>(''s''+1)</sub> = P<sub>(''s''+1)</sub> 
+| &nbsp;&nbsp; ''and all other'' <i>d'</i><sub>''j''</sub> = ''d<sub>j</sub>'' '', where'' ''j'' &isin; (0..''S''-1) and ''j''&nbsp;&notin;&nbsp;{''s'',''s''+1}
+|}
+
+and
+{|
+| &nbsp;&nbsp;&nbsp; P<sub>''k''</sub> = P<sub>0</sub> = P<sub>even</sub> || &nbsp;&nbsp; if ''k'' is even ''and''
+|-
+| &nbsp;&nbsp;&nbsp; P<sub>''k''</sub> = P<sub>1</sub> = P<sub>odd</sub>  || &nbsp;&nbsp; if ''k'' is odd
+|}
+
+and
+* ''P''<sub>0</sub> = ''P''<sub>''even''</sub> = Parity(''d''<sub>''S''-2</sub>,''d''<sub>''S''-4</sub>...''d''<sub>2</sub>,''d''<sub>0</sub>)
+is the parity of the datapoint's even bits, that is all those bits ''d''<sub>''j''</sub> such that ''j'' mod 2 = 0; and
+* ''P''<sub>1</sub> = ''P''<sub>''odd''</sub> = Parity(''d''<sub>''S''-1</sub>,''d''<sub>''S''-3</sub>...''d''<sub>3</sub>,''d''<sub>1</sub>)
+is the parity of the datapoint's odd bits, that is all those bits ''d''<sub>''j''</sub> such that ''j'' mod 2 = 1.
+
+The equations work for
+*  a transform with ''N'' datapoints such that ''N'' is a power of two and ''N''&nbsp;&ge;&nbsp;16; and
+* an even number of stages ''S'', that is, ''S''=log<sub>2</sub>(''N'') is an even number where ''N'' is the number of datapoints to be transformed (note that the number of address bits is also equal to ''S'').
+
+That is, they work for number of datapoints ''N''=16,64,256... and thus log(''N'')=4,6,8... (even) but not for ''N''=8,32,128...where log(''N'')=3,5,7... is odd.
+
+==== Example mapping for stage ''s''=0 of a transform for ''N''=16 datapoints and one butterfly (''B''=1) ====
+
+{| class="wikitable"
+|+ '''Example mapping for stage ''s''=0 of a transform for ''N''=16 datapoints and one butterfly (''B''=1)'''
+|-
+! align="center" |&nbsp;&nbsp; Datapoint ''d'' &nbsp;&nbsp; <br>(decimal)
+! &nbsp;&nbsp; Address (binary)<br>= ''d''<sub>3</sub>''d''<sub>2</sub>''d''<sub>1</sub>''d''<sub>0</sub> &nbsp;&nbsp;
+! &nbsp;&nbsp; P<sub>1</sub>,P<sub>0</sub> &nbsp;&nbsp;
+! &nbsp;&nbsp; Datapoint d' = <br>Replace ''d''<sub>''s''+1</sub>''d''<sub>''s''</sub> (''d''<sub>1</sub>''d''<sub>0</sub>)<br>with P<sub>1</sub>P<sub>0</sub> (reorder)
+! &nbsp;&nbsp; P'<sub>1</sub>,P'<sub>0</sub>       &nbsp;&nbsp;
+! &nbsp;&nbsp; bank = P'<sub>1</sub>P'<sub>0</sub> &nbsp;&nbsp;
+|-
+| align="center" | d00<br>d01<br>d02<br>d03 || align="center" | 0 0 0 0<br>0 0 0 1<br>0 0 1 0<br>0 0 1 1 || align="center" | 0,0<br>0,1<br>1,0<br>1,1 || align="center" | 0 0 0 0 = d00<br>0 0 0 1 = d01<br>0 0 1 0 = d02<br>0 0 1 1 = d03 || align="center" | 0,0<br>0,1<br>1,0<br>1,1 || align="center" | m0<br>m1<br>m2<br>m3
+|-
+| align="center" | d04<br>d05<br>d06<br>d07 || align="center" | 0 1 0 0<br>0 1 0 1<br>0 1 1 0<br>0 1 1 1 || align="center" | 0,1<br>0,0<br>1,1<br>1,0 || align="center" | 0 1 0 1 = d05<br>0 1 0 0 = d04<br>0 1 1 1 = d07<br>0 1 1 0 = d06 || align="center" | 0,0<br>0,1<br>1,0<br>1,1 || align="center" | m0<br>m1<br>m2<br>m3
+|-
+| align="center" | d08<br>d09<br>d10<br>d11 || align="center" | 1 0 0 0<br>1 0 0 1<br>1 0 1 0<br>1 0 1 1 || align="center" | 1,1<br>1,0<br>0,1<br>0,0 || align="center" | 1 0 1 1 = d11<br>1 0 1 0 = d10<br>1 0 0 1 = d09<br>1 0 0 0 = d08 || align="center" | 0,0<br>0,1<br>1,0<br>1,1 || align="center" | m0<br>m1<br>m2<br>m3
+|-
+| align="center" | d12<br>d13<br>d14<br>d15 || align="center" | 1 1 0 0<br>1 1 0 1<br>1 1 1 0<br>1 1 1 1 || align="center" | 1,0<br>1,1<br>0,0<br>0,1 || align="center" | 1 1 1 0 = d14<br>1 1 1 1 = d15<br>1 1 0 0 = d12<br>1 1 0 1 = d13 || align="center" | 0,0<br>0,1<br>1,0<br>1,1 || align="center" | m0<br>m1<br>m2<br>m3
+|}
+
+==== Example mapping for stage ''s''=0 of a transform for ''N''=16 datapoints and one butterfly (''B''=1) (new) ====
+
+{| class="wikitable"
+|+ '''Example mapping for stage ''s''=0 of a transform for ''N''=16 datapoints and one butterfly (''B''=1)'''
+|-
+! align="center" |&nbsp;&nbsp; Datapoint ''d''=<i>d'</i> &nbsp;&nbsp; <br>(decimal)
+! &nbsp;&nbsp; Address (binary)<br>= ''d''<sub>3</sub>''d''<sub>2</sub>''d''<sub>1</sub>''d''<sub>0</sub> &nbsp;&nbsp;<br>= <i>d'</i><sub>3</sub><i>d'</i><sub>2</sub><i>d'</i><sub>1</sub><i>d'</i><sub>0</sub> &nbsp;&nbsp;
+! &nbsp;&nbsp; P'<sub>1</sub>,P'<sub>0</sub>       &nbsp;&nbsp;
+! &nbsp;&nbsp; Reorder:<br><i>d"</i> = <i>d'</i><sub>3</sub><i>d'</i><sub>2</sub>P'<sub>1</sub>P'<sub>0</sub><br>
+! &nbsp;&nbsp; P"<sub>1</sub>,P"<sub>0</sub>       &nbsp;&nbsp;
+! &nbsp;&nbsp; bank = P"<sub>1</sub>P"<sub>0</sub> &nbsp;&nbsp;
+|-
+| align="center" | d00<br>d01<br>d02<br>d03 || align="center" | 0 0 0 0<br>0 0 0 1<br>0 0 1 0<br>0 0 1 1 || align="center" | 0,0<br>0,1<br>1,0<br>1,1 || align="center" | 0 0 0 0 = d00<br>0 0 0 1 = d01<br>0 0 1 0 = d02<br>0 0 1 1 = d03 || align="center" | 0,0<br>0,1<br>1,0<br>1,1 || align="center" | m0<br>m1<br>m2<br>m3
+|-
+| align="center" | d04<br>d05<br>d06<br>d07 || align="center" | 0 1 0 0<br>0 1 0 1<br>0 1 1 0<br>0 1 1 1 || align="center" | 0,1<br>0,0<br>1,1<br>1,0 || align="center" | 0 1 0 1 = d05<br>0 1 0 0 = d04<br>0 1 1 1 = d07<br>0 1 1 0 = d06 || align="center" | 0,0<br>0,1<br>1,0<br>1,1 || align="center" | m0<br>m1<br>m2<br>m3
+|-
+| align="center" | d08<br>d09<br>d10<br>d11 || align="center" | 1 0 0 0<br>1 0 0 1<br>1 0 1 0<br>1 0 1 1 || align="center" | 1,1<br>1,0<br>0,1<br>0,0 || align="center" | 1 0 1 1 = d11<br>1 0 1 0 = d10<br>1 0 0 1 = d09<br>1 0 0 0 = d08 || align="center" | 0,0<br>0,1<br>1,0<br>1,1 || align="center" | m0<br>m1<br>m2<br>m3
+|-
+| align="center" | d12<br>d13<br>d14<br>d15 || align="center" | 1 1 0 0<br>1 1 0 1<br>1 1 1 0<br>1 1 1 1 || align="center" | 1,0<br>1,1<br>0,0<br>0,1 || align="center" | 1 1 1 0 = d14<br>1 1 1 1 = d15<br>1 1 0 0 = d12<br>1 1 0 1 = d13 || align="center" | 0,0<br>0,1<br>1,0<br>1,1 || align="center" | m0<br>m1<br>m2<br>m3
+|}
+
+==== Example mapping for stage ''s''=0 of a transform for ''N''=16 datapoints and one butterfly (''B''=1) (old) ====
+
+{| class="wikitable"
+|+ '''Example mapping for stage ''s''=0 of a transform for ''N''=16 datapoints and one butterfly (''B''=1)'''
+|-
+! align="center" |&nbsp;&nbsp; Datapoint ''d'' &nbsp;&nbsp; <br>(decimal)
+! &nbsp;&nbsp; Address (binary)<br>= ''d''<sub>3</sub>''d''<sub>2</sub>''d''<sub>1</sub>''d''<sub>0</sub> &nbsp;&nbsp;
+! &nbsp;&nbsp; P<sub>1</sub>,P<sub>0</sub> &nbsp;&nbsp;
+! &nbsp;&nbsp; Datapoint d' = <br>Replace ''d''<sub>''s''+1</sub>''d''<sub>''s''</sub> (''d''<sub>1</sub>''d''<sub>0</sub>)<br>with P<sub>1</sub>P<sub>0</sub> (reorder)
+! &nbsp;&nbsp; P'<sub>1</sub>,P'<sub>0</sub>       &nbsp;&nbsp;
+! &nbsp;&nbsp; bank = P'<sub>1</sub>P'<sub>0</sub> &nbsp;&nbsp;
+|-
+| align="center" | d00<br>d01<br>d02<br>d03 || align="center" | 0 0 0 0<br>0 0 0 1<br>0 0 1 0<br>0 0 1 1 || align="center" | 0,0<br>0,1<br>1,0<br>1,1 || align="center" | 0 0 0 0 = d00<br>0 0 0 1 = d01<br>0 0 1 0 = d02<br>0 0 1 1 = d03 || align="center" | 0,0<br>0,1<br>1,0<br>1,1 || align="center" | m0<br>m1<br>m2<br>m3
+|-
+| align="center" | d04<br>d05<br>d06<br>d07 || align="center" | 0 1 0 0<br>0 1 0 1<br>0 1 1 0<br>0 1 1 1 || align="center" | 0,1<br>0,0<br>1,1<br>1,0 || align="center" | 0 1 0 1 = d05<br>0 1 0 0 = d04<br>0 1 1 1 = d07<br>0 1 1 0 = d06 || align="center" | 0,0<br>0,1<br>1,0<br>1,1 || align="center" | m0<br>m1<br>m2<br>m3
+|-
+| align="center" | d08<br>d09<br>d10<br>d11 || align="center" | 1 0 0 0<br>1 0 0 1<br>1 0 1 0<br>1 0 1 1 || align="center" | 1,1<br>1,0<br>0,1<br>0,0 || align="center" | 1 0 1 1 = d11<br>1 0 1 0 = d10<br>1 0 0 1 = d09<br>1 0 0 0 = d08 || align="center" | 0,0<br>0,1<br>1,0<br>1,1 || align="center" | m0<br>m1<br>m2<br>m3
+|-
+| align="center" | d12<br>d13<br>d14<br>d15 || align="center" | 1 1 0 0<br>1 1 0 1<br>1 1 1 0<br>1 1 1 1 || align="center" | 1,0<br>1,1<br>0,0<br>0,1 || align="center" | 1 1 1 0 = d14<br>1 1 1 1 = d15<br>1 1 0 0 = d12<br>1 1 0 1 = d13 || align="center" | 0,0<br>0,1<br>1,0<br>1,1 || align="center" | m0<br>m1<br>m2<br>m3
+|}
+
+== TRASH/OLD Boundary condition, odd number of bits ==
+
+If the number of bits is odd, we have a slight problem.  Everything is fine as before from stage 0 up through the penultimate stage ''S''-2.  But then things change for the final stage ''S''-1, where the toggling bits are the two outside bits ''d''<sub>''S''-1</sub> (fast toggle 0,1,0,1) and ''d''<sub>0</sub> (slow toggle 0,0,1,1).  In the previous case, where there were an even number of address bits, we knew that ''d''<sub>''S''-1</sub> was odd and ''d''<sub>0</sub> was even, and thus P<sub>''odd''</sub> would toggle 0,1,0,1 (or 1,0,1,0, depending on the value of the non-toggling bits) while P<sub>''even''</sub> would toggle 0,0,1,1 (or 1,1,0,0).
+
+In the case where the number of bits is odd, however, the two outside (toggling) bits ''d''<sub>''S''-1</sub> and ''d''<sub>0</sub> are both even.  Thus, as ''d''<sub>0</sub>''d''<sub>''S''-1</sub> count (00,01,10,11), P<sub>''odd''</sub> <i>does not change at all</i> (because the toggling bits are both even) while P<sub>''even''</sub> counts either (0,1,1,0) (or (1,0,0,1), depending on the value of the non-toggling bits) instead of its usual 0-0-1-1 (or 1-1-0-0).  Thus, if base the memory bank number on P<sub>''odd''</sub>P<sub>''even''</sub> we only get two memory banks repeated twice, e.g. 00-01-00-01, instead of the desired mapping to four separate memory banks 00-01-10-11
+
+<s>Talk about what happens in final stage when s==nbits and nbits is odd.</s>
+
+{| style="margin: 1em auto 1em auto"
+|+ '''''note stage 1 is WRONG should be 0,2,4,6,8,10,12,14 not 0,2,4,6,1,3,...'''''
+|-
+! Stage 0 &nbsp;&nbsp;&nbsp;&nbsp;
+! Stage 1 &nbsp;&nbsp;&nbsp;&nbsp;
+! Stage 2 &nbsp;&nbsp;&nbsp;&nbsp;
+|-
+| d0=0<u>'''00'''</u> || d0=<u>'''00'''</u>0 || d0=<u>'''0'''</u>0<u>'''0'''</u>
+|-
+| d1=0<u>'''01'''</u> || d2=<u>'''01'''</u>0 || d4=<u>'''1'''</u>0<u>'''0'''</u>
+|-
+| d2=0<u>'''10'''</u> || d4=<u>'''10'''</u>0 || d1=<u>'''0'''</u>0<u>'''1'''</u>
+|-
+| d3=0<u>'''11'''</u> || d6=<u>'''11'''</u>0 || d5=<u>'''1'''</u>0<u>'''1'''</u>
+|-
+| d4=1<u>'''00'''</u> || d1=<u>'''00'''</u>1 || d2=<u>'''0'''</u>1<u>'''0'''</u>
+|-
+| d5=1<u>'''01'''</u> || d3=<u>'''01'''</u>1 || d6=<u>'''1'''</u>1<u>'''0'''</u>
+|-
+| d6=1<u>'''10'''</u> || d5=<u>'''10'''</u>1 || d3=<u>'''0'''</u>1<u>'''1'''</u>
+|-
+| d7=1<u>'''11'''</u> || d7=<u>'''11'''</u>1 || d7=<u>'''1'''</u>1<u>'''1'''</u>
+|}
+
+https://skydrive.live.com/view.aspx?cid=8595D345F1A90105&resid=8595D345F1A90105%213371&app=WordPdf&wdo=1
+
+Try this: for stage s=S-1, instead of
+* d_s = d_(S-1) = P_s = P_1 (because S is even and thus S-1 is odd)
+and
+* d_(s+1) = d_0 = P_(s+1) = P_0,
+<br>
+do this maybe
+* d_s = d_(S-1) = xor(P_s,d_0) = xor(P_(S-1),d_0) = xor(P_0,d_0) (because S is odd and thus (S-1) is even) (also note xor(P_0,d_0) is same as P_0) (right?)
+and
+* d_(s+1) = d_S = d_1 (why? because d_(S-1)==d_0 sorta?) (because 
+and
+* d_1 = xor(P_(s+1),d_0) = xor(P_1,d_0)
+
+
+=== Final equation for when nbits is odd and R==2 and B==1 ===
+
+== TRASH/OLD Algorithm 2: Final equation(s) for ''R''=2 and ''B''=1 ==
+
+Equation for mapping addresses to banks for one butterly <i>(B==1)</i> at radix 2 <i>(r==2)</i>
+
+== TRASH/OLD The ... REST ... of the story? ==
+[[FFT_Formal_Proof_-_Auxiliary_Info#Sketching_out_the_remainder_of_the_proof]]
+
+== TRASH/OLD Extension to more than one butterfly unit <i>(B > 1)</i>. ==
+
+=== Generalization of Algorithm 1, extended for any ''B''=2<sup>''i''</sup> and any number of address bits ''S'': mod<sub>''Mbits''</sub>''S''=0 ===
+
+<!-- == Algorithm 1: One radix-2 butterfly (''R''=2 and ''B''=1) and even number of address bits == -->
+
+Eventually we will find and show that, by extension, if we have
+* an FFT with ''B'' butterflies (and thus M=4''B'' memory banks);
+* a transform with ''S''=log<sub>2</sub>(''N'') stages such that mod<sub>''Mbits''</sub>(''S'')=0, where ''Mbits''=log<sub>2</sub> (''M'')
+* (e.g. ''B''=1&rArr;''M''=4&rArr;''Mbits''=2 ''and'' mod<sub>''Mbits''</sub>(''S'')=mod<sub>2</sub>(''S'')=0&rArr;number of stages ''S'' is even);
+
+==== everything from here down is wrong, i think; should probably instead copy and modify finished algorithm 1 from up above ====
+
+The mapping of any given datapoint
+: ''d'' =''d''<sub>''S''-1</sub>''d''<sub>''S''-2</sub>...''d''<sub>1</sub>''d''<sub>0</sub>
+to its proper memory bank
+: ''m''=''m''<sub>''Mbits''-1</sub>''m''<sub>''Mbits''-2</sub>...''m''<sub>1</sub>''m''<sub>0</sub>
+is as follows:
+* ''m''<sub>''Mbits''-1</sub> = ''P''<sub>(''Mbits''-1)/''Mbits''</sub>
+* ''m''<sub>''Mbits''-2</sub> = ''P''<sub>(''Mbits''-2)/''Mbits''</sub>
+* ''m''<sub>1</sub> = ''P''<sub>1/''Mbits''</sub>
+* ''m''<sub>0</sub> = ''P''<sub>0/''Mbits''</sub>
+where
+* ''P''<sub>''Mbits''-1/''Mbits''</sub> =  Parity(''d''<sub>''S''-1</sub>,''d''<sub>''S''-''Mbits''-1</sub>...''d''<sub>2''Mbits''-1</sub>,''d''<sub>''Mbits''-1</sub>)
+is the parity of all those bits ''d''<sub>''i''</sub> such that ''i'' mod ''Mbits'' = (''Mbits''-1); and
+* ''P''<sub>''Mbits''-2/''Mbits''</sub> =  Parity(''d''<sub>''S''-2</sub>,''d''<sub>''S''-''Mbits''-2</sub>...''d''<sub>2''Mbits''-2</sub>,''d''<sub>''Mbits''-2</sub>)
+is the parity of all those bits ''d''<sub>''i''</sub> such that ''i'' mod ''Mbits'' = (''Mbits''-2); and
+* ''P''<sub>1/''Mbits''</sub> =  Parity(''d''<sub>''S''-(''Mbits''-1)</sub>,''d''<sub>''S''-(2''Mbits''-1)</sub>...''d''<sub>''Mbits''+1</sub>,''d''<sub>1</sub>)
+is the parity of all those bits ''d''<sub>''i''</sub> such that ''i'' mod ''Mbits'' = 1; and
+* ''P''<sub>0/''Mbits''</sub> =  Parity(''d''<sub>''S''-(''Mbits'')</sub>,''d''<sub>''S''-(2''Mbits'')</sub>...''d''<sub>''Mbits''</sub>,''d''<sub>0</sub>)
+is the parity of all those bits ''d''<sub>''i''</sub> such that ''i'' mod ''Mbits'' = 0; and
+The equations thus work for number of datapoints ''N''=16,64,256... and thus log(''N'')=4,6,8... (even) but not for ''N''=8,32,128...where log(''N'')=3,5,7... is odd.

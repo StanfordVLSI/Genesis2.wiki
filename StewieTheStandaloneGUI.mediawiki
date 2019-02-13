@@ -1,0 +1,157 @@
+<big><b>Stewie the Standalone GUI: Installation and Usage</b></big>
+
+==Quick (Stanford-specific) summary of Stewie installation and startup options==
+
+Below are two options for installation and setup at Stanford.
+
+If you're not at Stanford, please instead follow the 
+[[#Offsite_procedure_for_installing_and_running_Stewie|off-site installation procedure]].
+
+===Stanford option 1: Use the perforce database to build and launch a clone===
+
+This should work if
+* you have your own perforce client that mounts <tt>$CHIPGEN</tt>, e.g.<br><tt>CHIPGEN=/home/myname/smart_memories/Smart_design/ChipGen</tt>
+* or you have access to someone else's client, e.g.<br><tt>CHIPGEN=/home/steveri/smart_memories/Smart_design/ChipGen</tt>
+
+To install stewie, replace <tt>/tmp/mystewie</tt> below with any desired directory name e.g. <tt>/nobackup/myname/stewie</tt>.  The target directory need not exist but its parent should, e.g. in the example below, parent directory <tt>/tmp</tt> must exist but existence of <tt>/tmp/mystewie</tt> is optional.
+
+    % $CHIPGEN/gui/bin/stewie start /tmp/mystewie
+
+===Stanford option 2: Use official /cad version to build and launch a clone===
+
+If you're <b>not</b> on kiwi, you can build a clone and start it like so:
+
+  % source /cad/modules/init_modules.csh
+  % module load genesis2
+  
+  % mkdir /home/myname/mystewie; cd /home/myname/mystewie
+  % stewie start .
+
+From kiwi, the procedure is slightly different:
+
+  % source /cad/modules/tcl/init/csh
+  % module load base
+  % module load genesis2
+  
+  % mkdir /home/myname/mystewie; cd /home/myname/mystewie
+  % stewie start .
+
+===Stanford option 3 (<b>DEPRECATED</b>: Use the perforce database to launch Stewie ''in situ''===
+
+In theory this should work <b>IFF</b> you have your own perforce client that mounts <tt>$CHIPGEN</tt>.
+In fact, however, it's probably more trouble than it's worth.
+
+    % $CHIPGEN/gui/bin/stewie start $CHIPGEN/gui
+
+<small><i>
+Note to self: If you are steveri you must do the following, to preserve your development environment:
+~/gui/bin/sr_stewie_prep.sh (before) and 
+~/gui/bin/sr_dev_restore.sh (after).
+</i></small>
+
+<!--
+===Use the tarball distribution to build your own Stewie from scratch===
+    % mkdir /tmp/myname
+    % cp $CHIPGEN/gui/configs/install/latest-release/gui.tar.bz2 /tmp/myname
+    % cd /tmp/myname; tar xjf gui.tar.bz2
+    % /tmp/myname/gui/bin/stewie start /tmp/myname/gui
+-->
+
+==Offsite procedure for installing and running Stewie==
+
+This procedure assumes that you have installed Genesis2 at your site, and that the appropriate environment variables and paths have been set, e.g.
+
+  % setenv GENESIS_HOME /cad/genesis2/$GENESIS_VER
+  % setenv GENESIS_LIBS $GENESIS_HOME/PerlLibs
+  % set path = $GENESIS_LIBS/Genesis2 $GENESIS_HOME/gui/bin $path)
+
+
+The example below builds a Stewie clone in a temporary location "/tmp/mystewie," 
+which is ideal for trying out the process to see if it's going to
+work.  In general, however, you'll want to use some more permanent
+location e.g. "/home/myname/mystewie".
+
+  % stewie start /tmp/mystewie
+
+The start procedure will ask you to check and make sure the setup file
+<tt>/tmp/mystewie/gui/configs/setup.cshrc</tt>
+exists and is appropriate for your site.  In general, you're going to have to build one 
+(see "[[#Setup_file_.22setup.cshrc.22|Setup File]]" section below).  
+
+It's best to have already made the changes to the source 
+setup file in <tt>$GENESIS_HOME/gui/configs/</tt> 
+so that it doesn't have to be redone for each new clone.
+
+<!--
+Now, you're ready to fire up the stewie server:
+
+  % /tmp/mystewie/gui/bin/stewie start /tmp/mystewie/gui
+
+-->
+
+
+At non-Stanford sites you'll need to build your own design list,
+either using the GUI or a text editor.  Because of my own laziness,
+your Stewie design list will also be called "design_list_stanford.txt".
+(You can change this if you know how to hand-edit your 
+<tt>CONFIG.TXT</tt>
+file.)
+
+==Notes:==
+
+===Setup file "setup.cshrc"===
+
+You'll need a valid 
+<tt>setup.cshrc</tt>
+file for your site if you want to get
+very far with the GUI.  The setup file should live
+in the gui distribution in subfolder "configs" e.g. if your gui is in
+directory $GUI, then the setup file is 
+<tt>$GUI/configs/setup.cshrc.</tt>
+Its purpose is to set up paths etc. for Genesis2 to work correctly, that
+is if you have a design in some directory $my-genesis-design, then the
+following should work correctly (assuming your shell is a "csh" variant).
+
+  % cd $my-genesis-design
+  % source $GUI/configs/setup.cshrc
+  % make gen
+
+A quick way to repair a missing/broken 
+<tt>setup.cshrc</tt>
+at Stanford is the following: 
+
+  % cd $GUI/configs; ln -s setup_stanford.cshrc setup.csrhc
+
+===Design list "configs/design_list_stanford.txt"===
+
+You'll probably want to pre-populate the GUI with a list of
+interesting designs.  At Stanford, you can do it like this:
+
+  % cp $CHIPGEN/gui/configs/design_list_stanford.txt /tmp/mystewie/configs
+
+At non-Stanford sites you'll need to build your own design list,
+either using the GUI or a text editor.  Because of my own laziness,
+your Stewie design list will also be called "design_list_stanford.txt"
+(even if your GUI is not a Stanford install).  
+(You can change this default if you know how to hand-edit your 
+<tt>CONFIG.TXT</tt>
+file.)
+
+= Links =
+
+'''[http://genesis2.stanford.edu/mediawiki/index.php/Main_Page Genesis2 Main Page].'''
+
+
+'''GUI Documentation'''
+* [http://genesis2.stanford.edu/mediawiki/index.php/Interactive_Genesis2_GUI Interactive Genesis2 GUI]
+* [http://genesis2.stanford.edu/mediawiki/index.php/StewieTheStandaloneGUI Stewie the Standalone GUI]
+* [http://genesis2.stanford.edu/mediawiki/index.php/Original_GUI_Installation_Details Original GUI installation details]
+
+
+'''GUI Maintenance'''
+* [https://www-vlsi.stanford.edu/mediawiki/index.php/CG/GUI_To-Do_List GUI To-Do List].
+* [https://www-vlsi.stanford.edu/mediawiki/index.php/CG/GUI_Done_List GUI Done List].
+
+
+'''Updated GUI Links'''
+* [http://genesis2.stanford.edu/mediawiki/index.php/GUI_Links Complete list of GUI-related links].

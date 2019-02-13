@@ -1,0 +1,18 @@
+= Genesis2 To Do List =
+This page purpose is to serve as my own memory of things that people point out as needed to improve the user experience with Genesis2. 
+
+Please, if you add an item to the list, make sure to also back it up with an email to Ofer Shacham [[File:ShachamAtStanfordDotEdu.jpg | Ofer Shacham]] or Steve Richardson [[File:SteveAtStanfordDotEdu.jpg | Steve Richardson]]!
+
+== Genesis2 Engine ==
+* Improve debug statements: make the perl debug line number correspond to the .vp file instead of the .pm file.
+* Add <Comment> to the xml data structure and add a "$self->comment('text')" method that corresponds to it.
+* <s>Add param_range and param_doc (probably requires change in xml schema so that params are not titled by name)</s>
+* <s>Change xml schema to make params an ordered array</s>
+* <s>hange xml schema to put sub instances under an entity not by their name. make it an ordered list.</s>
+
+== GUI ==
+
+Note from Steve: I don't look here for to-do items.  I look here instead:<br>
+'''https://www-vlsi.stanford.edu/mediawiki/index.php/CG/GUI_To-Do_List.'''
+
+[[User:Shacham|Shacham]] 15:24, 17 March 2011 (PDT)

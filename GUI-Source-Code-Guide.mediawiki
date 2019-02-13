@@ -1,0 +1,39 @@
+= Source Code =
+
+== <tt><b>$CHIPGEN/gui</b></tt> ==
+
+Javascript modules <tt>*.js</tt> live in the top-level source code directory <tt>$CHIPGEN/gui</tt>, as does the gui template <b><tt>0-main-template.php</tt></b>
+
+Subdirectories include: <tt>cgi, designs, (scratch?), xml-decoder</tt>
+
+== <tt><b>$CHIPGEN/gui/cgi</b></tt> ==
+<tt>vlsiweb:/usr/lib/cgi-bin/genesis</tt> links to the <tt>cgi</tt> subdirectory and is thus available via the URL <tt>http://vlsiweb/cgi-bin/genesis</tt>.  Among the files in this directory:
+
+* <b><tt>choosedesign.pl</tt></b> - Builds a form whereby the user chooses a design to modify via Genesis.  <tt>choosedesign.pl</tt> uses this information to call <tt>opendesign.pl</tt>
+* <b><tt>opendesign.pl</tt></b> - Uses <tt>0-main-template.php</tt> to build and jump to a Genesis instance (instance?) whose database consists of a user-specified design.  For now, the database must have been pre-translated from XML to JavaScript objects.  In the future, the translation will be done on-the-fly.  (Really?)
+* <b><tt>updatedesign.pl</tt></b> - After the user modifies a design and presses "Submit," the GUI sends XML-format changes to <tt>updatedesign.pl</tt>, which calls <tt>updatedesign.csh</tt>, which calls <tt>Genesis2</tt>, which updates the design database with the new changes.
+
+== <tt><b>$CHIPGEN/gui/designs</b></tt> ==
+
+The <tt>gui/designs</tt> subdirectory contains
+* sample design subdirectory <b><tt>tgt0</tt></b> containing multiple user-generated variations;
+* <tt><b>mkdesign.csh</b></tt> uses "make" command to generate an xml database for a given design;
+* <tt><b>updatedesign.csh</b></tt> called by <tt><b>updatedesign.pl</b></tt>, see above;
+
+== <tt><b>$CHIPGEN/gui/scratch</b></tt> ==
+
+<b><tt>opendesign.pl</tt></b> uses the <tt>gui/scratch</tt> subdirectory to build intermediate files necessary to put together a design base.
+
+== <tt><b>$CHIPGEN/gui/xml-decoder</b></tt> ==
+
+<s>Now</s> No longer powered by '''Python''' <s>!!</s>
+
+* <b><tt>xml2js.csh</tt></b> in this directory transforms an XML design database into JavaScript data structures used by the GUI.
+
+= BUGS/TODO =
+
+* [https://www-vlsi.stanford.edu/mediawiki/index.php/CG/GUI_To-Do_List GUI To-Do List] [https://www-vlsi.stanford.edu/mediawiki/index.php/CG/GUI_Done_List GUI Done List].
+
+= Links =
+
+* [http://genesis2.stanford.edu/mediawiki/index.php/GUI_Links Complete list of GUI-related links].

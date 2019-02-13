@@ -1,0 +1,4 @@
+== Genesis2 XML Schema in XSD Format ==
+* Text format: [[File:Genesis2SchemaXSD.pdf | Text format]]
+* Graphic format: [[File:Genesis2Schema.pdf | Graphic format]]
+* XSD file (best if opened by a schema editor such as [http://www.eclipse.org/ Eclipse]): [[File:Genesis2Schema.xsd | XSD schema format]]

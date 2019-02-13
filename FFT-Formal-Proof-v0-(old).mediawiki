@@ -1,0 +1,639 @@
+= Major caveat(s) =
+
+Caveat 1: The proof is obviously unfinished.  I believe there is enough information in what's been written so far to properly construct the proof, but clearly I haven't yet made the time to do that myself.  But I'm actively working on it!  Come back later if you want to see the complete final proof.  Or send me mail and I can notify you when it's done.
+
+Caveat 2: The Stanford FFT generator, which I authored, may not yet actually use the algorithm that results directly from this proof.  But I plan to do that eventually...!
+
+= The Problem =
+
+A detailed description of the problem can be found in the 2013 VLSI-SoC paper
+* <b>An area-efficient minimum-time FFT schedule using single-ported memory,</b> Richardson, Shacham, Markovic and Horowitz. (To appear in) <i>Proceedings of the 21st IFIP/IEEE International Conference on VLSI (VLSI-SoC), 2013.</i>
+
+To summarize the problem here: take a standard schedule of operations for a Fast Fourier Transform processor (FFT) based on a radix-2 Cooley-Tukey algorithm, e.g. for N=8 datapoints and one butterfly unit, as shown in Figure 1.
+
+<center>
+[[File:12-cy-spreadout-buttdiag.png|400px]]
+
+<big><b>FIGURE 1</b></big>
+</center>
+
+That is, suppose we have eight datapoints d0 through d7 that we want to transform from the time domain to the frequency domain.  In Stage 0 of operation, a radix-2 butterfly unit reads datapoints d0 and d1, producing two results that then overwrite the original locations of d0 and d1 in memory.  Similar operations occur for datapoint pairs (d2,d3), (d4,d5) and (d6,d7) respectively.  In Stage 1, the datapoints are processed with stride-two pairings e.g. (d0,d2), (d4,d6), (d1,d3) and (d5,d7).  And finally Stage 2 completes the operation, re-walking the data by stride 4.  Table 1 summarizes this access pattern.
+
+ TABLE 1
+ Stage 0: (d0,d1) (d2,d3) (d4,d5) (d6,d7)
+ Stage 1: (d0,d2) (d4,d6) (d1,d3) (d5,d7)
+ Stage 2: (d0,d4) (d1,d5) (d2,d6) (d3,d7)
+
+If the butterfly unit is pipelined such that result writebacks occur at the same time as operand reads, then datapoints (d0,d1) get written to memory at the same time as (d2,d3) are being read from memory.  For memory to be able to supply all four datapoints at once, it needs to be four-ported.  Alternatively, we could try to use two separate banks of two-ported memory or even four banks of single-ported memory.  Of these three choices, four banks of single-ported memory is most efficient in terms of area, so we'd like to make that work if possible.
+
+Now: Within any stage, look at any sequential group of four operands starting on a mod-two boundary.  We'll call such a group a ''quad.''  If the quad happens to start on a mod-four boundary, we'll call this an ''aligned'' quad.  Stage 0 has three overlapping quads: (d0,d1,d2,d3), (d2,d3,d4,d5) and (d4,d5,d6,d7), the outside two of which are ''aligned'' quads.  '''Our goal is to map each datapoint to one of four memory banks (m0,m1,m2,m3) such that every quad contains exactly one of each bank number.'''  For example, we could map datapoints (d0,d1,d2,d3,d4,d5,d6,d7) to memory banks (m0,m1,m2,m3,m0,m1,m2,m3) respectively, and thus fulfill our goal for each of the three quads in Stage 0:
+* (d0,d1,d2,d3) maps to (m0,m1,m2,m3)
+* (d2,d3,d4,d5) maps to (m2,m3,m0,m1)
+* (d4,d5,d6,d7) maps to (m0,m1,m2,m3)
+The first quad in Stage 1, however, fails because its datapoints (d0,d2,d4,d6) would map to (m0,m2,m0,m2).  Banks m1 and m3 are not represented in the quad, while m0 and m2 each appear twice.
+
+'''We're going to fulfill our goal by enforcing an order to each ''aligned'' quad,''' such that every aligned quad within a stage has the same memory bank ordering e.g. (m0,m1,m2,m3).  This means that every unaligned quad will also have a consistent ordering, e.g. (m2,m3,m1,m0), and thus we meet our goal of uniqueness for all quads.  This property will hold whether the transform is operating on eight datapoints, with two aligned quads per stage, or eight thousand datapoints, with two thousand quads per stage.
+
+In theory the four operations in a given stage all happen simultaneously.  In practice, it's not always practical to have enough butterfly units for that.  So for instance, if we only have one butterfly unit, it will have to be used four times in succession to complete the transformation for a given stage, using the following four operations:
+
+# read, process and writeback datapoints d0 and d1;
+# read, process and writeback datapoints d2 and d3;
+# read, process and writeback datapoints d4 and d5;
+# read, process and writeback datapoints d6 and d7.
+
+In pipelined operation, the writeback of each previous data pair occurs at the same time as the read of each new pair of datapoints.  Thus, for example datapoints (d0,d1,d2,d3) will all have to be accessible at the same time within the same cycle, as will the datapoints in every quad.  We want to use single-ported memory for the datapoints, thus our requirement that the datapoints in each quad must all live in separate memory banks (and assuming, of course, that each memory bank has its own separate path to the butterfly unit).
+
+= Key Insights =
+
+==== Insight 1: We can ensure that each of the four memory banks m0, m1, m2 and m3 are represented in every quad, in some order ====
+
+Once again, here is our schedule for N=8 datapoints:
+
+* Stage 0:&nbsp;&nbsp;(d0,d1)&nbsp;&nbsp;(d2,d3)&nbsp;&nbsp;(d4,d5)&nbsp;&nbsp;(d6,d7)
+* Stage 1:&nbsp;&nbsp;(d0,d2)&nbsp;&nbsp;(d4,d6)&nbsp;&nbsp;<b>(d1,d3)&nbsp;&nbsp;(d5,d7)</b>
+* Stage 2:&nbsp;&nbsp;(d0,d4)&nbsp;&nbsp;(d1,d5)&nbsp;&nbsp;(d2,d6)&nbsp;&nbsp;(d3,d7)
+
+Looking carefully at the quads, we see that they all share a unique property.
+For example, consider the quad represented by the four operands in the last two operations of Stage 1: (d1,d3),(d5,d7).  Looking at the binary representation of the indices within any such group of four, only two bits change, the bits 
+''d''<sub>''s''+1</sub> and ''d''<sub>''s''</sub> where ''s'' is the stage number and bit ''d''<sub>0</sub> is the least significant bit, or LSB.  
+We call these two bits the ''toggling bits,'' and they always count 00, 01, 10, 11 within an aligned quad.  In our example, the binary indices for (d1,d3),(d5,d7) are 
+(00<u>'''00'''</u>1,00<u>'''01'''</u>1),(00<u>'''10'''</u>1,00<u>'''11'''</u>1).  The toggling bits ''d''<sub>2</sub> and ''d''<sub>1</sub> count (00,01),(10,11) while the non-toggling bits ''d''<sub>4</sub>''d''<sub>3</sub>''d''<sub>0</sub> are always 001.
+
+Given this information, we can assign banks to operands such that banknum = PoPe where Po is the parity of ALL odd bits and Pe is the parity of ALL even bits.  This means that any given sequential block of four operands will map to four separate banks.  
+
+In our example quad
+[(d1,d3),(d5,d7)], or [(00<u>'''00'''</u>1,00<u>'''01'''</u>1),(00<u>'''10'''</u>1,00<u>'''11'''</u>1)]
+* d1: Po(00<u>'''00'''</u>1) = parity(0,0) = 0; Pe(00001) = parity(0,0,1) = 1; PoPe = 01; banknum ''m'' = 1
+* d3: Po(00<u>'''01'''</u>1) = parity(0,1) = 1; Pe(00011) = parity(0,0,1) = 1; PoPe = 11; banknum ''m'' = 3
+* d5: Po(00<u>'''10'''</u>1) = parity(0,0) = 0; Pe(00101) = parity(0,1,1) = 0; PoPe = 00; banknum ''m'' = 0
+* d7: Po(00<u>'''11'''</u>1) = parity(0,1) = 1; Pe(00111) = parity(0,1,1) = 0; PoPe = 10; banknum ''m'' = 2
+
+==== Insight 2: We can reorder the quads such that each one contains the four memory banks m0, m1, m2 and m3 ''in a consistent order'' ====
+
+When the stage number ''s'' is even, then Pe within any group of four will be either (0,1,0,1) or (1,0,1,0) depending on the (constant 0 or 1) parity of the non-toggling bits.  Why?  Because we know that bit ''d''<sub>s</sub>'' within any group of four always counts (0,1,0,1) while the remaining (non-toggling) even bits remain constant.
+
+Similarly, Po will be either (0,0,1,1) or (1,1,0,0).
+Bank number PoPe for a quad can thus be one of the following four groups:
+(00,01,10,11); 
+(01,00,11,10); 
+(10,11,00,01); or 
+(11,10,01,00).
+
+When the stage number is odd, we know that b(s) is an odd bit and
+thus it is Po that will be either (0,1,0,1) or (1,0,1,0) while Pe is (0,0,1,1) or (1,1,0,0). 
+Bank number PoPe for a quad will thus be one of:  
+(00,10,01,11); 
+(01,11,00,10); 
+(10,00,11,01); or 
+(11,01,10,00).
+
+
+Suppose, that, when stage number s is even and when Pe is going to count (1,0,1,0), we change ''d''<sub>''s''</sub> (a component of Pe because ''s'' is even) such that it counts (1,0,1,0) instead of (0,1,0,1).  In other words, instead of (d1,d3,d5,d7), where ''d''<sub>1</sub> goes (0,1,0,1) we change the sequence to (d5,d7,d1,d3), so that ''d''<sub>1</sub> goes (1,0,1,0).  Is it okay to change the sequence like this?  Yes it is because this is a valid reordering, as discussed above.  And now Pe for the new ordering counts (0,1,0,1) instead of the original (1,0,1,0).
+
+Further suppose that, when stage number s is even and when Po is about to count (1,1,0,0), we change ''d''<sub>''s''+1</sub> (a component of Po, because we know ''s+1'' is odd) such that it counts (1,1,0,0) instead of (0,0,1,1).  (In our example sequence (d1,d3,d5,d7) we would not need to make this change, because Po already counts the way we want it to.)  In general, is it okay to change the sequence like this when needed?  Yes it is because within any given group of four, the order of operations is unimportant; also the order of pairs within a given operation is unimportant.  In other words, looking again at the last four operands in Stage 1 of our example above, the given order is (d1,d3)(d5,d7) but all EIGHT of the following possible sequences are equally valid:
+
+ * (d1,d3)(d5,d7);  (d1,d3)(d7,d5);  (d3,d1)(d5,d7);  (d3,d1)(d7,d5); (d5,d7)(d1,d3);  (d5,d7)(d3,d1);  (d7,d5)(d1,d3);  (d7,d5)(d3,d1).
+
+Let's define P<sub>i</sub> such that
+
+* ''P<sub>i</sub> = Pe'' when ''i'' is even, and
+* ''P<sub>i</sub> = Po'' when ''i'' is odd
+
+Now we see that WE CAN ALWAYS REPLACE ''d''<sub>''s''+1</sub> AND ''d<sub>s</sub>'' WITH ''P''<sub>''s''+1</sub> AND ''P<sub>s</sub>'' RESPECTIVELY TO CANONICALIZE THE BANK ORDER.  In particular, given this transformation, banks in an aligned even-stage quad will always count (00,01,10,11) and the banks in an aligned odd-stage quad will always count (00,10,01,11).
+<!--
+If, however, we replace b(s) with Pe then we know that '''Pe will always count (0,1,0,1)''' (why?)
+
+in particular if po/pe==00 then the bank order will be (00,01,10,11);
+if pope==01 the order will be (01,00,11,10);
+if pope==10 the order will be (10,11,00,01); and
+if pope==11 the order will be (11,10,01,00).
+
+IF WE REPLACE BS+1/BS WITH POPE WE ALWAYS GET THE ORDER (00,01,10,11) (WHY?)
+-->
+
+In our example, (d1,d3,d5,d7) is part of an odd stage; Po=(0,1,0,1) and Pe=(1,1,0,0).  Because Pe counts incorrectly (1,1,0,0) instead of (0,0,1,1), we replace b(s+1) with Pe to come up with a new ordering (d5,d7,d1,d3).  Now Po=(0,1,0,1) and Pe=(0,0,1,1) and final bank number assignments read (00,10,01,11), which is the correct canonical order for an odd stage.
+<!--
+Note that IN ALL CASES within any group of four, the operands map one each to the four separate banks 00, 01, 10 and 11 in some order.
+-->
+
+Does this make sense yet?
+
+This is the core of the proof.  However, we still need to place it in a formal context.  Also, we must discuss:
+* the special cases for the boundary condition when ''s'' and ''s''+1 wrap around at the end, that is when ''s'' == ''S''-1.
+* how the proof extends to any power-of two values for B, N or r maybe;
+* and, for advanced work, we should mention how the proof extends to any pipeline depth.
+
+= Boundary condition, even number of bits=
+
+Note that our insight regarding quads changes slightly in the final stage of operation, when ''s'' = ''S''-1.  In all previous stages up to that point, the toggling bits are adjacent (see example below).
+
+{| style="text-align:center; margin: 1em auto 1em auto"
+|-
+! width="100" | Stage 0 
+! width="100" | Stage 1 
+! width="100" | Stage 2 
+! width="100" | Stage 3 
+|-
+|  <hr> ||  <hr> || <hr> || <hr>
+|-
+| d0=00<u>'''00'''</u> || d0=0<u>'''00'''</u>0 || d0=<u>'''00'''</u>00 || d0=<u>'''0'''</u>00<u>'''0'''</u>
+|-
+| d1=00<u>'''01'''</u> || d2=0<u>'''01'''</u>0 || d2=<u>'''01'''</u>00 || d4=<u>'''1'''</u>00<u>'''0'''</u>
+|-
+| d2=00<u>'''10'''</u> || d4=0<u>'''10'''</u>0 || d4=<u>'''10'''</u>00 || d1=<u>'''0'''</u>00<u>'''1'''</u>
+|-
+| d3=00<u>'''11'''</u> || d6=0<u>'''11'''</u>0 || d6=<u>'''11'''</u>00 || d5=<u>'''1'''</u>00<u>'''1'''</u>
+|-
+|  <hr> ||  <hr> || <hr> || <hr>
+|-
+| d4=01<u>'''00'''</u> || d1=0<u>'''00'''</u>1 || d1=<u>'''00'''</u>01 || d2=<u>'''0'''</u>01<u>'''0'''</u>
+|-
+| d5=01<u>'''01'''</u> || d3=0<u>'''01'''</u>1 || d3=<u>'''01'''</u>01 || d6=<u>'''1'''</u>01<u>'''0'''</u>
+|-
+| d6=01<u>'''10'''</u> || d5=0<u>'''10'''</u>1 || d5=<u>'''10'''</u>01 || d3=<u>'''0'''</u>01<u>'''1'''</u>
+|-
+| d7=01<u>'''11'''</u> || d7=0<u>'''11'''</u>1 || d7=<u>'''11'''</u>01 || d7=<u>'''1'''</u>01<u>'''1'''</u>
+|-
+|  <hr> ||  <hr> || <hr> || <hr>
+|-
+|  ... ||  ... ||  ... ||  ...
+|-
+| d7=11<u>'''10'''</u> || d7=1<u>'''10'''</u>1 || d7=<u>'''10'''</u>11 || d7=<u>'''0'''</u>11<u>'''1'''</u>
+|-
+| d7=11<u>'''11'''</u> || d7=1<u>'''11'''</u>1 || d7=<u>'''11'''</u>11 || d7=<u>'''1'''</u>11<u>'''1'''</u>
+|}
+
+At the final stage ''s''=''S''-1, however, the toggling bits wrap around, such that the toggling bits are the LSB and the MSB respectively, i.e. bits ''d''<sub>0</sub> and ''d''<sub>''s''</sub> instead of the usual bits ''d''<sub>''s''+1</sub> and ''d''<sub>''s''</sub> (because in this case ''d''<sub>''s''+1</sub> does not exist).
+
+This wrap works fine if the number of bits is even, in which case ''d''<sub>0</sub> is naturally part of ''P''<sub>''e''</sub> and ''d''<sub>''s''</sub> part of ''P''<sub>''o''</sub>, same as in the case where the toggling bits are adjacent.  Later we will discuss the case where then number of bits is odd.
+
+== Algorithm 1: One radix-2 butterfly <i>(R==2 and B==1)</i> and even number of address bits ==
+
+Hmm.  The derivation below is WRONG.  It should go more like this:
+
+Given
+*  a transform with ''N'' datapoints such that ''N'' is a power of two and ''N''&nbsp;&ge;&nbsp;16; and
+* an even number of stages ''S'', that is, ''S''=log<sub>2</sub>(''N'') is an even number where ''N'' is the number of datapoints to be transformed (note that the number of address bits is also equal to ''S'').
+
+For the algorithm to work correctly for one butterfly (''B''=1), we should have four memory banks (''M''=4) numbered 00<sub>2</sub> to 11<sub>2</sub> i.e. ''m''<sub>1</sub>''m''<sub>0</sub>={00<sub>2</sub>,01<sub>2</sub>,10<sub>2</sub>,11<sub>2</sub>} i.e. m0=00<sub>2</sub>, m1=01<sub>2</sub>, m2=10<sub>2</sub> and m3=11<sub>2</sub>.
+
+The following equation(s) transform a given stage's datapoint sequence
+: (''dp''<sub>(''N''-1)</sub> ''dp''<sub>(''N''-2)</sub>...''dp''<sub>1</sub>,''dp''<sub>0</sub>) 
+into an equivalent sequence
+: (<i>dp</i>'<sub>(''N''-1)</sub> <i>dp</i>'<sub>(''N''-2)</sub>...<i>dp</i>'<sub>1</sub>,<i>dp</i>'<sub>0</sub>)
+such that each datapoint <i>dp</i>'<sub>''i''</sub> maps to a memory bank ''mb''<sub>''i''</sub> where the corresponding memory bank sequence
+: (<i>mb</i>'<sub>(''N''-1)</sub> <i>mb</i>'<sub>(''N''-2)</sub>...<i>mb</i>'<sub>0</sub>,<i>mb</i>'<sub>1</sub>)
+is the repeating series
+: (m0,m1,m2,m3,    m0,m1,m2,m3 ... m0,m1,m2,m3),
+where m0 = memory bank 00<sub>2</sub>, m1 = memory bank 01<sub>2</sub>, m2 = memory bank 10<sub>2</sub> and m3 = memory bank 11<sub>2</sub>.
+
+So:
+
+For each ''S''-bit datapoint <i>dp</i><sub>s,i</sub> in a given transform stage ''s''&nbsp;&isin;&nbsp;(0..''S''-1),
+: <i>dp</i><sub>''s,i''</sub> = <i>d</i><sub>''S''-1</sub><i>d</i><sub>''S''-2</sub>...<i>d</i><sub>1</sub><i>d</i><sub>0</sub>
+
+and ''i''&nbsp;&isin;&nbsp;(0..''N''-1), redefine it as a new datapoint
+: <i>dp</i>'<sub>''s,i''</sub> = <i>d'</i><sub>''S''-1</sub><i>d'</i><sub>''S''-2</sub>...<i>d'</i><sub>1</sub><i>d'</i><sub>0</sub>
+
+where
+{|
+| &nbsp;&nbsp;&nbsp; ''if'' (''s''==''S''-1) ''then'' 
+| &nbsp;&nbsp;&nbsp;&nbsp; <i>d'</i><sub>0</sub> = P<sub>0</sub>        &nbsp;&nbsp; ''and'' <i>d'</i><sub>''s''</sub> = P<sub>1</sub> 
+| &nbsp;&nbsp; ''and all other'' <i>d'</i><sub>''j''</sub> = ''d<sub>j</sub>'' '', where'' ''j'' &isin; (1..''S''-2)
+|-
+| &nbsp;&nbsp;&nbsp; ''else''                         
+| &nbsp;&nbsp;&nbsp;&nbsp; <i>d'</i><sub>''s''</sub> = P<sub>''s''</sub> &nbsp;&nbsp; ''and'' <i>d'</i><sub>(''s''+1)</sub> = P<sub>(''s''+1)</sub> 
+| &nbsp;&nbsp; ''and all other'' <i>d'</i><sub>''j''</sub> = ''d<sub>j</sub>'' '', where'' ''j'' &isin; (0..''S''-1) and ''j''&nbsp;&notin;&nbsp;{''s'',''s''+1}
+|}
+
+and
+{|
+| &nbsp;&nbsp;&nbsp; P<sub>''k''</sub> = P<sub>0</sub> = P<sub>even</sub> || &nbsp;&nbsp; if ''k'' is even ''and''
+|-
+| &nbsp;&nbsp;&nbsp; P<sub>''k''</sub> = P<sub>1</sub> = P<sub>odd</sub>  || &nbsp;&nbsp; if ''k'' is odd
+|}
+
+and
+* ''P''<sub>0</sub> = ''P''<sub>''even''</sub> = Parity(''d''<sub>''S''-2</sub>,''d''<sub>''S''-4</sub>...''d''<sub>2</sub>,''d''<sub>0</sub>)
+is the parity of the datapoint's even bits, that is all those bits ''d''<sub>''j''</sub> such that ''j'' mod 2 = 0; and
+* ''P''<sub>1</sub> = ''P''<sub>''odd''</sub> = Parity(''d''<sub>''S''-1</sub>,''d''<sub>''S''-3</sub>...''d''<sub>3</sub>,''d''<sub>1</sub>)
+is the parity of the datapoint's odd bits, that is all those bits ''d''<sub>''j''</sub> such that ''j'' mod 2 = 1.
+
+The equations work for
+*  a transform with ''N'' datapoints such that ''N'' is a power of two and ''N''&nbsp;&ge;&nbsp;16; and
+* an even number of stages ''S'', that is, ''S''=log<sub>2</sub>(''N'') is an even number where ''N'' is the number of datapoints to be transformed (note that the number of address bits is also equal to ''S'').
+
+That is, they work for number of datapoints ''N''=16,64,256... and thus log(''N'')=4,6,8... (even) but not for ''N''=8,32,128...where log(''N'')=3,5,7... is odd.
+
+=== <b>SCRUBBED TO HERE</b> ===
+<hr>
+
+=== Example mapping for stage ''s''=0 of a transform for ''N''=16 datapoints ===
+
+{| class="wikitable"
+|+ '''Example mapping for stage ''s''=0 of a transform for ''N''=16 datapoints'''
+|-
+! align="center" |&nbsp;&nbsp; Datapoint ''d'' &nbsp;&nbsp; <br>(decimal)
+! &nbsp;&nbsp; Address (binary)<br>= ''d''<sub>3</sub>''d''<sub>2</sub>''d''<sub>1</sub>''d''<sub>0</sub> &nbsp;&nbsp;
+! &nbsp;&nbsp; P<sub>1</sub>,P<sub>0</sub> &nbsp;&nbsp;
+! &nbsp;&nbsp; Datapoint d' = <br>Replace ''d''<sub>''s''+1</sub>''d''<sub>''s''</sub> (''d''<sub>1</sub>''d''<sub>0</sub>)<br>with P<sub>1</sub>P<sub>0</sub> (reorder)
+! &nbsp;&nbsp; P'<sub>1</sub>,P'<sub>0</sub>       &nbsp;&nbsp;
+! &nbsp;&nbsp; bank = P'<sub>1</sub>P'<sub>0</sub> &nbsp;&nbsp;
+|-
+| align="center" | d00<br>d01<br>d02<br>d03 || align="center" | 0 0 0 0<br>0 0 0 1<br>0 0 1 0<br>0 0 1 1 || align="center" | 0,0<br>0,1<br>1,0<br>1,1 || align="center" | 0 0 0 0 = d00<br>0 0 0 1 = d01<br>0 0 1 0 = d02<br>0 0 1 1 = d03 || align="center" | 0,0<br>0,1<br>1,0<br>1,1 || align="center" | m0<br>m1<br>m2<br>m3
+|-
+| align="center" | d04<br>d05<br>d06<br>d07 || align="center" | 0 1 0 0<br>0 1 0 1<br>0 1 1 0<br>0 1 1 1 || align="center" | 0,1<br>0,0<br>1,1<br>1,0 || align="center" | 0 1 0 1 = d05<br>0 1 0 0 = d04<br>0 1 1 1 = d07<br>0 1 1 0 = d06 || align="center" | 0,0<br>0,1<br>1,0<br>1,1 || align="center" | m0<br>m1<br>m2<br>m3
+|-
+| align="center" | d08<br>d09<br>d10<br>d11 || align="center" | 1 0 0 0<br>1 0 0 1<br>1 0 1 0<br>1 0 1 1 || align="center" | 1,1<br>1,0<br>0,1<br>0,0 || align="center" | 1 0 1 1 = d11<br>1 0 1 0 = d10<br>1 0 0 1 = d09<br>1 0 0 0 = d08 || align="center" | 0,0<br>0,1<br>1,0<br>1,1 || align="center" | m0<br>m1<br>m2<br>m3
+|-
+| align="center" | d12<br>d13<br>d14<br>d15 || align="center" | 1 1 0 0<br>1 1 0 1<br>1 1 1 0<br>1 1 1 1 || align="center" | 1,0<br>1,1<br>0,0<br>0,1 || align="center" | 1 1 1 0 = d14<br>1 1 1 1 = d15<br>1 1 0 0 = d12<br>1 1 0 1 = d13 || align="center" | 0,0<br>0,1<br>1,0<br>1,1 || align="center" | m0<br>m1<br>m2<br>m3
+|}
+
+= TODO/NEXT/CONTINUE FROM HERE ------------------------------------------- =
+
+= Boundary condition, odd number of bits =
+
+If the number of bits is odd, we have a slight problem.  Everything is fine as before from stage 0 up through the penultimate stage ''S''-2.  But then things change for the final stage ''S''-1, where the toggling bits are the two outside bits ''d''<sub>''S''-1</sub> (fast toggle 0,1,0,1) and ''d''<sub>0</sub> (slow toggle 0,0,1,1).  In the previous case, where there were an even number of address bits, we knew that ''d''<sub>''S''-1</sub> was odd and ''d''<sub>0</sub> was even, and thus P<sub>''odd''</sub> would toggle 0,1,0,1 (or 1,0,1,0, depending on the value of the non-toggling bits) while P<sub>''even''</sub> would toggle 0,0,1,1 (or 1,1,0,0).
+
+In the case where the number of bits is odd, however, the two outside (toggling) bits ''d''<sub>''S''-1</sub> and ''d''<sub>0</sub> are both even.  Thus, as ''d''<sub>0</sub>''d''<sub>''S''-1</sub> count (00,01,10,11), P<sub>''odd''</sub> <i>does not change at all</i> (because the toggling bits are both even) while P<sub>''even''</sub> counts either (0,1,1,0) (or (1,0,0,1), depending on the value of the non-toggling bits) instead of its usual 0-0-1-1 (or 1-1-0-0).  Thus, if base the memory bank number on P<sub>''odd''</sub>P<sub>''even''</sub> we only get two memory banks repeated twice, e.g. 00-01-00-01, instead of the desired mapping to four separate memory banks 00-01-10-11
+
+<s>Talk about what happens in final stage when s==nbits and nbits is odd.</s>
+
+{| style="margin: 1em auto 1em auto"
+|-
+! Stage 0 &nbsp;&nbsp;&nbsp;&nbsp;
+! Stage 1 &nbsp;&nbsp;&nbsp;&nbsp;
+! Stage 2 &nbsp;&nbsp;&nbsp;&nbsp;
+|-
+| d0=0<u>'''00'''</u> || d0=<u>'''00'''</u>0 || d0=<u>'''0'''</u>0<u>'''0'''</u>
+|-
+| d1=0<u>'''01'''</u> || d2=<u>'''01'''</u>0 || d4=<u>'''1'''</u>0<u>'''0'''</u>
+|-
+| d2=0<u>'''10'''</u> || d4=<u>'''10'''</u>0 || d1=<u>'''0'''</u>0<u>'''1'''</u>
+|-
+| d3=0<u>'''11'''</u> || d6=<u>'''11'''</u>0 || d5=<u>'''1'''</u>0<u>'''1'''</u>
+|-
+| d4=1<u>'''00'''</u> || d1=<u>'''00'''</u>1 || d2=<u>'''0'''</u>1<u>'''0'''</u>
+|-
+| d5=1<u>'''01'''</u> || d3=<u>'''01'''</u>1 || d6=<u>'''1'''</u>1<u>'''0'''</u>
+|-
+| d6=1<u>'''10'''</u> || d5=<u>'''10'''</u>1 || d3=<u>'''0'''</u>1<u>'''1'''</u>
+|-
+| d7=1<u>'''11'''</u> || d7=<u>'''11'''</u>1 || d7=<u>'''1'''</u>1<u>'''1'''</u>
+|}
+
+https://skydrive.live.com/view.aspx?cid=8595D345F1A90105&resid=8595D345F1A90105%213371&app=WordPdf&wdo=1
+
+Try this: for stage s=S-1, instead of
+* d_s = d_(S-1) = P_s = P_1 (because S is even and thus S-1 is odd)
+and
+* d_(s+1) = d_0 = P_(s+1) = P_0,
+<br>
+do this maybe
+* d_s = d_(S-1) = xor(P_s,d_0) = xor(P_(S-1),d_0) = xor(P_0,d_0) (because S is odd and thus (S-1) is even) (also note xor(P_0,d_0) is same as P_0) (right?)
+and
+* d_(s+1) = d_S = d_1 (why? because d_(S-1)==d_0 sorta?) (because 
+and
+* d_1 = xor(P_(s+1),d_0) = xor(P_1,d_0)
+
+
+== Final equation for when nbits is odd and R==2 and B==1 ==
+
+= Algorithm 2: Final equation(s) for ''R''=2 and ''B''=1 =
+
+Equation for mapping addresses to banks for one butterly <i>(B==1)</i> at radix 2 <i>(r==2)</i>
+
+= The ... REST ... of the story? =
+[[FFT_Formal_Proof_-_Auxiliary_Info#Sketching_out_the_remainder_of_the_proof]]
+
+== Extension to more than one butterfly unit <i>(B > 1)</i>. ==
+
+=== Generalization of Algorithm 1, extended for any ''B''=2<sup>''i''</sup> and any number of address bits ''S'': mod<sub>''Mbits''</sub>''S''=0 ===
+
+<!-- == Algorithm 1: One radix-2 butterfly (''R''=2 and ''B''=1) and even number of address bits == -->
+
+Eventually we will find and show that, by extension, if we have
+* an FFT with ''B'' butterflies (and thus M=4''B'' memory banks);
+* a transform with ''S''=log<sub>2</sub>(''N'') stages such that mod<sub>''Mbits''</sub>(''S'')=0, where ''Mbits''=log<sub>2</sub> (''M'')
+* (e.g. ''B''=1&rArr;''M''=4&rArr;''Mbits''=2 ''and'' mod<sub>''Mbits''</sub>(''S'')=mod<sub>2</sub>(''S'')=0&rArr;number of stages ''S'' is even);
+
+==== everything from here down is wrong, i think; should probably instead copy and modify finished algorithm 1 from up above ====
+
+The mapping of any given datapoint
+: ''d'' =''d''<sub>''S''-1</sub>''d''<sub>''S''-2</sub>...''d''<sub>1</sub>''d''<sub>0</sub>
+to its proper memory bank
+: ''m''=''m''<sub>''Mbits''-1</sub>''m''<sub>''Mbits''-2</sub>...''m''<sub>1</sub>''m''<sub>0</sub>
+is as follows:
+* ''m''<sub>''Mbits''-1</sub> = ''P''<sub>(''Mbits''-1)/''Mbits''</sub>
+* ''m''<sub>''Mbits''-2</sub> = ''P''<sub>(''Mbits''-2)/''Mbits''</sub>
+* ''m''<sub>1</sub> = ''P''<sub>1/''Mbits''</sub>
+* ''m''<sub>0</sub> = ''P''<sub>0/''Mbits''</sub>
+where
+* ''P''<sub>''Mbits''-1/''Mbits''</sub> =  Parity(''d''<sub>''S''-1</sub>,''d''<sub>''S''-''Mbits''-1</sub>...''d''<sub>2''Mbits''-1</sub>,''d''<sub>''Mbits''-1</sub>)
+is the parity of all those bits ''d''<sub>''i''</sub> such that ''i'' mod ''Mbits'' = (''Mbits''-1); and
+* ''P''<sub>''Mbits''-2/''Mbits''</sub> =  Parity(''d''<sub>''S''-2</sub>,''d''<sub>''S''-''Mbits''-2</sub>...''d''<sub>2''Mbits''-2</sub>,''d''<sub>''Mbits''-2</sub>)
+is the parity of all those bits ''d''<sub>''i''</sub> such that ''i'' mod ''Mbits'' = (''Mbits''-2); and
+* ''P''<sub>1/''Mbits''</sub> =  Parity(''d''<sub>''S''-(''Mbits''-1)</sub>,''d''<sub>''S''-(2''Mbits''-1)</sub>...''d''<sub>''Mbits''+1</sub>,''d''<sub>1</sub>)
+is the parity of all those bits ''d''<sub>''i''</sub> such that ''i'' mod ''Mbits'' = 1; and
+* ''P''<sub>0/''Mbits''</sub> =  Parity(''d''<sub>''S''-(''Mbits'')</sub>,''d''<sub>''S''-(2''Mbits'')</sub>...''d''<sub>''Mbits''</sub>,''d''<sub>0</sub>)
+is the parity of all those bits ''d''<sub>''i''</sub> such that ''i'' mod ''Mbits'' = 0; and
+The equations thus work for number of datapoints ''N''=16,64,256... and thus log(''N'')=4,6,8... (even) but not for ''N''=8,32,128...where log(''N'')=3,5,7... is odd.
+
+== Extension to radix <i>R > 2</i>. ==
+
+== Extension to longer pipelines. ==
+
+= Nomenclature (Symbols) =
+
+We will try to use symbols consistently throughout this writeup, as described by this alphabetically-ordered reference table.  
+
+'''''Italicized''''' symbols are numbers, '''non-italicized''' symbols are names.
+
+'''lower-case''' symbols are variables, '''UPPER-CASE''' symbols are constant (for a given FFT).
+
+{|class="wikitable"
+! Symbol
+! Meaning
+! Notes
+|-
+| align="center" | ''B'' || How many butterfly units
+| To complete a transform for a given number of datapoints ''N''>=8, an FFT with one butterfly unit<br>(''B''=1) generally takes four times as long as an FFT with four butterfly units (''B''=4).
+|-
+| align="center" | ''d<sub>i</sub>'' || Datapoint bit number
+| ''d''<sub>0</sub> is always the least-significant bit (LSB).  Example: datapoint decimal d13 has four bits ''d''<sub>3</sub>''d''<sub>2</sub>''d''<sub>1</sub>''d''<sub>0</sub> = 1101 &nbsp;&nbsp;
+|-
+| align="center" | d''i'' || A specific datapoint
+| An eight-point transform has datapoints d0 through d7
+|-
+| align="center" | ''i'' || Unknown integer
+| We usually start numbering from ''i''=0
+|-
+| align="center" | ''M'' || How many memory banks
+| For purposes of this proof ''M''=''4B''
+|-
+| align="center" | ''m'' || Memory bank
+| Generally need four memory banks per butterfly e.g. ''m''=0 through ''m''=7 for two butterflies (''B''=2).
+|-
+| align="center" | m''i'' || A specific memory bank
+| Generally need four memory banks per butterfly e.g. m0 through m7 for two butterflies (''B''=2).
+|-
+| align="center" | ''m<sub>i</sub>'' || Memory bank bit number
+| Generally need four memory banks per butterfly e.g. ''m''<sub>2</sub>''m''<sub>1</sub>''m''<sub>0</sub>={000,001 ... 111} for two butterflies (''B''=2).
+|-
+| align="center" | ''Mbits'' || How many bits in each mem bank number ''m''
+| ''Mbits'' = log<sub>2</sub>(''M'')
+|-
+| align="center" | ''N'' || Number of datapoints to transform
+| A power of two, e.g. 8, 16, 1024 or 8096
+|-
+| align="center" | ''P<sub>o</sub>'' or Po || Parity of odd bits
+| Example: decimal 13 has four bits ''d''<sub>3</sub>''d''<sub>2</sub>''d''<sub>1</sub>''d''<sub>0</sub> = 1101; thus ''P<sub>o</sub>'' is parity(''d''<sub>3</sub>,''d''<sub>1</sub>) = parity(1,0) = 1
+|-
+| align="center" | ''P<sub>e</sub>'' or Pe || Parity of even bits
+| Example: decimal 13 has four bits ''d''<sub>3</sub>''d''<sub>2</sub>''d''<sub>1</sub>''d''<sub>0</sub> = 1101; thus ''P<sub>o</sub>'' is parity(''d''<sub>2</sub>,''d''<sub>0</sub>) = parity(1,1) = 0
+|-
+| align="center" | ''R'' || Radix
+| Default is 2
+|-
+| align="center" | ''S'' || Number of stages in a transform
+| An eight-point transform has three stages, so S=3
+|-
+| align="center" | ''s'' || Stage number
+| An eight-point transform has three stages ''s=0,'' ''s=1'' and ''s=2.''
+|}
+
+<s>For technical reasons (laziness actually), italics and subscripts might occasionally be dropped, e.g. you'll see d0 instead of <i>d<sub>0</sub></i> etc.  I'll hope to fix this later...</s>
+
+==== Notes/TODO ====
+
+Nomenclature section should be referenced way up front at the beginning.
+
+OLD: Establish meaning of symbols s (stage number), n_s (how many stages), b_i (bit number i, where b_0 is LSB and b_S is MSB maybe), n_b, r, n_B etc.
+
+= Housekeeping/Schedule (or: how/when I'm gonna be done with this) =
+
+Wanna be done by <tt>FRIIIIIDAYYYYYY</tt>!  Not gonna happen.
+
+What <i>will</i> be done by Friday:
+* checkoff list for what will be done when (see below)
+
+Checkoff list:
+
+   Target     Actual
+   Finish     Finish    Task
+  ---------  ---------  ----------------------------------------------
+  Tue 11/19  Tue 11/19  Move the old stuff to an auxiliary page. DONE!
+  ...
+  Tue 11/19  Tue 11/19  Clean up the outline, figure out where to put
+                        the "nomenclature" section (see below)
+  ...
+  Tue 11/19  xxx xx/xx  Build a timeline for what gets done when, 
+                        working like twelve hours a week or whatever.
+  ...
+  Tue 11/19  Tue 11/19  Start on nomenclature section: what is N, n, N_B etc. 
+  ...
+  Thu 11/19  Tue 11/19  Finish nomenclature section: what is N, n, N_B etc. 
+  ...
+  Thu 11/19  xxx xx/xx  Continue with the proof, in order of sections not finished
+  ...
+  TBD List of sections, including when each one will be done
+  ...
+  xxx xx/xx  xxx xx/xx  Section 5
+  xxx xx/xx  xxx xx/xx    5.1 The equation so far
+  xxx xx/xx  xxx xx/xx    5.2 Boundary condition, odd number of bits
+  xxx xx/xx  xxx xx/xx    5.3 Boundary condition, even number of bits
+  xxx xx/xx  xxx xx/xx    5.4 Final equation for r==2 and B==1
+  xxx xx/xx  xxx xx/xx    Final polish of section 5
+  ...
+  xxx xx/xx  xxx xx/xx  Section 6
+  xxx xx/xx  xxx xx/xx    6.1 Extension to more than one butterfly unit (B > 1).
+  xxx xx/xx  xxx xx/xx    6.2 Extension to radix r > 2.
+  xxx xx/xx  xxx xx/xx    6.3 Extension to longer pipelines.
+
+= Housekeeping/TODO list =
+
+== TODO: LaTeX ==
+
+Later: replace html page with a latex page for publication.
+
+== TODO: Notification list ==
+
+How to sign up for notification of when the proof is finished.
+
+Send me mail, I'll put you on a list and notify you when the proof is done (link to profile page on vlsiwebsite).  Or maybe look at the schedule (link to schedule section above/below).
+
+== TODO: Nomenclature ==
+
+Go back and recheck entire proof, see if it is consistent with nomenclature section 9.
+
+== TODO: FFT Generator ==
+
+Make sure FFT generator (correctly) uses algorithm described in the formal proof!
+
+=Notes=
+
+Hand-written notes where the proof originally was developed:
+
+https://vlsiweb.stanford.edu/mediawiki/index.php/File:Formal_proof_notes.pdf
+
+
+That algorithm as implemented in the Perl test program:
+<pre>
+############################################################################
+# E.g. for 8 datapoints
+#   stage 0 ($op1,$op2) will be {(0,1),(2,3),(4,5),(6,7)} maybe
+#   stage 1 ($op1,$op2) will be {(0,2),(4,6),(1,3),(5,7)} maybe
+#   stage 2 ($op1,$op2) will be {(0,4),(1,5),(2,6),(3,7)} maybe
+
+# Normal treatment for stages 0 through nstages-2
+if ($s != ($nstages-1)) {
+    $op1 = smart_replace($op1, $s);
+    $op1 = smart_replace($op1, $s+1);
+
+    $op2 = smart_replace($op2, $s);
+    $op2 = smart_replace($op2, $s+1);
+}
+
+# Last stage nstages-1 needs special treatment.
+elsif ($s%2 == 1) {
+
+    # Even number of bits; use zero instead of s+1 maybe.
+    $op1 = smart_replace($op1, $s);
+    $op1 = smart_replace($op1, 0);
+
+    $op2 = smart_replace($op2, $s);
+    $op2 = smart_replace($op2, 0);
+}
+else {
+    # Odd number of bits; gotta do sumpm crazy maybe.
+    $op1 = weird_replace($op1, $s);
+    $op2 = weird_replace($op2, $s);
+}
+
+# Swizzle to assign correct bank & row to $op1, $op2
+my ($b1, $r1) = swizzler::swizzle($op1, $npoints, 4*$nunits);
+my ($b2, $r2) = swizzler::swizzle($op2, $npoints, 4*$nunits);
+
+##############################################################################
+sub smart_replace {
+    # In the given number $n, replace bit $i with new bit $b
+    # If $i is  odd, new bit $b is the parity of the  odd bits of $n
+    # If $i is even, new bit $b is the parity of the even bits of $n
+    #
+    my $n = shift;
+    my $i = shift;
+
+    my $newbit = $i%2 ? parity_odd($n) : parity_even($n);
+    $n = replace_bit($n, $i, $newbit);    # Put $newbit into $n at position $i
+    return $n;
+}
+
+sub weird_replace {
+    # Given number $n and ultimate stage $s, where $s is even, do some weird $#!?
+    my $n = shift;
+    my $s = shift;
+
+    # This is supposed to work at least for when nbits(datapoints) is odd.  i think.
+    my $b0 = ($n & 0x1);
+    my $b1 = ($n & 0x2) >> 1;
+
+    my $new_top_bit = parity_even($n) ^ $b1;
+    my $new_b1 = parity_odd($n) ^ $b1 ^ $b0;
+    my $new_b0 = $b1 ^ $b0;  # Complicated enough yet!?
+
+    $n = replace_bit($n,$s,$new_top_bit); # Put $new_top_bit into $n at position $s
+    $n = replace_bit($n, 1,$new_b1);      # Put $new_b1 into $n at position 1
+    $n = replace_bit($n, 0,$new_b0);      # Put $new_b0 into $n at position 0 (LSB right?)
+
+    return $n;
+}
+
+</pre>
+
+= Other Notes, Trash and Auxiliary Info =
+
+[[FFT Formal Proof v0 (old)]]
+
+[[FFT Formal Proof - Auxiliary Info]]
+
+[[FFT_Formal_Proof_-_Auxiliary_Info#Trash]]
+
+== Developing the basic equation for one radix-2 butterfly <i>(R==2 and B==1)</i> ==
+
+=== The equation so far ===
+
+
+[Summarize final equation here, plus maybe an example for n==16 (note number of bits must be even) or something.  Like in the Takala paper.]
+
+<b>NEXT: ADD LINK TO TAVALA PAPER HERE FOR REFERENCE</b>
+
+http://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=1205957
+
+http://ieeexplore.ieee.org/xpls/abs_all.jsp?arnumber=1205957&tag=1
+
+http://genesis2.stanford.edu/mediawiki/index.php/File:Takala_equations.jpg
+
+[[File:Takala_equations.jpg|600px|border]]
+
+=== Example ===
+
+{| class="wikitable"
+|+ '''An example table'''
+|-
+! &nbsp;&nbsp; Datapoint                   &nbsp;&nbsp;
+! &nbsp;&nbsp; Address (binary)            &nbsp;&nbsp;
+! &nbsp;&nbsp; P<sub>1</sub>,P<sub>0</sub> &nbsp;&nbsp;
+! &nbsp;&nbsp; bank                        &nbsp;&nbsp;
+|-
+| align="center" | d00<br>d01<br>d02<br>d03 || align="center" | 0 0 0 0<br>0 0 0 1<br>0 0 1 0<br>0 0 1 1 || align="center" | 0,0<br>0,1<br>1,0<br>1,1 || align="center" | m0<br>m1<br>m2<br>m3
+|-
+| align="center" | d04<br>d05<br>d06<br>d07 || align="center" | 0 1 0 0<br>0 1 0 1<br>0 1 1 0<br>0 1 1 1 || align="center" | 0,1<br>0,0<br>1,1<br>1,0 || align="center" | m1<br>m0<br>m3<br>m2
+|-
+| align="center" | d08<br>d09<br>d10<br>d11 || align="center" | 1 0 0 0<br>1 0 0 1<br>1 0 1 0<br>1 0 1 1 || align="center" | 1,1<br>1,0<br>0,1<br>0,0 || align="center" | m3<br>m2<br>m1<br>m0
+|-
+| align="center" | d12<br>d13<br>d14<br>d15 || align="center" | 1 1 0 0<br>1 1 0 1<br>1 1 1 0<br>1 1 1 1 || align="center" | 1,0<br>1,1<br>0,0<br>0,1 || align="center" | m2<br>m3<br>m0<br>m1
+|}
+
+=== another trash block ===
+
+where
+: if (''s''==''S''-1) then d'_0 = P_0 and d'_s = P_1 and all other d'_j = d_j
+: else d'_s = P_s and d'_(s+1) = P_(s+1) and all other d'_j = d_j
+
+=== another trash block ===
+
+<s>
+Given a transform with an even number of stages ''S'', that is, ''S''=log<sub>2</sub>(''N'') is an even number where ''N'' is the number of datapoints to be transformed (note that the number of address bits is also equal to ''S''); for one butterfly (''B''=1) we should have four memory banks (''M''=4) numbered 00 to 11 i.e. ''m''<sub>1</sub>''m''<sub>0</sub>={00,01,10,00}.  The mapping of any given datapoint 
+: d=''d''<sub>''S''-1</sub>''d''<sub>''S''-2</sub>...''d''<sub>1</sub>''d''<sub>0</sub>
+to its proper memory bank
+: m=''m''<sub>1</sub>''m''<sub>0</sub>
+is as follows:
+* ''m''<sub>1</sub> = ''P''<sub>1</sub> = ''P''<sub>odd</sub>
+* ''m''<sub>0</sub> = ''P''<sub>0</sub> = ''P''<sub>even</sub>
+</s>
+
+<s>
+The equations thus work for number of datapoints ''N''=16,64,256... and thus log(''N'')=4,6,8... (even) but not for ''N''=8,32,128...where log(''N'')=3,5,7... is odd.
+</s>
+
+<s>
+need to define P<sub>''i''</sub> for the range ''i''=0 to ''S'' and number of bits ''N''
+<br>then we can say
+</s>
+
+<s>
+where
+: if (''j''==''s'') then <i>d</i>'<sub>''j''</sub> = P<sub>''j''</sub>
+: else <i>d'</i><sub>''j''</sub> = d<sub>''j''</sub>
+and P<sub>''j''</sub> is defined as
+</s>
+
+<s>
+: if (''j''==''S''-1) then P<sub>''j''</sub> = P<sub>''S''-1</sub>
+
+''d<sub>i</sub>'' = ''P<sub>s</sub>'' = P<sub>1</sub> = P<sub>odd</sub> and ''d''<sub>0</sub> = ''P<sub>s</sub>'' = P<sub>0</sub> = P<sub>even</sub>
+: <i>dp</i>'<sub>i</sub> = <i>d</i>'<sub>''S''-1</sub><i>d</i>'<sub>''S''-2</sub>...<i>d</i>'<sub>1</sub><i>d</i>'<sub>0</sub>
+where 
+: if ''s''==''i'' and ''s''==''S''-1 then ''i'' is odd and ''d<sub>i</sub>'' = ''P<sub>s</sub>'' = P<sub>1</sub> = P<sub>odd</sub> and ''d''<sub>0</sub> = ''P<sub>s</sub>'' = P<sub>0</sub> = P<sub>even</sub>
+: else if ''s''==''i'' and ''s''!=''S''-1) then ''d<sub>i</sub>'' = ''P<sub>s</sub>'' and ''d''<sub>''i''+1</sub> = ''P'<sub>''s''+1</sub>
+</s>

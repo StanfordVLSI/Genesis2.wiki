@@ -1,0 +1,29 @@
+== Older style (still supported) Auxiliary Methods ==
+
+[[Genesis2#Auxiliary_Methods|Back To Main Genesis2 Auxiliary Methods Guide]]
+
+; sub get_instance_name: Returns the name of the current instance
+<pre>//; my $someObj_inst_name = $someObj->get_instance_name();</pre>
+
+''Example: Before (SystemVerilog)''
+<pre>
+Adder#(.w(8),.n(4)) MyAdder(.in1(a),.in2(b),.out(c));
+</pre>
+
+''After (Genesis2)''
+<pre>
+//; my $my_adder = generate('Adder', 'MyAdder', w=>8, n=>4);
+`$my_adder->get_module_name()` `$my_adder->get_instance_name()`
+     (.in1(a), .in2(b), .out(c));
+</pre>
+
+Also see ''sub instantiate,'' [[Genesis2#Auxiliary_Methods|here]].
+
+; sub get_module_name: Returns the '''uniquified''' module name. This task is especially important since whenever we declare a new module we don't really know whether or not it is going to be uniquified, and how many uniquifations of this module already happened. This enables us to leave the dirty work for Genesis.
+<pre>
+//; my $module_name = $self->get_module_name();
+module `$module_name` (input logic Clk, ... );
+
+// parameterized module code comes here 
+endmodule
+</pre>

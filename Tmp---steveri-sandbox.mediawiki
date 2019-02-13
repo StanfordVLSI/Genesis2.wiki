@@ -1,0 +1,42 @@
+=== Example mapping for final stage ''s''=''S''-1 of a transform for ''N''=16 datapoints and one butterfly (''B''=1) ===
+
+{| class="wikitable"
+|+ '''Example mapping for final stage ''s''=''S''-1 of a transform<br> for ''N''=16 datapoints and one butterfly (''B''=1)'''
+|-
+! align="center" |Datapoint<br>&nbsp;&nbsp; ''d''=''d''<sub>3</sub>''d''<sub>2</sub>''d''<sub>1</sub>''d''<sub>0</sub> &nbsp;&nbsp;
+
+! align="center" | Reorder 1 (rotate)<br><i>d'</i> = ''d''<sub>3</sub>''d''<sub>0</sub>''d''<sub>2</sub>''d''<sub>1</sub>
+
+!Parity<br>&nbsp;&nbsp; P'<sub>1</sub>,P'<sub>0</sub>    &nbsp;&nbsp;
+! Reorder 2 (replace) <br><i>d"</i> = P'<sub>3</sub>P'<sub>2</sub><i>d'</i><sub>1</sub><i>d'</i><sub>0</sub>
+! Parity     <br>&nbsp; P"<sub>1</sub>,P"<sub>0</sub>    &nbsp;
+! Memory bank<br>&nbsp;&nbsp; m = P"<sub>1</sub>P"<sub>0</sub> &nbsp;&nbsp;
+|-
+| align = "center" | d00= <u><b>0</b></u> 0 0 <u><b>0</b></u><br>	d08= <u><b>1</b></u> 0 0 <u><b>0</b></u><br>	d01= <u><b>0</b></u> 0 0 <u><b>1</b></u><br>	d09= <u><b>1</b></u> 0 0 <u><b>1</b></u>
+| align = "center" | <u><b>0 0</b></u> 0 0<br> <u><b>1 0</b></u> 0 0<br>	<u><b>0 1</b></u> 0 0<br>	<u><b>1 1</b></u> 0 0
+| align = "center" | 0,0<br>	1,0<br>	0,1<br>	1,1
+| align = "center" | 0 0 0 0 =d00<br>	1 0 0 0 =d08<br>	0 1 0 0 =d04<br>	1 1 0 0 =d12
+| align = "center" | 0,0<br>	1,0<br>	0,1<br>	1,1
+| align = "center" | m0<br>	m1<br>	m2<br>	m3
+|-
+| align = "center" | d02= 0 0 1 0<br>	d10= 1 0 1 0<br>	d03= 0 0 1 1<br>	d11= 1 0 1 1
+| align = "center" | 0 0 0 1<br>	1 0 0 1<br>	0 1 0 1<br>	1 1 0 1
+| align = "center" | 0,1<br>	1,1<br>	0,0<br>	1,0
+| align = "center" | 0 1 0 1 =d05<br>	1 1 0 1 =d13<br>	0 0 0 1 =d01<br>	1 0 0 1 =d09
+| align = "center" | 0,0<br>	1,0<br>	0,1<br>	1,1
+| align = "center" | m0<br>	m1<br>	m2<br>	m3
+|-						
+| align = "center" | d04= 0 1 0 0<br>	d12= 1 1 0 0<br>	d05= 0 1 0 1<br>	d13= 1 1 0 1
+| align = "center" | 0 0 1 0<br>	1 0 1 0<br>	0 1 1 0<br>	1 1 1 0
+| align = "center" | 1,0<br>	0,0<br>	1,1<br>	0,1
+| align = "center" | 1 0 1 0 =d10<br>	0 0 1 0 =d02<br>	1 1 1 0 =d14<br>	0 1 1 0 =d06
+| align = "center" | 0,0<br>	1,0<br>	0,1<br>	1,1
+| align = "center" | m0<br>	m1<br>	m2<br>	m3
+|-						
+| align = "center" | d06= 0 1 1 0<br>	d14= 1 1 1 0<br>	d07= 0 1 1 1<br>	d15= 1 1 1 1
+| align = "center" | 0 0 1 1<br>	1 0 1 1<br>	0 1 1 1<br>	1 1 1 1
+| align = "center" | 1,1<br>	0,1<br>	1,0<br>	0,0
+| align = "center" | 1 1 1 1 =d15<br>	0 1 1 1 =d07<br>	1 0 1 1 =d11<br>	0 0 1 1 =d03
+| align = "center" | 0,0<br>	1,0<br>	0,1<br>	1,1
+| align = "center" | m0<br>	m1<br>	m2<br>	m3
+|}
