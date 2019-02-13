@@ -1,4 +1,4 @@
- <img src="files/Takala_equations.jpg" width="600px" border="1"> 
+ <img src="files/Takala_equations.jpg" width="600px" border="1"></img>
 
 
 [[Image:files/Takala_equations.jpg|600px|border]]
