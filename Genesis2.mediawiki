@@ -76,7 +76,9 @@ Meanwhile, you can access Genesis2 via the public Stanford GUI [http://vlsiweb.s
 = Getting Started With Genesis2 =
 == Setting Your Environment ==
 === Setting Genesis2 Mode for Emacs/Xemacs ===
-If you use ''emacs'' or ''xemacs'' and would like to use genesis2-mode, download [[https://github.com/StanfordVLSI/Genesis2/wiki/files/Mmm.tar.bz2|Mmm.tar.bz2 tar file]] and then...
+If you use ''emacs'' or ''xemacs'' and would like to use genesis2-mode, download 
+[[ https://github.com/StanfordVLSI/Genesis2/wiki/files/Mmm.tar.bz2 | Mmm.tar.bz2 tar file ]] 
+and then...
 
 # Unpack the mmm files and directory: <pre>tar xjf Mmm.tar.bz2</pre>
 # Install the new code in your .emacs and/or .xemacs/init.el file(s):<pre>./mmm-install.csh</pre>
