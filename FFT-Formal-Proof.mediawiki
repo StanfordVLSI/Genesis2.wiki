@@ -1,8 +1,10 @@
 [[ #nomenclature-symbols | ''Nomenclature'' section ]] 
 
-[[#nomenclature-symbols]]
+[[# nomenclature-symbols]]
 
 [#foo]
+
+[ #foo ]
 
 <a href="#foo">foofoo</a>
 
