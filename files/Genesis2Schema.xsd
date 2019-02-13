@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schema xmlns="http://www.w3.org/2001/XMLSchema"
+		targetNamespace="Genesis2Schema.xsd"
+		xmlns:cgns="Genesis2Schema.xsd">
+	
+	<annotation>
+		<documentation>
+		This is Genesis2's Schema
+		</documentation>
+	</annotation>
+	
+	<element name="HierarchyTop" type="cgns:HierarchyTopType" />
+
+
+	<complexType name="HierarchyTopType">
+		<sequence>
+			<element name="BaseModuleName" type="string" maxOccurs="1"
+				minOccurs="0">
+			</element>
+            <element name="UniqueModuleName" type="string" maxOccurs="1" minOccurs="0"></element>
+            <element name="InstanceName" type="string" maxOccurs="1"
+				minOccurs="0">
+			</element>
+			<element name="Parameters" type="cgns:ParametersType"
+				maxOccurs="1" minOccurs="0">
+			</element>
+			<element name="SubInstances" type="cgns:SubInstancesType"
+				maxOccurs="1" minOccurs="0">
+			</element>
+            <element name="ImmutableParameters" type="cgns:ImmutableParametersType" maxOccurs="1" minOccurs="0" />
+        </sequence>
+	</complexType>
+          
+    <complexType name="ParametersType">
+    	<sequence>
+            <element name="ParameterItem" type="cgns:ParameterItemType" maxOccurs="unbounded" minOccurs="0"></element>
+        </sequence>
+    </complexType>
+
+    <complexType name="RangeType">
+    	<choice>
+    		<element name="List" type="string" maxOccurs="unbounded"
+    			minOccurs="0">
+    		</element>
+    		<sequence>
+    			<element name="Min" type="string" maxOccurs="1"
+    				minOccurs="0">
+    			</element>
+    			<element name="Max" type="string" maxOccurs="1"
+    				minOccurs="0">
+    			</element>
+    			<element name="Step" type="string" maxOccurs="1"
+    				minOccurs="0">
+    			</element>
+    		</sequence>
+    	</choice>
+    </complexType>
+
+    <complexType name="ImmutableParametersType">
+    	<sequence>
+    		<element name="ParameterItem" type="cgns:ParameterItemType" maxOccurs="unbounded" minOccurs="0"></element>
+    	</sequence>
+    </complexType>
+
+    <complexType name="ParameterItemType">
+    	<sequence>
+    		<element name="Name" type="string" maxOccurs="1"
+    			minOccurs="1">
+    		</element>
+    		<element name="Doc" type="string" maxOccurs="1"
+    			minOccurs="0">
+    		</element>
+    		<choice>
+    			<sequence>
+    				<element name="Val" type="string" maxOccurs="1"
+    					minOccurs="1">
+    				</element>
+    				<element name="Range" type="cgns:RangeType"
+    					maxOccurs="1" minOccurs="0">
+    				</element>
+    			</sequence>
+    			<element name="HashType" type="cgns:HashTypeType"
+    				maxOccurs="1" minOccurs="1">
+    			</element>
+    			<element name="ArrayType" type="cgns:ArrayTypeType"
+    				maxOccurs="1" minOccurs="1">
+    			</element>
+    			<element name="InstancePath" type="string" maxOccurs="1" minOccurs="1"></element>
+    		</choice>
+    	</sequence>
+    </complexType>
+
+    <complexType name="SubInstancesType">
+    	<sequence>
+    		<element name="SubInstanceItem" type="cgns:SubInstanceItemType" maxOccurs="unbounded" minOccurs="0"></element>
+    	</sequence>
+    </complexType>
+
+    <complexType name="SubInstanceItemType">
+    	<sequence>
+    		<element name="BaseModuleName" type="string" maxOccurs="1"
+    			minOccurs="0">
+    		</element>
+    		<element name="UniqueModuleName" type="string" maxOccurs="1"
+    			minOccurs="0">
+    		</element>
+    		<element name="InstanceName" type="string" maxOccurs="1"
+    			minOccurs="1">
+    		</element>
+    		<choice>
+    			<sequence>
+    				<element name="Parameters"
+    					type="cgns:ParametersType" maxOccurs="1" minOccurs="0">
+    				</element>
+    				<element name="ImmutableParameters"
+    					type="cgns:ImmutableParametersType" maxOccurs="1"
+    					minOccurs="0" />
+    				<element name="SubInstances"
+    					type="cgns:SubInstancesType" maxOccurs="1" minOccurs="0">
+    				</element>
+                </sequence>
+                <element name="CloneOf" type="cgns:CloneOfType" maxOccurs="1" minOccurs="0"></element>
+            </choice>
+
+    	</sequence>
+    </complexType>
+
+    <complexType name="ArrayTypeType">
+    	<sequence>
+    		<element name="ArrayItem" type="cgns:ArrayItemType" maxOccurs="unbounded" minOccurs="0"></element>
+    	</sequence>
+    </complexType>
+    
+    <complexType name="HashTypeType">
+    	<sequence>
+    		<element name="HashItem" type="cgns:HashItemType" maxOccurs="unbounded" minOccurs="0"></element>
+    	</sequence>
+    </complexType>
+    
+    <complexType name="ArrayItemType">
+    	<choice>
+    		<element name="Val" type="string" maxOccurs="1"
+    			minOccurs="1">
+    		</element>
+    		<element name="ArrayType" type="cgns:ArrayTypeType"
+    			maxOccurs="1" minOccurs="1">
+    		</element>
+    		<element name="HashType" type="cgns:HashTypeType"
+    			maxOccurs="1" minOccurs="1">
+    		</element>
+    		<element name="InstancePath" type="string" maxOccurs="1" minOccurs="1"></element>
+    	</choice>
+    </complexType>
+    
+    <complexType name="HashItemType">
+    	<sequence>
+    		<element name="Key" type="string" maxOccurs="1"
+    			minOccurs="1">
+    		</element>
+    		<choice>
+    			<element name="Val" type="string" maxOccurs="1"
+    				minOccurs="1">
+    			</element>
+    			<element name="HashType" type="cgns:HashTypeType"
+    				maxOccurs="1" minOccurs="1">
+    			</element>
+    			<element name="ArrayType" type="cgns:ArrayTypeType"
+    				maxOccurs="1" minOccurs="1">
+    			</element>
+    			<element name="InstancePath" type="string" maxOccurs="1" minOccurs="1"></element>
+    		</choice>
+
+    	</sequence>
+    </complexType>
+
+    <complexType name="CloneOfType">
+    	<sequence>
+    		<element name="InstancePath" type="string" maxOccurs="1" minOccurs="1"></element>
+    	</sequence>
+    </complexType>
+</schema>
