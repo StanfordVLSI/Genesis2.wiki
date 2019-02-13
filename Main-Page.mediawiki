@@ -1,5 +1,5 @@
 = What is Genesis2? =
-Genesis2 is a &lt;i&gt;chip generator&lt;/i&gt; originally developed at Stanford University.
+Genesis2 is a <i>chip generator</i> originally developed at Stanford University.
 
 [[Main Page | test link to main page / self]]
 
@@ -16,9 +16,9 @@ Genesis2 is a &lt;i&gt;chip generator&lt;/i&gt; originally developed at Stanford
 
 = Download and Install Genesis2 =
 
-&lt;!-- To download Genesis2 tar ball, please contact Ofer Shacham [mailto:shacham@stanford.edu email]. --&gt;
-&lt;!-- Genesis2 tar ball should be available by clicking this link:  --&gt;
-&lt;!-- * [http://genesis2.stanford.edu/mediawiki/images/6/60/R11879-bsd.tar.bz2 Genesis2 tar ball &quot;R11879-bsd.tar.bz2&quot;] --&gt;
+<!-- To download Genesis2 tar ball, please contact Ofer Shacham [mailto:shacham@stanford.edu email]. -->
+<!-- Genesis2 tar ball should be available by clicking this link:  -->
+<!-- * [http://genesis2.stanford.edu/mediawiki/images/6/60/R11879-bsd.tar.bz2 Genesis2 tar ball &quot;R11879-bsd.tar.bz2&quot;] -->
 
 == Github ==
 
@@ -48,7 +48,7 @@ Download the tar ball, then follow the installation instructions.
 
 = Creating Chip Generators Using Genesis2 =
 
-Use '''Genesis2''' to create your own chip generator (see below).&lt;br&gt;
+Use '''Genesis2''' to create your own chip generator (see below).<br>
 Use '''the Genesis2 GUI''' to generate chips (see below).
 
 == Genesis2 ==
