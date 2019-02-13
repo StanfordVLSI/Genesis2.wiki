@@ -1,5 +1,9 @@
- <img src="files/Takala_equations.jpg" width="600px" border="1"></img>
+abc
+<img src="files/Takala_equations.jpg" width="600px" border="1"></img>
 
+def<img src="files/Takala_equations.jpg" width="600px" border="1"></img>
+
+defg <img src="files/Takala_equations.jpg" width="600px" border="1"></img>
 
 [[Image:files/Takala_equations.jpg|600px|border]]
 
