@@ -1,14 +1,6 @@
 = What is Genesis2? =
 Genesis2 is a <i>chip generator</i> originally developed at Stanford University.
 
-[[File:Shacham_email.jpg | Ofer Shacham]]
-
-[[File:wiki_files/Shacham_email.jpg | Ofer Shacham]]
-
-[[https://raw.githubusercontent.com/wiki/StanfordVLSI/Genesis2/wiki_files/Shacham_email.jpg | foo]]
-
-[[wiki_files/Shacham_email.jpg | foo]]
-
 == What is a chip generator? ==
 ;In a nutshell...
 :The Chip Generator (CG) is a design system for automatically producing custom application-specific integrated circuits (ASICs).
@@ -83,7 +75,7 @@ The GUI is a convenient graphical user interface with which to generate chips fr
 == Accessing the Genesis2 Wiki ==
 * [[Special:UserLogin|Login|Create User Account]] -- You can modify the wiki if you have an account, otherwise it is read only.  If you are new to this wiki and want or need an account, email one of the following Wiki administrators and ask for one:
 
-  [[File:Shacham_email.jpg | Ofer Shacham]] - [[File:SteveAtStanfordDotEdu.jpg | Steve Richardson]] - [[File:WachsAtStanfordDotEdu.jpg | Megan Wachs]]
+  [[file/Shacham_email.jpg | Ofer Shacham]] - [[file/SteveAtStanfordDotEdu.jpg | Steve Richardson]] - [[file/WachsAtStanfordDotEdu.jpg | Megan Wachs]]
 
 
 ===About This Mediawiki Installation===

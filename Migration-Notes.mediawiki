@@ -17,6 +17,11 @@ See kiwi:genesis2_wiki_migration/migrate.py
 * Undo html-ification of font directives
   "&lt;" => "<" and "&gt;" => ">"
 
+* Replace all "File:" refs w/ "file/" refs e.g.
+
+    BEFORE: <mediawiki xmlns="http://www.mediawiki.org/xml/export-0.10/"...
+    AFTER:  <mediawiki></pre>
+
 
 
 = EXPORTING THE OLD WIKI =
