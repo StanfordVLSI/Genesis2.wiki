@@ -11,7 +11,14 @@ Meanwhile, continue reading this paper if you like, but read on at your own risk
 A detailed description of the problem we want to solve can be found in the 2013 VLSI-SoC paper
 * [http://ieeexplore.ieee.org/xpls/abs_all.jsp?arnumber=6673242 <b>An area-efficient minimum-time FFT schedule using single-ported memory,</b> Richardson, Shacham, Markovic and Horowitz. <i>Proceedings of the 21st IFIP/IEEE International Conference on VLSI (VLSI-SoC), 2013.</i>]
 
-To summarize the problem here: take a standard schedule of operations for a Fast Fourier Transform processor (FFT) based on a radix-2 Cooley-Tukey algorithm <b>[ref]</b>, e.g. for ''D''=8 datapoints and one butterfly unit, as shown in Figure 1.  (Note: for your convenience, symbols and conventions used in the ensuing discussion are elaborated in the [[#Nomenclature_.28Symbols.29|''Nomenclature'' section]] at the end of the paper).
+To summarize the problem here: take a standard schedule of operations
+for a Fast Fourier Transform processor (FFT) based on a radix-2
+Cooley-Tukey algorithm <b>[ref]</b>, e.g. for ''D''=8 datapoints and
+one butterfly unit, as shown in Figure 1.  (Note: for your
+convenience, symbols and conventions used in the ensuing discussion
+are elaborated in the 
+[[#nomenclature-symbols''Nomenclature'' section]] 
+at the end of the paper).
 
 <center>
 [[ files/12-cy-spreadout-buttdiag.png | width = 400px ]]
