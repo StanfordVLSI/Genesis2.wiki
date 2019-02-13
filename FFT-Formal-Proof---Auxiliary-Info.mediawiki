@@ -1,6 +1,6 @@
 abc
 
-[[ files/Takala_equations.jpg | width = 600px ]]
+[[ files/Takala_equations.jpg | width = 100 ]]
 
 [[ files/Takala_equations.jpg | border = 1 ]]
 
