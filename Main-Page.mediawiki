@@ -51,7 +51,7 @@ Use '''Genesis2''' to create your own chip generator (see below).<br>
 Use '''the Genesis2 GUI''' to generate chips (see below).
 
 == Genesis2 ==
-* [[Genesis2| '''Genesis2 User Guide''']] 
+* [[Genesis2| <b>Genesis2 User Guide</b>]] 
 * [[Genesis2Examples| Genesis2 Small Design Examples]] 
 * [[Genesis2FAQ| Genesis2 Frequently Asked Questions]]
 * [[Publications| Related Publications]]
