@@ -40,7 +40,9 @@ Also see [[Genesis2#Installing_Genesis2 | Genesis2 installation instructions]]
 == Tarball ==
 
 Download the tar ball, then follow the installation instructions.
-* [[File:R11879-bsd.tar.bz2 | Genesis2 tar ball]]
+
+* [https://github.com/StanfordVLSI/Genesis2/blob/master/tarball/r11879-bsd.tar.bz2 Genesis2 tar ball (Github)]
+* [http://171.64.100.57/mediawiki/index.php/File:R11879-bsd.tar.bz2 Genesis2 tar ball (Stanford)]
 * [[Genesis2#Installing_Genesis2 | Genesis2 installation instructions]]
 
 = Creating Chip Generators Using Genesis2 =

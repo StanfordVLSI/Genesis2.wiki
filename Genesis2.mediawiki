@@ -212,11 +212,11 @@ Generic Method:
 
 = Genesis2 File Types =
 
-See [[Genesis2 File Types]]
+See separate page [[Genesis2 File Types]]
 
 = Source Code Structure For Using Genesis2 =
 
-See [[Source Code Structure]]
+See separate page [[Source Code Structure]]
 
 
 = A Word About Genesis2 Elaboration Order And Parameterization =
