@@ -1,5 +1,10 @@
 [[ #nomenclature-symbols | ''Nomenclature'' section ]] 
 
+[[#nomenclature-symbols]]
+
+[[#foo]]
+
+= foo =
 
 = DO NOT READ THIS PAPER!!! =
 
