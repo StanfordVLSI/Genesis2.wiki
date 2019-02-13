@@ -13,6 +13,6 @@ Please, if you add an item to the list, make sure to also back it up with an ema
 == GUI ==
 
 Note from Steve: I don't look here for to-do items.  I look here instead:<br>
-'''https://www-vlsi.stanford.edu/mediawiki/index.php/CG/GUI_To-Do_List.'''
+'''https://vlsiweb.stanford.edu/mediawiki/index.php/CG/GUI_To-Do_List.'''
 
 [[User:Shacham|Shacham]] 15:24, 17 March 2011 (PDT)
