@@ -1,4 +1,4 @@
 == Genesis2 XML Schema in XSD Format ==
-* Text format: [[files/Genesis2SchemaXSD.pdf | Text format]]
-* Graphic format: [[files/Genesis2Schema.pdf | Graphic format]]
-* XSD file (best if opened by a schema editor such as [http://www.eclipse.org/ Eclipse]): [[files/Genesis2Schema.xsd | XSD schema format]]
+* Text format: [https://github.com/StanfordVLSI/Genesis2/wiki/files/files/Genesis2SchemaXSD.pdf | Text format]
+* Graphic format: [https://github.com/StanfordVLSI/Genesis2/wiki/files/files/Genesis2Schema.pdf | Graphic format]
+* XSD file (best if opened by a schema editor such as [http://www.eclipse.org/ Eclipse]): [https://github.com/StanfordVLSI/Genesis2/wiki/files/files/Genesis2Schema.xsd | XSD schema format]
