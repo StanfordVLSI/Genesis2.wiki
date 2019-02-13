@@ -1,14 +1,6 @@
-[[ #nomenclature-symbols | ''Nomenclature'' section ]] 
-
-[[# nomenclature-symbols]]
-
-[#foo]
-
-[ #foo ]
+[#foo][#foo]
 
 <a href="#foo">foofoo</a>
-
-[[ #foo ]]
 
 = foo =
 
