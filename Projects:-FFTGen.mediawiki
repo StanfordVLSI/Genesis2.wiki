@@ -1,1 +1,1 @@
-#REDIRECT [[FFT Generator and VLSI-SoC Paper]]
+#REDIRECT [[Projects: FFT Generator and VLSI-SoC Paper]]
