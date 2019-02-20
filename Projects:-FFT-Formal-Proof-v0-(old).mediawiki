@@ -304,7 +304,7 @@ and
 Equation for mapping addresses to banks for one butterly <i>(B==1)</i> at radix 2 <i>(r==2)</i>
 
 = The ... REST ... of the story? =
-[[FFT_Formal_Proof_-_Auxiliary_Info#Sketching_out_the_remainder_of_the_proof]]
+[[Projects: FFT_Formal_Proof_-_Auxiliary_Info#Sketching_out_the_remainder_of_the_proof]]
 
 == Extension to more than one butterfly unit <i>(B > 1)</i>. ==
 
@@ -552,11 +552,11 @@ sub weird_replace {
 
 = Other Notes, Trash and Auxiliary Info =
 
-[[FFT Formal Proof v0 (old)]]
+[[Projects: FFT Formal Proof v0 (old)]]
 
-[[FFT Formal Proof - Auxiliary Info]]
+[[Projects: FFT Formal Proof - Auxiliary Info]]
 
-[[FFT_Formal_Proof_-_Auxiliary_Info#Trash]]
+[[Projects: FFT_Formal_Proof_-_Auxiliary_Info#Trash]]
 
 == Developing the basic equation for one radix-2 butterfly <i>(R==2 and B==1)</i> ==
 
