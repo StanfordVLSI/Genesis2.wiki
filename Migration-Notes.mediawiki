@@ -17,9 +17,9 @@ See kiwi:genesis2_wiki_migration/migrate.py
   "&lt;" => "<" and "&gt;" => ">"
 
 * Replace all "File:" refs w/ "file/" refs e.g.
-
     BEFORE: <mediawiki xmlns="http://www.mediawiki.org/xml/export-0.10/"...
-    AFTER:  <mediawiki></pre>
+    AFTER:  <mediawiki>
+</pre>
 
 
 
