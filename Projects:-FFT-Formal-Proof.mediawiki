@@ -931,7 +931,7 @@ sub weird_replace {
 
 [[Projects: FFT Formal Proof - Auxiliary Info]]
 
-[[Projects: FFT_Formal_Proof_-_Auxiliary_Info#Trash]]
+[[Projects: FFT_Formal_Proof - Auxiliary_Info#Trash]]
 
 == Original hand-written notes ==
 
