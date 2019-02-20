@@ -554,7 +554,7 @@ and
 Equation for mapping addresses to banks for one butterly <i>(B==1)</i> at radix 2 <i>(r==2)</i>
 
 == TRASH/OLD The ... REST ... of the story? ==
-[[FFT_Formal_Proof_-_Auxiliary_Info#Sketching_out_the_remainder_of_the_proof]]
+[[Projects: FFT_Formal_Proof_-_Auxiliary_Info#Sketching_out_the_remainder_of_the_proof]]
 
 == TRASH/OLD Extension to more than one butterfly unit <i>(B > 1)</i>. ==
 
