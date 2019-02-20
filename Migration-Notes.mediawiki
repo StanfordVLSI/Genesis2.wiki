@@ -26,20 +26,21 @@ See kiwi:genesis2_wiki_migration/migrate.py
 
 
 = EXPORTING THE OLD WIKI =
-
+<pre>
 Want to take this wiki
-
     http://171.64.100.57/mediawiki/index.php/Main_Page
 
 ...and move it to here:
-
     https://github.com/StanfordVLSI/Genesis2/wiki
+</pre>
 
-
+Dump the old wiki:
+<pre>
     % ssh genesis2
     % cd /var/www/html/mediawiki/maintenance
     % php5 ./dumpBackup.php --current > /path/wiki_dump.xml
     % sudo php ./dumpBackup.php --current > /tmp/wiki_dump.xml
+</pre>
 
 For some reason you have to edit the first line of the wiki dump or
 else ElementTree.parse fails silently(!)
