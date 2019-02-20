@@ -11,7 +11,7 @@ See kiwi:genesis2_wiki_migration/migrate.py
     AFTER:  <mediawiki></pre>
 
 * Use <title> field to change spaces in filename to dashes e.g.
-<pre>"Main Page" => "Main-Page.mediawiki"</pre>
+    "Main Page" => "Main-Page.mediawiki"
 
 * Undo html-ification of font directives
   "&lt;" => "<" and "&gt;" => ">"
