@@ -2,7 +2,6 @@
 
 Notes on migrating the wiki from genesis2.stanford.edu to github.
 
-
 See kiwi:genesis2_wiki_migration/migrate.py
 
 * For some reason you have to edit the first line of the wiki dump or
