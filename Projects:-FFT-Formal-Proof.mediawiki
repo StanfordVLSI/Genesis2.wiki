@@ -927,11 +927,11 @@ sub weird_replace {
 
 == Other Notes, Trash and Auxiliary Info ==
 
-[[Projects:_FFT Formal Proof v0 (old)]] - Old formal proof with separate boundary conditions for odd and even number of bits, etc.
+[[Projects: FFT Formal Proof v0 (old)]] - Old formal proof with separate boundary conditions for odd and even number of bits, etc.
 
-[[Projects:_FFT Formal Proof - Auxiliary Info]]
+[[Projects: FFT Formal Proof - Auxiliary Info]]
 
-[[Projects:_FFT_Formal_Proof_-_Auxiliary_Info#Trash]]
+[[Projects: FFT_Formal_Proof_-_Auxiliary_Info#Trash]]
 
 == Original hand-written notes ==
 
