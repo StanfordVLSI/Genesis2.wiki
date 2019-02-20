@@ -43,8 +43,7 @@ Want to take this wiki
 
 For some reason you have to edit the first line of the wiki dump or
 else ElementTree.parse fails silently(!)
-
-    BEFORE: <pre><mediawiki xmlns="http://www.mediawiki.org/xml/export-0.10/"...</pre>
-    AFTER:  <pre><mediawiki></pre>
-
+<pre>
+    BEFORE: <pre><mediawiki xmlns="http://www.mediawiki.org/xml/export-0.10/"...
+    AFTER:  <pre><mediawiki>
 </pre>
