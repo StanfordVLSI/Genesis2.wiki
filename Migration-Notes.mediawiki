@@ -8,7 +8,7 @@ See kiwi:genesis2_wiki_migration/migrate.py
   else ElementTree.parse fails silently(!)
 
     BEFORE: <mediawiki xmlns="http://www.mediawiki.org/xml/export-0.10/"...
-    AFTER:  <mediawiki></pre>
+    AFTER:  <mediawiki>
 
 * Use <title> field to change spaces in filename to dashes e.g.
     "Main Page" => "Main-Page.mediawiki"
@@ -16,9 +16,11 @@ See kiwi:genesis2_wiki_migration/migrate.py
 * Undo html-ification of font directives
   "&lt;" => "<" and "&gt;" => ">"
 
-* Replace all "File:" refs w/ "file/" refs e.g.
-    BEFORE: <mediawiki xmlns="http://www.mediawiki.org/xml/export-0.10/"...
-    AFTER:  <mediawiki>
+* Replace all "File:" refs w/ "files/" refs e.g.
+    BEFORE: Download [File:Vim.tar.bz2 Vim.tar.bz2]
+    AFTER:  Download [https://github.com/StanfordVLSI/Genesis2/wiki/files/Vim.tar.bz2 Vim.tar.bz2]
+
+
 </pre>
 
 
