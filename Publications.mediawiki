@@ -31,7 +31,7 @@
 * <b>"Application-Specific Logic-in-Memory for Polar Format Synthetic Aperture Radar,"</b> Qiuling Zhu, Eric L. Turner, Christian R. Berger, Larry Pileggi, Franz Franchetti.  Proc. High Performance Embedded Computing (HPEC), 2011.([http://www.ece.cmu.edu/~franzf/papers/hpec2011-memory.pdf Paper pdf])
 
 
-* <b>"Creating Chip Generators for Efficient Computing at Low NRE Design Costs,"</b> O. Shacham. High Performance Embedded Computing (HPEC) 2011. Invited talk. ([https://github.com/StanfordVLSI/Genesis2/wiki/files/Shacham-hpec2011--chip-generators--.pdf Slides in pdf format] [files/Shacham-hpec2011--chip-generators--.pdf])
+* <b>"Creating Chip Generators for Efficient Computing at Low NRE Design Costs,"</b> O. Shacham. High Performance Embedded Computing (HPEC) 2011. Invited talk. ([https://github.com/StanfordVLSI/Genesis2/wiki/files/Shacham-hpec2011--chip-generators--.pdf Slides in pdf format])
 
 
 * <b>"Chip multiprocessor generator: automatic generation of custom and heterogeneous compute platforms,"</b> O. Shacham. PhD Thesis, Stanford University 2011 ([http://purl.stanford.edu/wv793rg3775 Stanford Digital Repository])
