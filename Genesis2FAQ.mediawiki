@@ -189,7 +189,7 @@ Explanation: in Perl you can compare strings using the ‘eq’ operator (e.g.: 
 
 Perl is a scripting language that is all about regular expressions (i.e., string matching and manipulation).
 
-`if ($flop_type =~ /constant/)`
+```if ($flop_type =~ /constant/)```
 * The “=~” evaluates TRUE if the string $flop_type matches (matches=has a substring) the string “constant”
 
 <tt>if ($flop_type =~ m/constant/)</tt>
