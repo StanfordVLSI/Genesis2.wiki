@@ -24,7 +24,7 @@ assign verilog_wire = some_other_verilog_wire;
 //; my $to_be_perl_var = "This is Perl";
 </pre>
 
-; Part-Of-Line Escape (<tt> &lsquo; Perl text between left-single-quotes &lsquo; </tt>) 
+; Part-Of-Line Escape (<tt> `Perl text between left-single-quotes` </tt>) 
 : This escape sequence tells Genesis2 that a part of the line, which is delimited in-between two '<tt> &lsquo; </tt>' (i.e. grave accent) signs, is to be evaluated using the Perl interpreter. Unlike the full line escape, in the partial line escape, the result of the Perl evaluation is to be printed to screen.
 :*Note that this would look like a "tick-define" to the xemcas's (or any other editor's) Verilog mode. Hence, coloring and indentations would not be influenced.
 

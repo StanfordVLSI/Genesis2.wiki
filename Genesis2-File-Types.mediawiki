@@ -403,7 +403,7 @@ equivalent to the input XML file, unless the input actually contained unused par
 The result is a minimalistic XML file that conforms with the input xml structure. Refer to the [[#Program.xml_File|input xml program section]] for the basic structure of the XML tree.
 
 ===== Example of Full Hierarchy Out=====
-Next is an example of a complete XML hierarchy. In this example, the top level instantiate 2 Wallace trees. In addition, it instantiate two clones of those Wallace trees (only for the purpose of this example). In addition, (again, for the example only) each Wallce module has numerous parameter definitions of various kinds. 
+Next is an example of a complete XML hierarchy. In this example, the top level instantiate 2 Wallace trees. In addition, it instantiate two clones of those Wallace trees (only for the purpose of this example). In addition, (again, for the example only) each Wallace module has numerous parameter definitions of various kinds. 
 ```
 <HierarchyTop>
   <BaseModuleName>top</BaseModuleName>
