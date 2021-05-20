@@ -190,16 +190,16 @@ Explanation: in Perl you can compare strings using the ‘eq’ operator (e.g.: 
 Perl is a scripting language that is all about regular expressions (i.e., string matching and manipulation).
 
  if ($flop_type =~ /constant/)
-** The “=~” evaluates TRUE if the string $flop_type matches (matches=has a substring) the string “constant”
+ The “=~” evaluates TRUE if the string $flop_type matches (matches=has a substring) the string “constant”
 
  if ($flop_type =~ m/constant/)
-** The “m” is optional; it means "match" the indicated expression.  All regular expressions enclosed in slash-marks are "m" by default.
+ The “m” is optional; it means "match" the indicated expression.  All regular expressions enclosed in slash-marks are "m" by default.
 
  if ($flop_type =~ m/constant/i)
-** The “i” at the end makes it case insensitive (would match constant, consTANt,  CONSTANT, etc.)
+ The “i” at the end makes it case insensitive (would match constant, consTANt,  CONSTANT, etc.)
 
  if ($flop_type !~ m/constant/i)
-** The “!~” means the opposite of “=~”. That is, expression is true if the string $flop_type DOES NOT match the string “constant”
+ The “!~” means the opposite of “=~”. That is, expression is true if the string $flop_type DOES NOT match the string “constant”
 
 
 '''A very concise and easily readable tutorial on perl regular expressions is here:'''
