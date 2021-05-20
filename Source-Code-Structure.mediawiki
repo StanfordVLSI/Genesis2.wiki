@@ -163,7 +163,7 @@ As mentioned before, the entire effort of creating a tool like this is to enable
 
 :Notes:
 :* The call to <i>parameter</i> can be done in either method- or function-call format.
-:* This API method/function is in fact syntactic sugar for the older parameter definition methods <i>$self->define_param</i>, <i>$self->force_param</i>, $self->doc_param</i>, <i>$self->param_range</i>.
+:* This API method/function is in fact syntactic sugar for the older parameter definition methods <i>$self->define_param</i>, <i>$self->force_param</i>, <i>$self->doc_param</i>, <i>$self->param_range</i>.
 :* [[OldParmaDefs|List of older style parameter definition methods here.]]
 
 ```
