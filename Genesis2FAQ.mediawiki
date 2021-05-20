@@ -190,16 +190,18 @@ Explanation: in Perl you can compare strings using the ‘eq’ operator (e.g.: 
 Perl is a scripting language that is all about regular expressions (i.e., string matching and manipulation).
 
  if ($flop_type =~ /constant/)
- The “=~” evaluates TRUE if the string $flop_type matches (matches=has a substring) the string “constant”
+ * The “=~” evaluates TRUE if the string $flop_type matches (matches=has a substring) the string “constant”
 
  if ($flop_type =~ m/constant/)
- The “m” is optional; it means "match" the indicated expression.  All regular expressions enclosed in slash-marks are "m" by default.
+ * The “m” is optional; it means "match" the indicated expression.
+   All regular expressions enclosed in slash-marks are "m" by default.
 
  if ($flop_type =~ m/constant/i)
- The “i” at the end makes it case insensitive (would match constant, consTANt,  CONSTANT, etc.)
+ * The “i” at the end makes it case insensitive (would match constant, consTANt,  CONSTANT, etc.)
 
  if ($flop_type !~ m/constant/i)
- The “!~” means the opposite of “=~”. That is, expression is true if the string $flop_type DOES NOT match the string “constant”
+ * The “!~” means the opposite of “=~”. That is, expression is true
+   if the string $flop_type DOES NOT match the string “constant”
 
 
 '''A very concise and easily readable tutorial on perl regular expressions is here:'''
@@ -211,7 +213,7 @@ Perl is a scripting language that is all about regular expressions (i.e., string
 
 == Handles, instances, modules...what does the Genesis2 ''generate()'' function do? ==
 
-<pre>
+```
 In "top_flop_only.vp"
 
        //; my $const_flop_obj = generate('flop', 'const_flop_eg', FLOP_TYPE=>'constant',
@@ -223,7 +225,7 @@ I thought "const_flop_eg" is the inst name, but when I look at
 the generated verilog file, the module name is "module flop_unq1". 
 I wonder where you specify the name of "flop_unq1" or if it must 
 be in this format?''
-</pre>
+```
 
 '''A.''' Every module that is generated is an object (in this case “$const_flop_obj”). This object is a sub-instance of the parent module. That is, in this case “$const_flop_obj” is a son/submodule of top. The base module name is ‘flop’, but you may end up generating many different flops, right? So we need to give each of the generated ‘flop’ modules a unique module name (similar to the work you had to do in your code manually. For example to create different “ftype"_twi_rom_"i”). Genesis2 does this for you. It checks if this is a new (and different) ‘flop’ and it names the module ‘flop_unq#N’. Does this makes sense? Of course, the flop object (in our case “$const_flop_obj”) knows what unique module it is and “$const_flop_obj->get_module_name” will return that value.
 
