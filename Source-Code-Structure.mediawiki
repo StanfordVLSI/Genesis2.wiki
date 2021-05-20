@@ -108,18 +108,22 @@ As mentioned before, the entire effort of creating a tool like this is to enable
 
 ; sub get_instance_path
 : API method that returns a complete path to the given instance object. An instance path has the strict format of ''<top_module>.<subinst>.<subsubinst>...''. For example: ''top.dut.regfile.addr_flop''.
-```
-//; my $inst_path = $inst_obj->get_instance_path();
-```
+
+<pre>//; my $inst_path = $inst_obj->get_instance_path(); </pre>
+
 
 ; get_instance_obj
 : API method that accepts an instance path (or an instance object) and returns the corresponding instance object. An instance path has the strict format of ''<top_module>.<subinst>.<subsubinst>...''. For example: ''top.dut.regfile.addr_flop''.
-<pre>//; my $inst_obj = $self->get_instance_obj($inst_path); </pre>
+```
+//; my $inst_obj = $self->get_instance_obj($inst_path);
+```
 
 ; synonym
 : API function/method call that helps you make fancy names for your module templates. 
 : <b>NOTE: This function manipulates the names of templates, and therefore the names of the generated modules and the generated verilog files). Not the names of instances of those modules.</b>
-<pre>//; synonym("sourceTemplateName", "renamedTemplateName"); </pre>
+```
+//; synonym("sourceTemplateName", "renamedTemplateName");
+```
 
 : For example, say you have addr.vp that has a bunch of parameters. And say you want to create multiple versions of it that you can easily grep for (e.g., in your physical design scripts). So you don't want those elaborated modules to be called adder_unq1, addr_unq2, and so on. Instead you want fancy_adder and simple_adder. For the case stated above this would be:
 <pre>
@@ -207,11 +211,15 @@ Or
 </pre>
 
 ; sub get_param: API method for extracting a parameter's value from the parameter's registry. This sort of definition is useful if your module needs to read a parameter from a different module:
-<pre>//; my $val = $other_module->get_param('prm_name');</pre>
+```
+//; my $val = $other_module->get_param('prm_name');
+```
 It should be defined with 'parameter' call (not just in the XML) or you will get an error.
 
 ; sub get_top_param: API method for extracting a parameter's value from the '''top level''' parameter's registry. 
-<pre>//; my $val = $self->get_top_param('prm_name');</pre>
+```
+//; my $val = $self->get_top_param('prm_name');
+```
 This is equivalent (but much shorter) to:
 <pre>
 //; $tmp = $self;
@@ -244,7 +252,9 @@ Adder#(.w(8),.n(4)) MyAdder(.in1(a),.in2(b),.out(c));
 
 ; sub clone
 : This is syntactic sugar for ''$self->clone_inst(...)''---A method for replicating a module based on an existing instance.
-<pre>//; my $clonedObj = clone($src_inst, 'new_inst_name');</pre>
+```
+//; my $clonedObj = clone($src_inst, 'new_inst_name');
+```
 
 ; sub generate_base
 : It turns out that some people want to generate only the base module. For example, Mrs. F. in her mixed signal chip wanted to generate only one type of her ''analog.vp'' module as that module needs to be replaced with an analog macro at PNR. Furthermore, she prefers if it remains with the name ''analog'' and not be renamed to ''analog_unq1'' as genesis generally does at elaboration. To facilitate that, we created the new ''generate_base'' function. ''generate_base'' will generate the base module and not anything else.
