@@ -11,51 +11,51 @@ There are two types of Perl escapes that can be used:
 :*Note that this would look like a comment to the xemacs's (or any other editor's) Verilog mode. Hence, coloring and indentations would not be influenced. 
 
 Descriptive example:
-```
+<pre>
 This is regular (though not legal Verilog) text that would go directly to output.
 // This is also regular text that would go directly to the output as a Verilog comment.
 //; This is text that would be evaluated as a Perl script (and generate a syntax error ;-))
-```
+</pre>
 
 Compilable example:
-```
+<pre>
 assign verilog_wire = some_other_verilog_wire;
 // I am a verilog comment line
 //; my $to_be_perl_var = "This is Perl";
-```
+</pre>
 
 ; Part-Of-Line Escape (<tt> &lsquo; Perl text between left-single-quotes &lsquo; </tt>) 
 : This escape sequence tells Genesis2 that a part of the line, which is delimited in-between two '<tt> &lsquo; </tt>' (i.e. grave accent) signs, is to be evaluated using the Perl interpreter. Unlike the full line escape, in the partial line escape, the result of the Perl evaluation is to be printed to screen.
 :*Note that this would look like a "tick-define" to the xemcas's (or any other editor's) Verilog mode. Hence, coloring and indentations would not be influenced.
 
 Example:
-```
+<pre>
 //; my $width = 5;
 assign some_wire[`$width-1`:0] = some_other_wire[`$width+9`:10];
 
 //; foreach my $idx (0,1,2,3){
 assign wire_`$idx` = wire_`($idx+1)%4`;
 //; }
-```
+</pre>
 
 Which will produce:
-```
+<pre>
 assign some_wire[4:0] = some_other_wire[14:10];
 
 assign wire_0 = wire_1;
 assign wire_1 = wire_2;
 assign wire_2 = wire_3;
 assign wire_3 = wire_0;
-```
+</pre>
 
 * Note About The Perl ''print'' Function: It is some times convenient to use the built-in Perl ''print'' function. Note that for convenience, printing is done by default to the output file (i.e. the Verilog modulename.v file). If you wish to print progress or debug statements that need to go to the screen use ''print STDOUT "your text here\n"'' or ''print STDERR "your text here\n"''.
 
 === Old Verilog Style Macros Escapes ===
 Using old style tick macros from Verilog/System Verilog is highly un-recommended for many reasons. Instead one should either use variables or genesis2 parameters. If you still must use them, I guess you can but don't say I didn't warn you! Simply escape your tick as follows:
-```
+<pre>
 `this is a perl escape`
 \`but this is a verilog old style tick
-```
+</pre>
 
 === Special Built-in Methods ===
 As mentioned before, the entire effort of creating a tool like this is to enable scopes, enhanced parameterization and most importantly uniquification of modules. For this reason, there are a handful of pre-built Perl methods that were defined.
@@ -65,19 +65,19 @@ As mentioned before, the entire effort of creating a tool like this is to enable
 ==== Data Structure Related Methods ====
 
 ; sub get_parent: Returns a pointer to the parent instance
-```//; my $parent = $self->get_parent(); ```
+<pre>//; my $parent = $self->get_parent(); </pre>
 
 ; sub get_top: Returns a pointer to the top level of the hierarchy
-```//; my $top_module = $self->get_top(); ```
+<pre>//; my $top_module = $self->get_top(); </pre>
 
 ; sub get_subinst: Returns a pointer to the object of a sub instance (by name)
-```//; my $subinst_of_someinst = $someinst->get_subinst($subinst_name); ```
+<pre>//; my $subinst_of_someinst = $someinst->get_subinst($subinst_name); </pre>
 
 ; sub exists_subinst: Returns a 1 if a sub instance (by name) exists. Zero otherwise.
-```//; my $subinst_exists = $someinst->exists_subinst($subinst_name); ```
+<pre>//; my $subinst_exists = $someinst->exists_subinst($subinst_name); </pre>
 
 ; sub get_subinst_array: Returns a handle to an array of sub instance objects that match a pattern
-```//; my @subinsts_of_someinst = $someinst->get_subinst_array($pattern); ```
+<pre>//; my @subinsts_of_someinst = $someinst->get_subinst_array($pattern); </pre>
 
 ; sub search_subinst
 : API method for searching the entire design hierarchy or portions of it according to user defined criteria(s)
