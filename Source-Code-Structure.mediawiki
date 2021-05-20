@@ -183,10 +183,10 @@ Or
 </pre>
 
 : Style tip: Often, we would like to declare a parameter that MUST be overridden at instantiation or from external configuration. One way to do that is to provide a default value which is out of range. If the parameter value is not overridden, Genesis will issue an error. For example:
-<pre>
+```
 //; my $width = parameter(Name=>'BitWidth', Val=>-1, Min=>0, Doc=>'...');
 //; my $enc = parameter(Name=>'Encrypt ', Val=>'', List=>['Yes', 'No', 'Maybe'], Doc=>'...');
-</pre>
+```
 : For compound structures and/or pointers, were simple range limitations could not apply, the following is useful:
 <pre>
 //; my $cpu_ref = parameter(Name=>'CPU_ObjRef', Val=>undef, Doc=>'...') or error ("Parameter CPU_ObjRef must be specified");
