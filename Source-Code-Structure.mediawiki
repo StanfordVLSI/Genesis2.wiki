@@ -273,38 +273,40 @@ Adder#(.w(8),.n(4)) MyAdder(.in1(a),.in2(b),.out(c));
 
 ==== Auxiliary Methods ====
 ; sub include: includes a (header) file inline with your text
-<pre>//; include("some_header_file.vph");</pre>
+```
+//; include("some_header_file.vph");
+```
 
 ; sub iname: Returns the name of the current instance. Syntactic sugar for the older style ''get_instance_name()''
-<pre>
+```
 //; my $inst_name = iname();
 OR
 //; my $someObj_inst_name = $someObj->iname();
-</pre>
+```
 
 ''Example for using iname to instantiate a module. In SystemVerilog we might do something like:''
-<pre>
+```
 Adder#(.w(8),.n(4)) MyAdder(.in1(a),.in2(b),.out(c));
-</pre>
+```
 
 ''In Genesis2 we can do something like this:''
-<pre>
+```
 //; my $my_adder = generate('Adder', 'MyAdder', w=>8, n=>4);
 `$my_adder->mname()` `$my_adder->iname()` (.in1(a), .in2(b), .out(c));
-</pre>
+```
 
 But it is actually better to use ''instantiate''. See ''sub instantiate,'' below.
 
 ; sub mname: Returns the '''uniquified''' module name. This task is especially important since whenever we declare a new module we don't really know whether or not it is going to be uniquified, and how many uniquifations of this module already happened. This enables us to leave the dirty work for Genesis. Note that this is syntactic sugar for the older style method ''get_module_name''
-<pre>
+```
 module `mname` (input logic Clk, ... );
 
 // parameterized module code comes here 
 endmodule
-</pre>
+```
 
 ; sub instantiate: Syntactic sugar for ''$obj->mname() obj->iname()'' --- I.e., the module and instance name of ''$obj'' for the purpose of instantiating that module.
-<pre>
+```
 module `mname`(input clk, ...);
 // some parameterized module code comes here 
 
@@ -318,40 +320,40 @@ module `mname`(input clk, ...);
 
 // more parameterized module code comes here 
 endmodule: `mname`
-</pre>
+```
 
 ;sub bname: Returns the base module name from which an object was generated. This is the name of the template, ''before uniquification''. Note that this is syntactic sugar for the older style method ''get_base_name''
-<pre>
+```
 //; my $BaseName = bname();
 //; my $SomeObj_BaseName = $SomeObj->bname();
-</pre>
+```
 
 ;sub sname: Returns the source file name from which an object was generated. This is the name of the template, ''before uniquification'' and ''before synonyms'' were applied. Note that this is syntactic sugar for the older style method ''get_source_name''
-<pre>
+```
 //; my $SourceName = sname();
 //; my $SomeObj_SourceName = $SomeObj->sname();
-</pre>
+```
 
 ; sub to_string
 : Returns a nicely formatted string that represents a Perl object.
-<pre>
+```
 //; my $variable = {key1=>'val1', key2=>[1..13], key3=>'val3'};
 //; my $str = $self->to_string($variable);
-</pre>
+```
 
 ; sub error
 : Prints an error message and exits with a printout of the current file and line number. Can be used as either function or method.
-<pre>
+```
 //; $self->error("some error message");
 //; error("some error message");
-</pre>
+```
 
 ; sub warning
 : Prints a warning message and a printout of the current file and line. Does NOT exit. Can be used as either function or method.
-<pre>
+```
 //; $self->warning("some message");
 //; warning("some message");
-</pre>
+```
 
 * [[OldAuxiliaryMethods|List of older style auxiliary methods here.]]
 
@@ -368,17 +370,17 @@ endmodule: `mname`
 
 ; Debug messages to the verilog file
 :If you want to print debug messages during elaboration, such that they go to the output verilog file, one way is to just use simple text with inline Perl escapes, since simple text is printed to the verilog file by default. You can make these statements a verilog comment so they don't disturb compilation.
-<pre>
+```
  1. This text goes as is to the verilog file... but would cause a verilog compile error since it's not legal verilog
  // 2. This text also goes to the verilog file... but no compile errors this time since for verilog it's a comment
  //; print "3. This is a Perl print command that prints this line to the verilog file... expect verilog compile errors...\n";
  //; print "// 4. This is also a Perl print command. This text also goes to the verilog file... no compile error this time\n";
-</pre>
+```
 
 ; Debug messages to the screen
 :If you want to print a debug message to the screen (printed during elaboration time), use one of the following...
-<pre>
+```
  //; print STDOUT "This message goes to standard output. It does NOT go to the verilog file\n";
  //; print STDERR "This message goes to standard error output. It does NOT go to the verilog file\n";
-</pre>
+```
 
