@@ -108,7 +108,9 @@ As mentioned before, the entire effort of creating a tool like this is to enable
 
 ; sub get_instance_path
 : API method that returns a complete path to the given instance object. An instance path has the strict format of ''<top_module>.<subinst>.<subsubinst>...''. For example: ''top.dut.regfile.addr_flop''.
-`//; my $inst_path = $inst_obj->get_instance_path();`
+```
+//; my $inst_path = $inst_obj->get_instance_path();
+```
 
 ; get_instance_obj
 : API method that accepts an instance path (or an instance object) and returns the corresponding instance object. An instance path has the strict format of ''<top_module>.<subinst>.<subsubinst>...''. For example: ''top.dut.regfile.addr_flop''.
