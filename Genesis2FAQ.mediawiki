@@ -187,13 +187,10 @@ Explanation: in Perl you can compare strings using the ‘eq’ operator (e.g.: 
     what's the meaning of "~ m/constant/i" ? 
 ```
 
-abc `cde` efg
-
-
 Perl is a scripting language that is all about regular expressions (i.e., string matching and manipulation).
 
-: `if ($flop_type =~ /constant/)`
-* The “=~” evaluates TRUE if the string $flop_type matches (matches=has a substring) the string “constant”
+ `if ($flop_type =~ /constant/)`
+ * The “=~” evaluates TRUE if the string $flop_type matches (matches=has a substring) the string “constant”
 
 <tt>if ($flop_type =~ m/constant/)</tt>
 * The “m” is optional; it means "match" the indicated expression.  All regular expressions enclosed in slash-marks are "m" by default.
