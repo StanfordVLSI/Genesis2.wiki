@@ -13,7 +13,7 @@ Comments are welcome: Ofer Shacham, [[files/ShachamAtStanfordDotEdu.jpg | Ofer S
 
 = Installing Genesis2 =
 
-The following are instructions for installing genesis2 on your machine. If you're at Stanford however, skip this section and [[#StanfordMachines| read this instead]] because Genesis2 is already installed on /cad and the environment is sourced though the modules system. If you are not at Stanford, you can find the tarball from Github at [https://github.com/StanfordVLSI/Genesis2/tree/master/tarball https://github.com/StanfordVLSI/Genesis2/tree/master/tarball].  Then:
+The following are instructions for installing genesis2 on your machine. If you're at Stanford however, skip this section and [[Genesis2#StanfordMachines| read this instead]] because Genesis2 is already installed on /cad and the environment is sourced though the modules system. If you are not at Stanford, you can find the tarball from Github at [https://github.com/StanfordVLSI/Genesis2/tree/master/tarball https://github.com/StanfordVLSI/Genesis2/tree/master/tarball].  Then:
 
 <ol>
 <li>Download and save the file. Say the tarball is called <tt>r#####.tar.bz2</tt> and you put it in a folder called $GENESIS/</li>
