@@ -57,7 +57,7 @@ To build a public GUI that runs on your company's server (harder), [[Original_GU
 </li>
 </ol>
 
-== <div id="StanfordMachines">Working On Stanford Machines</div> ==
+== <span id="StanfordMachines">Working On Stanford Machines</span> ==
 
 Genesis2 is available at Stanford through the common ''module load'' system just like any other cad tool. To load Genesis2 do the following:
 
