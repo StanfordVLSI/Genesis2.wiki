@@ -37,7 +37,6 @@ Comments are welcome: Ofer Shacham, [[files/ShachamAtStanfordDotEdu.jpg | Ofer S
 The following are instructions for installing genesis2 on your
 machine. If you're at Stanford however, skip this section and
 [[Genesis2#working-on-stanford-machines| read this instead]]
-
 because Genesis2 is already installed on /cad and the environment is
 sourced though the modules system. If you are not at Stanford, you can
 find the tarball from Github at
