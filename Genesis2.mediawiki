@@ -32,73 +32,114 @@ different per-application customized chips.
 
 Comments are welcome: Ofer Shacham, [[files/ShachamAtStanfordDotEdu.jpg | Ofer Shacham]]
 
-= Installing Genesis2 =
+= Download and Install =
 
+<!- ----------------------------------------------------------
 The following are instructions for installing genesis2 on your
 machine. If you're at Stanford however, skip this section and
 [[Genesis2#working-on-stanford-machines| read this instead]]
-because Genesis2 is already installed on /cad and the environment is
-sourced though the modules system. If you are not at Stanford, you can
-find the tarball from Github at
-[https://github.com/StanfordVLSI/Genesis2/tree/master/tarball https://github.com/StanfordVLSI/Genesis2/tree/master/tarball].
-Then:
+------------------------------------------------------------ ->
 
+== Requirements ==
+
+Genesis2 assumes a Linux environment, e.g. we currently use "Ubuntu 22.04.5 LTS."
+
+Genesis2 is based on Perl 5, so you will need to have that installed
+and available, e.g. you should be able to do this from your command prompt
+<pre>
+% perl --version
+This is perl 5, version XXX...
+</pre>
+(Our development environment currently uses version 5.34.)
+
+== Python Install
+If you have Python3 installed on your system, you can simply do a pip install, e.g.
+<pre>
+python3 -m pip install Genesis2
+</pre>
+
+=== DIY Install
+If you prefer not to use pip, installing from scratch is a simple three-step process:
 <ol>
-<li>Download and save the file. Say the tarball is called <tt>r#####.tar.bz2</tt> and you put it in a folder called $GENESIS/</li>
-<li>Unzip the file:
-<pre>
- cd $GENESIS
- tar -xjf r#####.tar.bz2 -C ./
-</pre> </li>
-<li> Now you should see a folder named <tt>r#####/Genesis2Tools</tt> that contains various sub-folders including:
-     <tt>bin</tt>, <tt>demo</tt>, <tt>gui</tt>, <tt>Info</tt>, <tt>PythonLibs</tt> and <tt>PerlLibs</tt>.
-     The demo contains a few small design examples for you to play with/get started, including makefiles. </li>
-
-<li> Add Genesis2 (and GUI) to your execution path, and some key libraries that it uses:
-     simply type (or add to the end of your .cshrc file)
-<pre>
-  % setenv GENESIS_HOME "$GENESIS/r#####/Genesis2Tools"
-  % set path=($GENESIS_HOME/bin $GENESIS_HOME/gui/bin $path)
-  % setenv PERL5LIB "$PERL5LIB":$GENESIS_HOME/PerlLibs/ExtrasForOldPerlDistributions
-</pre> </li>
-
-<!-- ------------------------------------------------------------------------
-<li>
-To build a private standalone GUI (easy!)
-[[StewieTheStandaloneGUI#Offsite_procedure_for_installing_and_running_Stewie|follow this link]]
-and/or simply do the following:
-<pre>
-  % $GENESIS_HOME/gui/bin/stewie start ~/mystewie
-</pre>
-
-* If your local perl distribution lacks HTTP libraries, stewie might complain.
-To fix this, you can either install HTTP via CPAN (for Perl wizards only!)
-or you can use the CPAN included with the GUI distribution, as shown below.
-Note: code has been added recently such that <i>you should never have to do this,</i>
-so feel free to complain if it happens :)
-<pre>
-  % setenv PERL5LIB "$PERL5LIB":$GENESIS_HOME/gui/configs/install/perlfiles
-</pre>
-</li>
-
-<li>
-To build a public GUI that runs on your company's server (harder),
-[[Original_GUI_Installation_Details|follow this link]]
-and/or you can try simply running the install script:
-<pre>
-  % $GENESIS_HOME/gui/configs/install/INSTALL.sh
-</pre>
-</li>
------------------------------------------------------------------------- -->
-
-<li> To use the Python Genesis2.XMLCrawler library:
-<pre> setenv PYTHONPATH "$GENESIS_HOME/PythonLibs:$PYTHONPATH"</pre>
-</li>
+<li>Choose an installation directory e.g. `/tmp/Genesis2` or `/usr/share/Genesis2`</li>
+<li>Clone the Genesis2 repo into the installation directory.</li>
+<li>Set path variables</li>
 </ol>
+<pre>
+  export GENESIS_HOME=/tmp/Genesis2
+  mkdir -p $GENESIS_HOME
+  git clone https://github.com/StanfordVLSI/Genesis2.git $GENESIS_HOME
+  export PATH=".:$GENESIS_HOME/bin:$GENESIS_HOME/gui/bin:$PATH"
+  export PERL5LIB=$GENESIS_HOME/PerlLibs:/$GENESIS_HOME/PerlLibs/ExtrasForOldPerlDistributions:$PERL5LIB
+
+  # Optional support for [[PythonXMLCrawler]]
+  export PYTHONPATH="$GENESIS_HOME/PythonLibs:$PYTHONPATH"
+</pre>
+
+== Verify your installation
+
+Once Genesis2 has been installed, you should be able to do this from your command prompt:
+<pre>
+% Genesis2 -help
+    Usage:
+        /tmp/Genesis2/bin/Genesis2 [-option value, ...]
+
+    Parsing Options:
+        [-parse]                        # should we parse input file to generate perl modules?
+        [-sources|srcpath dir]          # Where to find source files
+    ...
+</pre>
+
+<!-- --------------------------------------------------------------------------------------------------------------
+# <li> Now you should see a folder named <tt>r#####/Genesis2Tools</tt> that contains various sub-folders including:
+#      <tt>bin</tt>, <tt>demo</tt>, <tt>gui</tt>, <tt>Info</tt>, <tt>PythonLibs</tt> and <tt>PerlLibs</tt>.
+#      The demo contains a few small design examples for you to play with/get started, including makefiles. </li>
+# 
+# <li> Add Genesis2 (and GUI) to your execution path, and some key libraries that it uses:
+#      simply type (or add to the end of your .cshrc file)
+# <pre>
+#   % setenv GENESIS_HOME "$GENESIS/r#####/Genesis2Tools"
+#   % set path=($GENESIS_HOME/bin $GENESIS_HOME/gui/bin $path)
+#   % setenv PERL5LIB "$PERL5LIB":$GENESIS_HOME/PerlLibs/ExtrasForOldPerlDistributions
+# </pre> </li>
+# 
+# <li>
+# To build a private standalone GUI (easy!)
+# [[StewieTheStandaloneGUI#Offsite_procedure_for_installing_and_running_Stewie|follow this link]]
+# and/or simply do the following:
+# <pre>
+#   % $GENESIS_HOME/gui/bin/stewie start ~/mystewie
+# </pre>
+# 
+# * If your local perl distribution lacks HTTP libraries, stewie might complain.
+# To fix this, you can either install HTTP via CPAN (for Perl wizards only!)
+# or you can use the CPAN included with the GUI distribution, as shown below.
+# Note: code has been added recently such that <i>you should never have to do this,</i>
+# so feel free to complain if it happens :)
+# <pre>
+#   % setenv PERL5LIB "$PERL5LIB":$GENESIS_HOME/gui/configs/install/perlfiles
+# </pre>
+# </li>
+# 
+# <li>
+# To build a public GUI that runs on your company's server (harder),
+# [[Original_GUI_Installation_Details|follow this link]]
+# and/or you can try simply running the install script:
+# <pre>
+#   % $GENESIS_HOME/gui/configs/install/INSTALL.sh
+# </pre>
+# </li>
+------------------------------------------------------------------------ -->
 
 == <span id="StanfordMachines">Working On Stanford Machines</span> ==
 
-Genesis2 is available at Stanford through the common ''module load'' system just like any other cad tool. To load Genesis2 do the following:
+<pre>
+WARNING GENESIS VERSIONS AVAILABLE THROUGH THIS METHOD ARE *VERY OLD*
+YOU SHOULD INSTEAD PROBABLY INSTALL THE LATEST VERSION USING PYTHON OR DIY METHODS ABOVE...
+</pre>
+
+Genesis2 is available at Stanford through the common ''module load'' system just like any other cad tool.
+To load Genesis2 do the following:
 
 <ol><li> If you have not already done so, source the module loader by typing: 
 <pre>
@@ -110,14 +151,315 @@ source /cad/modules/tcl/init/<yourFavoriteShell>
 
 That's it. You are good to go.
 
+<!- ------------------------------------------------------------------------
 Meanwhile, you can access Genesis2 via the public Stanford GUI
 [http://vlsiweb.stanford.edu/genesis here]
 and/or
 [[StewieTheStandaloneGUI#Quick_.28Stanford-specific.29_summary_of_Stewie_installation_and_startup_options|start
 your own Stewie standalone GUI]].
+---------------------------------------------------------------------------- ->
 
+<!- ------------------------------------------------------------------------ ->
 = Getting Started With Genesis2 =
 == Setting Your Environment ==
+=== Missing Perl Libraries? ===
+
+Genesis2 is written in Perl. However not all Linux distributions are
+born equal and as a result, some machines lack certain Perl Libraries
+needed by Genesis2. In all cases reported to us, we added the missing
+libraries as part of the distribution so theoretically, you should not
+need to do anything. So far, libraries that I have seen missing
+include ''XML::Simple'' and ''PAR'' and their dependencies.
+
+All the libraries used in Genesis2 are freely available from [http://search.cpan.org/ CPAN].
+To install these libraries simply follow the steps below.
+
+==== Ubuntu (requires root/sudo permission) ====
+::<pre>apt-get install libxml-simple-perl</pre>
+::<pre>apt-get install libpar-perl</pre>
+
+==== Generic Method ====
+# Login as root
+#* If you cannot login as root you may also install these modules locally, but you first need a your cpan distribution to be 1.9463. 
+#* Alternatively you can also follow the instructions here: [http://perl.jonallen.info/writing/articles/install-perl-modules-without-root "Installing Perl modules without root access"]. This webpage teaches how to create a <tt>local::lib</tt>, which sets everything up so you can install distributions from CPAN into your home directory. This means you won't need root access, and ensures that anything you install will not interfere with the either the system Perl or any other users.
+# Open a CPAN shell: 
+#: <pre> perl -MCPAN -e shell</pre>
+# Install a package:
+## Example 1: Install the library ''XML::SAX'' (required by ''XML::Simple''). Make sure to answer ''yes'' for installing all library dependencies!
+##: <pre> cpan> install XML::SAX </pre>
+##: Install the library ''XML::Simple''
+##: <pre> cpan> install XML::Simple </pre>
+## Example 2: Or Install the library ''PAR::Packer''
+##: <pre> cpan> install PAR::Packer </pre>
+
+= Genesis2 File Types =
+
+See separate page [[Genesis2 File Types]]
+
+= Source Code Structure For Using Genesis2 =
+
+See separate page [[Source Code Structure]]
+
+
+= A Word About Genesis2 Elaboration Order And Parameterization =
+
+==Elaboration Order==
+Elaboration is done as a depth-first search of the hierarchy. That is,
+the top module would start to be elaborated, until the first
+''generate'' call is encountered. Then Genesis2 will recursively turn
+to elaborate the module which is being instantiated. This process
+repeats recursively, until the leaf instances are elaborated. (Behind
+the scenes, this strategy makes it very easy to first generate the
+lower levels of the hierarchy, uniquify when needed, and then tell the
+upper levels what is the name of the uniquified module and instantiate it.)
+
+==Parameter Value Binding Priority==
+Parameters in Genesis2 are very similar to parameters in SystemVerilog
+but very much enhanced. For example, as shown next, a Genesis2
+parameter type can be scalar, string, array, hash or pointer to some
+instance, and any combination of those. It is important however to
+understand the way parameters are bound to a value. In SystemVerilog
+for example, some of the binding mechanism is bad (defparam which will
+be deprecated according to the IEEE Standard).
+
+Genesis2, as an extension of SystemVerilog for creating Generators,
+puts a lot of emphasis on late binding of parameters, even those that
+are buried deep in the design hierarchy. The following are the various
+ways to bind / override parameter values. Note the distinct (and
+unambiguous) order.
+
+# A parameter value is assigned by default to the value given in the parameter definition in the module (.vp file) using the ''parameter'' method mentioned above. 
+# Parameters that were declared with one value (''val1''), can be overwritten by the external Perl configuration input file with a different value (''val2''), as described [[Genesis2#Config_File_Via_Perl_Script|here]]
+# Parameters that where declared with ''val1'', which may or may not been overridden with ''val2'' from the Perl config file, can be further overridden with ''val3'' from an XML configuration file as described [[Genesis2#Program.xml_File|here]]
+# Parameters that where declared with ''val1'', which may or may not been overridden with ''val2'' from the Perl configuration file, and may or may not been further overridden with ''val3'' from an XML configuration file can be even further overridden from the command line with the command line directive ''-parameter top.dut.param=val4'' as described [[Genesis2#Generation_Mode|here]]
+# Finally, parameters can also be added or overwritten at instantiation time (this is similar to Verilog 2001)
+
+The rationale is that this enables the designer to give default values to parameters. It enables changing those values later from external configuration files (for example by picking them using an optimizer). But it also enables forcing of the parameter values by the instantiating module if compatibility is required (for example interface bit-widths). 
+
+The strongest parameter binding is when the declaration of the parameter in its module as described in (1), also annotates it with ''Force=>1''. That makes it an immutable parameter for any of the methods enumerated above.
+
+* '''Note that these are the only ways to set parameters values!''' Querying the values of parameters can be done at any point, once the instance has been created of course (using the ''generate'' method.)
+* '''Note that parameters behave as constants!''' When you assign/get a parameter value, the value is being copied (deep copy if the parameter is a reference to a data structure).
+* '''Note that you can use parameters to communicate values to parent modules (not just to sub-instances)!''' Once a parameter is defined, it can be read from anywhere in the hierarchy using the instance object (e.g., ''//; my $param_from_someone_else = $someone_else_instance->get_param('param_name');'').
+
+== Parameter Types ==
+A parameter in Genesis2 can be either a string/scalar, an array, a hash, a pointer/handle of an object. Any combination nested to what ever level (silly example: hash of arrays of arrays of pointers) is also supported. 
+
+Important notes:
+* For hexadecimal numbers, use the notation 0x<0..9a..f> (e.g., 0xfff, 0xdeadbeef)
+* For binary, use the notation 0b<0..1> (e.g., 0b1100, 0b0011001)
+* No need to worry about pointers as parameters are always copied (using deep copy)
+* Please don't use weird parameters like "assign my_signal = your_signal". Try to make the leaf elements of any parameter simple strings or scalars.
+* For security reasons, parameters can only be composed out of alphanumeric characters, plus a few other characters like arithmetic +-/*, spaces, etc. No ; (semicolon) and no (parenthesis) and no {curly-braces}.
+
+<!- ------------------------------------------------------------------------ ->
+= Invoking The Genesis2 Tool =
+
+If you followed the [[Genesis2#Installing_Genesis2|installation instructions]],
+Genesis2 should be at $GENESIS_HOME/bin/Genesis2.
+For help on invoking the tool type ''Genesis2.pl -help''.
+
+Note that though there are two distinct stages in Genesis2, parsing and generation,
+one can call the script once with both flags ''-parse'' and ''-generate.''
+Genesis2 will then parse and then immediately begin generating.
+
+== Parsing Mode ==
+
+Parsing mode performs the first transformation, from Verilog annotated
+with Perl code (.vp files) to an object oriented set of Perl packages.
+Each Perl module (.pm file) is a code generator for its corresponding
+verilog module (.v file), but verilog generation is not yet done at this stage.
+
+<pre>
+Usage:
+   Genesis2 [-option value, ...]
+
+Parsing Options:
+   [-parse]                  # should we parse input file to generate perl modules?
+   [-sources|srcpath dir]    # Where to find source files
+   [-includes|incpath dir]   # Where to find included files
+   [-input file1 .. filen]   # List of files to process
+   [-inputlist filelist1 .. filelistn]   # List of files that each contain a list of files to process
+</pre>
+
+== Generation Mode ==
+Generation mode is the stage where Genesis2 is asked to start doing the actual
+elaboration starting from some specified top level (does not need to be the
+absolute top level of your design).  This is when the .pm files generate the .v files.
+
+<pre>
+Generating Options:
+   [-generate]                     # should we generate a verilog hierarchy?
+   [-top topmodule]                # Name of top module to start generation from
+   [-synthtop top.module.des_top]  # Name of top module for synthesis
+   [-depend filename]              # Should Genesis2 generate a dependency file list? (list of input files)
+   [-product filename]             # Should Genesis2 generate a product file list? (list of output files)
+   [-hierarchy filename]           # Should Genesis2 generate a hierarchy representation tree?
+   [-cfgpath|configs dir]          # Where to find config files (xml/scripts)
+   [-xml filename]                 # Input XML representation of definitions
+   [-cfg filename]                 # Input config file with more parameter definitions
+   ...
+</pre>
+
+== Help and Debugging ==
+<pre>
+Help and Debuging Options:
+   [-log filename]                # Name of log file for genesis2 and user stderr messages
+   [-debug level]                 # Set debug level
+   [-help]                        # prints the script's usage message
+   [-man [extension_name]]        # prints the complete man page for Genesis2 or the
+                                  # specified extension (e.g. -man Verilog)
+</pre>
+
+* I have not written the man content yet. So it is likely to print zip.
+
+== Auxiliary ==
+<pre>
+Auxiliary Options:
+   [-perl_libs path]            # Additional perl libraries locations (folders). 'path' can 
+                                # be absolute or relative.
+   [-perl_modules path/name]    # Additional perl modules to load. 'path' can be absolute 
+                                # or relative. Perl module 'name' is expected to be located 
+                                # in 'name.pm', and contain a package named 'name'.
+   [-license file]              # Pointer to license file
+</pre>
+
+== Graphical User Interface and Demo ==
+
+* [http://www-vlsi.stanford.edu/genesis Click here for interactive chip generator GUI and demo based on Genesis2.]
+* [[Interactive-Genesis2-GUI | Documentation for the GUI]]
+
+<- ------------------------------------------------------------------------ ->
+= Extending Genesis2 With Homemade Perl Libraries =
+
+One of the best things about using Perl as the language on top of Verilog,
+it is very easily extended. Any Perl library in the world can become part
+of the knowledge base that creates a module's micro-architecture.
+
+== Adding A Perl Built-in Library ==
+
+Simply put "''\\; use LibraryName;''" in your text, like you do for any Perl script.
+For example, to use the POSIX library's mathematical ceiling function:
+
+<pre>
+//; # More Perl Libraries
+//; use POSIX (ceil);
+//; my $reg_list = $self->define_param(REG_LIST => [	{name => 'regA', width => 15, IEO => 'ieo'},
+//;							{name => 'regB', width => 31, IEO => 'ieo'},
+//;							{name => 'regC', width => 32, IEO => 'ieo'},
+//;						    ]);
+//; my $num_regs = scalar(@{$reg_list});
+//; my $num_addr_bits = ceil(log($num_regs)/log(2));
+
+// Verilog code for the module
+module `mname()` (
+    input                               Clk,
+    input                               Reset,
+    input [`$num_addr_bits-1`:0]        Addr,
+    ...
+    );
+
+endmodule // `mname()`
+</pre>
+
+== Adding Your Own Perl Libraries ==
+=== Adding Libraries To The Path ===
+
+With time, you may want to add more Perl libraries (.pm files) to extend
+genesis with functions you use often. Say (for example) you place those under
+<i>/Path/To/MyGenesisLocalLibs/*.pm</i>. To tell Genesis2 (and all your modules)
+where to search for those packages, do one of the following:
+<ol>
+<li> Add this line to your environment:
+<pre> export GENESIS_PROJECT_LIBS=$GENESIS_HOME/MyGenesisLocalLibs </pre> 
+</li>
+<li> Dynamically notify Genesis2 by adding the command line flag
+<pre>-perl_libs /Path/To/MyGenesisLocalLibs</pre>
+</li>
+</ol>
+
+=== Adding Library Components to The Namespace ===
+
+Once the library folder is in the path, there are two ways for your
+Genesis2 modules to get the functions of a home-made library into
+their name space. For example, if your library is MyLib.pm:
+<ol>
+
+<li> <b>(Recommended Method -- Selective Inheritance of Selective Functions
+and Methods Via 'Use')</b> Typical Perl "use" system: (preferred way for not
+polluting the name space) In your module that requires the additional package
+<i>MyLib</i> (e.g., your file flop.vp) add a line that reads: <pre>//; use MyLib;</pre>
+Now you can call <i>MyLib::funcName($args)</i>. 
+
+If you want, some (or all) of the functions may be embedded in the current
+namespace (so you can call <i>funcName($args)</i> without the <i>MyLib::</i>
+prefix or even call inherited methods as <i>$self->methodName($args)</i>).
+To enable that, you need to use Exporter and add these function/method names
+to the EXPORT or EXPORT_OK lists in your MyLib.pm file using the syntax:
+<pre>
+package MyLib;
+use warnings;
+use strict;
+use vars qw($VERSION @ISA @EXPORT @EXPORT_OK);
+use Exporter;
+@ISA = qw(Exporter);
+$VERSION = '1.00';
+@EXPORT = qw(funcName methodName anotherMethodName);                        <---
+@EXPORT_OK = qw();                                                          <---
+
+sub funcName {...}
+sub methodName {...}
+sub anotherMethodName {...}
+</pre>
+
+Then, in your module (.vp file) add a line that reads:
+<pre>
+//; use MyLib qw(functionName methodName anotherMethodName);
+</pre>
+</li>
+
+<li>
+<b> (Less Recommended -- Selective Inheritance of All Methods Via @ISA) </b>
+You can tell all Genesis2 modules to inherit ALL methods from the MyLib module.
+This will allow you to call MyLib functions and methods as your own using either
+<i>MyLib::funcName(args)</i>, <i>$self->methodName($args)</i>, or <i>funcName($args)</i>.
+To do that, the code in MyLib.pm stays the same as described above, and you
+simply add to your module (.vp file) the following lines:
+<pre>
+//; use MyLib;
+//; push (@ISA, "MyLib");
+</pre>
+</li>
+
+<li>
+<b> (Only Do If You Know What You're Doing -- None Selective Inheritance via @ISA) </b>
+In rare cases, you will want all your modules (.vp files) to inherit some function or
+method from MyLib.pm. In order to do that, we force the UniqueModule (which is the base
+class of all Genesis2 modules) to inherit from the MyLib package. Then, each and every
+module in Genesis would be able to call <i>$self->methodName(args)</i>.
+To activate this inheritance your MyLib.pm code should read as follows:
+<pre>
+package MyLib;
+use warnings;
+use strict;
+use vars qw($VERSION @ISA @EXPORT @EXPORT_OK);
+use Exporter;
+@ISA = qw(Exporter);
+$VERSION = '1.00';
+@EXPORT = qw(funcName methodName anotherMethodName);
+@EXPORT_OK = qw();
+push (@Genesis2::UniqueModule::ISA, qw(MyLib));                        <---
+
+sub funcName {...}
+sub methodName {...}
+sub anotherMethodName {...}
+</pre>
+In addition, you need to 'use' MyLib by either calling "//; use MyLib;"
+in any one of your modules (.vp) file, or using the command line flag
+"<i>-perl_modules MyLib</i>" as described [[Genesis2#Auxiliary|here]].
+</li>
+</ol>
+
 === Setting Genesis2 Mode for Emacs/Xemacs ===
 
 If you use ''emacs'' or ''xemacs'' and would like to use genesis2-mode, download 
@@ -229,318 +571,6 @@ For more advanced users, a slightly modified version from Glen (vim-genesis2.tar
 # The new genesis2 mode
 ## Download [https://github.com/StanfordVLSI/Genesis2/wiki/files/Vim-genesis2-v2.tar.bz2 Vim-genesis2-v2.tar.bz2]
 ## Extract the files <pre> tar -xjf vim-genesis2-v2.tar.bz2 -C ./ </pre>
+
 This version changes the highlighting of //; and `, and with the
 latest vim-perl file it improves the highlighting of Perl code slightly.
-
-=== Missing Perl Libraries? ===
-
-Genesis2 is written in Perl. However not all Linux distributions are
-born equal and as a result, some machines lack certain Perl Libraries
-needed by Genesis2. In all cases reported to us, we added the missing
-libraries as part of the distribution so theoretically, you should not
-need to do anything. So far, libraries that I have seen missing
-include ''XML::Simple'' and ''PAR'' and their dependencies.
-
-All the libraries used in Genesis2 are libraries that are freely
-available from [http://search.cpan.org/ CPAN]. To install these
-libraries simply follow the steps below.
-
-Ubuntu (requires root/sudo permission): 
-::<pre>apt-get install libxml-simple-perl</pre>
-Or 
-::<pre>apt-get install libpar-perl</pre>
-
-Generic Method:
-# Login as root
-#* If you cannot login as root you may also install these modules locally, but you first need a your cpan distribution to be 1.9463. 
-#* Alternatively you can also follow the instructions here: [http://perl.jonallen.info/writing/articles/install-perl-modules-without-root "Installing Perl modules without root access"]. This webpage teaches how to create a <tt>local::lib</tt>, which sets everything up so you can install distributions from CPAN into your home directory. This means you won't need root access, and ensures that anything you install will not interfere with the either the system Perl or any other users.
-# Open a CPAN shell: 
-#: <pre> perl -MCPAN -e shell</pre>
-# Install a package:
-## Example 1: Install the library ''XML::SAX'' (required by ''XML::Simple''). Make sure to answer ''yes'' for installing all library dependencies!
-##: <pre> cpan> install XML::SAX </pre>
-##: Install the library ''XML::Simple''
-##: <pre> cpan> install XML::Simple </pre>
-## Example 2: Or Install the library ''PAR::Packer''
-##: <pre> cpan> install PAR::Packer </pre>
-
-= Genesis2 File Types =
-
-See separate page [[Genesis2 File Types]]
-
-= Source Code Structure For Using Genesis2 =
-
-See separate page [[Source Code Structure]]
-
-
-= A Word About Genesis2 Elaboration Order And Parameterization =
-
-==Elaboration Order==
-Elaboration is done as a depth-first search of the hierarchy. That is,
-the top module would start to be elaborated, until the first
-''generate'' call is encountered. Then Genesis2 will recursively turn
-to elaborate the module which is being instantiated. This process
-repeats recursively, until the leaf instances are elaborated. (Behind
-the scenes, this strategy makes it very easy to first generate the
-lower levels of the hierarchy, uniquify when needed, and then tell the
-upper levels what is the name of the uniquified module and instantiate it.)
-
-==Parameter Value Binding Priority==
-Parameters in Genesis2 are very similar to parameters in SystemVerilog
-but very much enhanced. For example, as shown next, a Genesis2
-parameter type can be scalar, string, array, hash or pointer to some
-instance, and any combination of those. It is important however to
-understand the way parameters are bound to a value. In SystemVerilog
-for example, some of the binding mechanism is bad (defparam which will
-be deprecated according to the IEEE Standard).
-
-Genesis2, as an extension of SystemVerilog for creating Generators,
-puts a lot of emphasis on late binding of parameters, even those that
-are buried deep in the design hierarchy. The following are the various
-ways to bind / override parameter values. Note the distinct (and
-unambiguous) order.
-
-# A parameter value is assigned by default to the value given in the parameter definition in the module (.vp file) using the ''parameter'' method mentioned above. 
-# Parameters that were declared with one value (''val1''), can be overwritten by the external Perl configuration input file with a different value (''val2''), as described [[Genesis2#Config_File_Via_Perl_Script|here]]
-# Parameters that where declared with ''val1'', which may or may not been overridden with ''val2'' from the Perl config file, can be further overridden with ''val3'' from an XML configuration file as described [[Genesis2#Program.xml_File|here]]
-# Parameters that where declared with ''val1'', which may or may not been overridden with ''val2'' from the Perl configuration file, and may or may not been further overridden with ''val3'' from an XML configuration file can be even further overridden from the command line with the command line directive ''-parameter top.dut.param=val4'' as described [[Genesis2#Generation_Mode|here]]
-# Finally, parameters can also be added or overwritten at instantiation time (this is similar to Verilog 2001)
-
-The rationale is that this enables the designer to give default values to parameters. It enables changing those values later from external configuration files (for example by picking them using an optimizer). But it also enables forcing of the parameter values by the instantiating module if compatibility is required (for example interface bit-widths). 
-
-The strongest parameter binding is when the declaration of the parameter in its module as described in (1), also annotates it with ''Force=>1''. That makes it an immutable parameter for any of the methods enumerated above.
-
-* '''Note that these are the only ways to set parameters values!''' Querying the values of parameters can be done at any point, once the instance has been created of course (using the ''generate'' method.)
-* '''Note that parameters behave as constants!''' When you assign/get a parameter value, the value is being copied (deep copy if the parameter is a reference to a data structure).
-* '''Note that you can use parameters to communicate values to parent modules (not just to sub-instances)!''' Once a parameter is defined, it can be read from anywhere in the hierarchy using the instance object (e.g., ''//; my $param_from_someone_else = $someone_else_instance->get_param('param_name');'').
-
-== Parameter Types ==
-A parameter in Genesis2 can be either a string/scalar, an array, a hash, a pointer/handle of an object. Any combination nested to what ever level (silly example: hash of arrays of arrays of pointers) is also supported. 
-
-Important notes:
-* For hexadecimal numbers, use the notation 0x<0..9a..f> (e.g., 0xfff, 0xdeadbeef)
-* For binary, use the notation 0b<0..1> (e.g., 0b1100, 0b0011001)
-* No need to worry about pointers as parameters are always copied (using deep copy)
-* Please don't use weird parameters like "assign my_signal = your_signal". Try to make the leaf elements of any parameter simple strings or scalars.
-* For security reasons, parameters can only be composed out of alphanumeric characters, plus a few other characters like arithmetic +-/*, spaces, etc. No ; (semicolon) and no (parenthesis) and no {curly-braces}.
-
-= Invoking The Genesis2 Tool =
-If you followed the [[Genesis2#Installing_Genesis2|installation instructions]],
-Genesis2 should be at $GENESIS_HOME/PerlLibs/Genesis2/Genesis2.pl.
-At Stanford, that expends to /cad/genesis2/rxxxxx/PerlLibs/Genesis2/Genesis2.pl.
-For help on invoking the tool type ''Genesis2.pl -help''.
-
-Note that though there are two distinct stages in Genesis2: parsing and generation.
-One can call the script once with both the ''-parse'' and the ''-generate'' flags on.
-Genesis2 would perform parsing and then move immediately to generating.
-
-== Parsing Mode ==
-Parsing mode performs the first transformation, from Verilog annotated
-with Perl code (.vp files) to an object oriented set of Perl packages.
-Each Perl module (.pm file) is a code generator for its corresponding
-verilog module (.v file), but verilog generation is not yet done at this stage.
-
-<pre>
-Usage:
-        ./Genesis2.pl [-option value, ...]
-
-Parsing Options:
-        [-parse]                        # Parse input file and generate perl modules
-        [-sources|srcpath dir]          # Where to find source files
-        [-includes|incpath dir]         # Where to find included files
-        [-input file1 .. filen]         # List of files to process
-        [-inputlist filelist1 .. filelistn]     # List of files that each contain a list of files to
-                                                # process (use # to comment lines out in this format)
-        [-depend filename]              # Generate a dependency file list (list of input files)
-</pre>
-
-== Generation Mode ==
-Generation mode is the stage where Genesis2 is asked to start doing the actual
-elaboration starting from some specified top level (does not need to be the
-absolute top level of your design).  This is when the .pm files generate the .v files.
-
-<pre>
-Usage:
-        ./Genesis2.pl [-option value, ...]
-
-Generating Options:
-        [-generate]                     # Generate a verilog hierarchy
-        [-top topmodule]                # Name of top module to start generation from
-	[-synthtop top.module.des_top]	# Name of top module for synthesis
-        [-product filename]             # Generate a product file list (list of output files)
-        [-hierarchy filename]           # Generate a hierarchy representation tree
-        [-cfgpath|configs dir]		# Where to find config files (xml/scripts)
-        [-xml filename]                 # Input XML representation of definitions (overrides cfg script definitions)
-        [-cfg filename1 .. filenameN]   # Config file to specify parameter values as a Perl script 
-        [-parameter path.to.prm1=value1 path.to.another.prm2=value2]
-                                        # List of parameter override definitions from command line (overrides xml and cfg definitions)
-</pre>
-
-== Help and Debugging ==
-<pre>
-Usage:
-        ./Genesis2.pl [-option value, ...]
-
-Help and Debuging Options:
-	[-log filename]	               # Name of log file for genesis2 and user stderr messages
-        [-debug level]                 # Set debug level
-        [-help]                        # prints the script's usage message
-        [-man [extension_name]]        # prints the complete man page for Genesis2 or the
-                                       # specified extension (e.g. -man Math)
-</pre>
-
-* I have not written the man content yet. So it is likely to print zip.
-
-== Auxiliary ==
-<pre>
-Usage:
-        ./Genesis2.pl [-option value, ...]
-
-Auxiliary Options:
-        [-perl_libs path]               # Additional perl libraries locations (folders). 'path' can 
-                                        # be absolute or relative.
-        [-perl_modules path/name]       # Additional perl modules to load. 'path' can be absolute 
-                                        # or relative. Perl module 'name' is expected to be located 
-                                        # in 'name.pm', and contain a package named 'name'.
-	[-license file]			# Pointer to license file (default is "Genesis2.lic")
-</pre>
-
-== Graphical User Interface and Demo ==
-
-* [http://www-vlsi.stanford.edu/genesis Click here for interactive chip generator GUI and demo based on Genesis2.]
-* [[Interactive_Genesis2_GUI | Documentation for the GUI]]
-
-= Extending Genesis2 With Homemade Perl Libraries =
-
-One of the best things about using Perl as the language on top of Verilog,
-is that it is very easily extended. This means that one can use any Perl library
-in the world as part of the knowledge base that create a module's micro-architecture.
-
-== Adding A Perl Built-in Library ==
-Simply put a "''\\; use LibraryName;''" in your text, just as you would do for any Perl
-script. Example of using the POSIX library (used for the mathematical ceiling function):
-
-<pre>
-//; # More Perl Libraries
-//; use POSIX (ceil);
-//; my $reg_list = $self->define_param(REG_LIST => [	{name => 'regA', width => 5, default => 17, IEO => 'ie'}, 
-//;							{name => 'regB', width => 10, default => 27, IEO => 'o'}, 
-//;							{name => 'regC', width => 15, IEO => 'ieo'},
-//;							{name => 'regD', width => 31, IEO => 'ieo'},
-//;							{name => 'regE', width => 32, IEO => 'ieo'},
-//;						    ]);
-//; my $num_regs = scalar(@{$reg_list});
-//; my $num_addr_bits = ceil(log($num_regs)/log(2));
-
-// Verilog code for the module
-module `mname()` (
-    input                               Clk,
-    input                               Reset,
-    input [`$num_addr_bits-1`:0]        Addr,
-    ...
-    );
-
-endmodule // `mname()`
-</pre>
-
-== Adding Your Own Perl Libraries ==
-=== Adding Libraries To The Path ===
-With time, you may want to add more Perl libraries (i.e., .pm files) to extend
-genesis with functions you use often. Say (for example) you place those under
-<i>/Path/To/MyGenesisLocalLibs/*.pm</i>. To tell Genesis2 (and all your modules)
-where to search for those packages, do one of the following:
-<ol>
-<li> Just add the following line to your environment so that Genesis knows where to look for them:
-<pre> setenv GENESIS_PROJECT_LIBS $GENESIS_HOME/MyGenesisLocalLibs </pre> 
-</li>
-<li> Dynamically notify Genesis2 by adding the command line flag
-<i>-perl_libs /Path/To/MyGenesisLocalLibs</i> as described [[Genesis2#Auxiliary|here]].
-</li>
-</ol>
-
-=== Adding Library Components to The Namespace ===
-Once the library folder is in the path, there are two ways for your
-Genesis2 modules to get the functions of a home-made library into
-their name space. For example, if your library is MyLib.pm:
-<ol>
-
-<li> <b>(Recommended Method -- Selective Inheritance of Selective Functions
-and Methods Via 'Use')</b> Typical Perl "use" system: (preferred way for not
-polluting the name space) In your module that requires the additional package
-<i>MyLib</i> (e.g., your file flop.vp) add a line that reads: <pre>//; use MyLib;</pre>
-Now you can call <i>MyLib::funcName($args)</i>. 
-
-If you want, some (or all) of the functions may be embedded in the current
-namespace (so you can call <i>funcName($args)</i> without the <i>MyLib::</i>
-prefix or even call inherited methods as <i>$self->methodName($args)</i>).
-To enable that, you need to use Exporter and add these function/method names
-to the EXPORT or EXPORT_OK lists in your MyLib.pm file using the syntax:
-<pre>
-package MyLib;
-use warnings;
-use strict;
-use vars qw($VERSION @ISA @EXPORT @EXPORT_OK);
-use Exporter;
-@ISA = qw(Exporter);
-$VERSION = '1.00';
-@EXPORT = qw(funcName methodName anotherMethodName);                        <---
-@EXPORT_OK = qw();                                                          <---
-
-sub funcName {...}
-sub methodName {...}
-sub anotherMethodName {...}
-</pre>
-
-Then, in your module (.vp file) add a line that reads:
-<pre>
-//; use MyLib qw(functionName methodName anotherMethodName);
-</pre>
-</li>
-
-<li>
-<b> (Less Recommended -- Selective Inheritance of All Methods Via @ISA) </b>
-You can tell all Genesis2 modules to inherit ALL methods from the MyLib module.
-This will allow you to call MyLib functions and methods as your own using either
-<i>MyLib::funcName(args)</i>, <i>$self->methodName($args)</i>, or <i>funcName($args)</i>.
-To do that, the code in MyLib.pm stays the same as described above, and you
-simply add to your module (.vp file) the following lines:
-<pre>
-//; use MyLib;
-//; push (@ISA, "MyLib");
-</pre>
-</li>
-
-<li>
-<b> (Only Do If You Know What You're Doing -- None Selective Inheritance via @ISA) </b>
-In rare cases, you will want all your modules (.vp files) to inherit some function or
-method from MyLib.pm. In order to do that, we force the UniqueModule (which is the base
-class of all Genesis2 modules) to inherit from the MyLib package. Then, each and every
-module in Genesis would be able to call <i>$self->methodName(args)</i>.
-To activate this inheritance your MyLib.pm code should read as follows:
-<pre>
-package MyLib;
-use warnings;
-use strict;
-use vars qw($VERSION @ISA @EXPORT @EXPORT_OK);
-use Exporter;
-@ISA = qw(Exporter);
-$VERSION = '1.00';
-@EXPORT = qw(funcName methodName anotherMethodName);
-@EXPORT_OK = qw();
-push (@Genesis2::UniqueModule::ISA, qw(MyLib));                        <---
-
-sub funcName {...}
-sub methodName {...}
-sub anotherMethodName {...}
-</pre>
-In addition, you need to 'use' MyLib by either calling "//; use MyLib;"
-in any one of your modules (.vp) file, or using the command line flag
-"<i>-perl_modules MyLib</i>" as described [[Genesis2#Auxiliary|here]].
-</li>
-</ol>
-
-= Behind The Genesis2 Curtain =
-== The Genesis2::Manager and Genesis2::UniqueModule Objects ==
-One day I'll find the time to write this. Not today though :-))
-
-[[User:Shacham|Shacham]] 14:33, 11 March 2011 (PST)
