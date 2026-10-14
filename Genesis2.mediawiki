@@ -52,13 +52,13 @@ This is perl 5, version XXX...
 </pre>
 (Our development environment currently uses version 5.34.)
 
-== Python Install
+== Python Install ==
 If you have Python3 installed on your system, you can simply do a pip install, e.g.
 <pre>
 python3 -m pip install Genesis2
 </pre>
 
-=== DIY Install
+== DIY Install ==
 If you prefer not to use pip, installing from scratch is a simple three-step process:
 <ol>
 <li>Choose an installation directory e.g. `/tmp/Genesis2` or `/usr/share/Genesis2`</li>
@@ -76,7 +76,7 @@ If you prefer not to use pip, installing from scratch is a simple three-step pro
   export PYTHONPATH="$GENESIS_HOME/PythonLibs:$PYTHONPATH"
 </pre>
 
-== Verify your installation
+== Verify your installation ==
 
 Once Genesis2 has been installed, you should be able to do this from your command prompt:
 <pre>
@@ -133,10 +133,10 @@ Once Genesis2 has been installed, you should be able to do this from your comman
 
 == <span id="StanfordMachines">Working On Stanford Machines</span> ==
 
-<pre>
-WARNING GENESIS VERSIONS AVAILABLE THROUGH THIS METHOD ARE *VERY OLD*
-YOU SHOULD INSTEAD PROBABLY INSTALL THE LATEST VERSION USING PYTHON OR DIY METHODS ABOVE...
-</pre>
+<b>
+WARNING GENESIS VERSIONS AVAILABLE THROUGH THIS METHOD ARE *VERY OLD*...YOU<br/>
+SHOULD INSTEAD PROBABLY INSTALL THE LATEST VERSION USING PYTHON OR DIY METHODS ABOVE...<br/>
+</b>
 
 Genesis2 is available at Stanford through the common ''module load'' system just like any other cad tool.
 Simply initialize the tool for your favorite shell (e.g. bash, csh, etc) and load genesis2 like so
@@ -148,10 +148,10 @@ module load base
 module load genesis2
 </pre>
 
-<pre>
-WARNING GENESIS VERSIONS AVAILABLE THROUGH THIS METHOD ARE *VERY OLD*
-YOU SHOULD INSTEAD PROBABLY INSTALL THE LATEST VERSION USING PYTHON OR DIY METHODS ABOVE...
-</pre>
+<b>
+WARNING GENESIS VERSIONS AVAILABLE THROUGH THIS METHOD ARE *VERY OLD*...YOU<br/>
+SHOULD INSTEAD PROBABLY INSTALL THE LATEST VERSION USING PYTHON OR DIY METHODS ABOVE...<br/>
+</b>
 
 <!-- ------------------------------------------------------------------------
 Meanwhile, you can access Genesis2 via the public Stanford GUI
@@ -189,21 +189,17 @@ apt-get install libpar-perl
 #* Alternatively you can also follow the instructions here: [http://perl.jonallen.info/writing/articles/install-perl-modules-without-root "Installing Perl modules without root access"]. This webpage shows how to create a <tt>local::lib</tt>, which lets you install distributions from CPAN into your home directory. This means you won't need root access, and ensures that anything you install will not interfere with the either the system Perl or any other users.
 # Open a CPAN shell: 
 #: <pre> perl -MCPAN -e shell</pre>
-# Install a package
-## Example 1: Install the library ''XML::SAX'' (required by ''XML::Simple''), then install ''XML::Simple.'' Make sure to answer ''yes'' for installing all library dependencies!
-##: <pre> cpan> install XML::SAX </pre>
-##: <pre> cpan> install XML::Simple </pre>
-## Example 2: Install the library ''PAR::Packer''
-##: <pre> cpan> install PAR::Packer </pre>
+# Install a package, example 1: Install the library ''XML::SAX'' (required by ''XML::Simple''), then install ''XML::Simple.'' Make sure to answer ''yes'' for installing all library dependencies!
+#: <pre>cpan> install XML::SAX</pre>
+#: <pre>cpan> install XML::Simple</pre>
+# Install a package, example 2: Install the library ''PAR::Packer''
+#: <pre>cpan> install PAR::Packer</pre>
 
 = Genesis2 File Types =
-
 See separate page [[Genesis2 File Types]]
 
 = Source Code Structure For Using Genesis2 =
-
 See separate page [[Source Code Structure]]
-
 
 = A Word About Genesis2 Elaboration Order And Parameterization =
 
