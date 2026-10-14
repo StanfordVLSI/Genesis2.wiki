@@ -68,10 +68,10 @@ The GUI is a convenient graphical user interface with which to generate chips fr
 * [[Genesis2SchemaXSD| Schema page]]
 * [[PythonXMLCrawler| Python library to crawl the output XML ]]
 
+<!--
 = Be Part of the Genesis2 User Community! =
 * [[EmailList | Join Our Email List]]
 
-<!--
 == Accessing the Genesis2 Wiki ==
 * [[Special:UserLogin|Login|Create User Account]] -- You can modify the wiki if you have an account, otherwise it is read only.  If you are new to this wiki and want or need an account, email one of the following Wiki administrators and ask for one:
 
