@@ -34,13 +34,13 @@ Comments are welcome: Ofer Shacham, [[files/ShachamAtStanfordDotEdu.jpg | Ofer S
 
 = Download and Install =
 
-<!-- ----------------------------------------------------------
-The following are instructions for installing genesis2 on your
-machine. If you're at Stanford however, skip this section and
-[[Genesis2#working-on-stanford-machines| read this instead]]
------------------------------------------------------------- -->
+<!--
+XXX The following are instructions for installing genesis2 on your
+XXX machine. If you're at Stanford however, skip this section and
+XXX [[Genesis2#working-on-stanford-machines| read this instead]]
+XXX -->
 
-== Requirements ==
+== Requirements: Linux, Perl 5 ==
 
 Genesis2 assumes a Linux environment, e.g. we currently use "Ubuntu 22.04.5 LTS."
 
@@ -131,27 +131,24 @@ XXX </pre>
 XXX </li>
 ------------------------------------------------------------------------ -->
 
-== <span id="StanfordMachines">Working On Stanford Machines</span> ==
-
-<b>
-WARNING GENESIS VERSIONS AVAILABLE THROUGH THIS METHOD ARE *VERY OLD*...YOU<br/>
-SHOULD INSTEAD PROBABLY INSTALL THE LATEST VERSION USING PYTHON OR DIY METHODS ABOVE...<br/>
-</b>
-
-Genesis2 is available at Stanford through the common ''module load'' system just like any other cad tool.
-Simply initialize the tool for your favorite shell (e.g. bash, csh, etc) and load genesis2 like so
-<pre>
-source /cad/modules/tcl/init/bash
-module help
-module avail  # (Resulting list should include genesis2) 
-module load base
-module load genesis2
-</pre>
-
-<b>
-WARNING GENESIS VERSIONS AVAILABLE THROUGH THIS METHOD ARE *VERY OLD*...YOU<br/>
-SHOULD INSTEAD PROBABLY INSTALL THE LATEST VERSION USING PYTHON OR DIY METHODS ABOVE...<br/>
-</b>
+<!-- ------------------------------------------------------------------------------
+XXX == <span id="StanfordMachines">Working On Stanford Machines</span> ==
+XXX 
+XXX <b>
+XXX WARNING GENESIS VERSIONS AVAILABLE THROUGH THIS METHOD ARE *VERY OLD*...YOU<br/>
+XXX SHOULD INSTEAD PROBABLY INSTALL THE LATEST VERSION USING PYTHON OR DIY METHODS ABOVE...<br/>
+XXX </b>
+XXX 
+XXX Genesis2 is available at Stanford through the common ''module load'' system just like any other cad tool.
+XXX Simply initialize the tool for your favorite shell (e.g. bash, csh, etc) and load genesis2 like so
+XXX <pre>
+XXX source /cad/modules/tcl/init/bash
+XXX module help
+XXX module avail  # (Resulting list should include genesis2) 
+XXX module load base
+XXX module load genesis2
+XXX </pre>
+---------------------------------------------------------------------------- -->
 
 <!-- ------------------------------------------------------------------------
 XXX Meanwhile, you can access Genesis2 via the public Stanford GUI
@@ -161,10 +158,10 @@ XXX your own Stewie standalone GUI]].
 ---------------------------------------------------------------------------- -->
 
 
-<!-- ------------------------------------------------------------------------ -->
-
 = Getting Started With Genesis2 =
+
 == Setting Your Environment ==
+
 === Missing Perl Libraries? ===
 
 Genesis2 is written in Perl. However not all Linux distributions are
