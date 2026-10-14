@@ -48,7 +48,7 @@ Download the tar ball, then follow the installation instructions.
 = Creating Chip Generators Using Genesis2 =
 
 Use '''Genesis2''' to create your own chip generator (see below).<br>
-Use '''the Genesis2 GUI''' to generate chips (see below).
+<!-- Use '''the Genesis2 GUI''' to generate chips (see below). -->
 
 == Genesis2 ==
 * [[Genesis2| <b>Genesis2 User Guide</b>]] 
@@ -58,32 +58,16 @@ Use '''the Genesis2 GUI''' to generate chips (see below).
 * [[Genesis2ToDo| Genesis2 To Do List]]
 
 
-== The Genesis2 GUI ==
-The GUI is a convenient graphical user interface with which to generate chips from Genesis2-based chip generators.  It comes free with the Genesis2 distribution.
-* [[Interactive Genesis2 GUI | Interactive Genesis2 GUI (Documentation)]]
-* [http://www-vlsi.stanford.edu/genesis Interactive Genesis2 GUI (Try it!)]
-* [http://genesis2.stanford.edu/mediawiki/index.php/GUI_Links Complete list of GUI-related links].
+<!--
+XXX == The Genesis2 GUI ==
+XXX The GUI is a convenient graphical user interface with which to generate chips
+XXX from Genesis2-based chip generators.  It comes free with the Genesis2 distribution.
+XXX * [[Interactive Genesis2 GUI | Interactive Genesis2 GUI (Documentation)]]
+XXX * [http://www-vlsi.stanford.edu/genesis Interactive Genesis2 GUI (Try it!)]
+XXX * [http://genesis2.stanford.edu/mediawiki/index.php/GUI_Links Complete list of GUI-related links].
+-->
 
 == Interfacing with Genesis2 ==
 * [[Genesis2SchemaXSD| Schema page]]
 * [[PythonXMLCrawler| Python library to crawl the output XML ]]
 
-<!--
-= Be Part of the Genesis2 User Community! =
-* [[EmailList | Join Our Email List]]
-
-== Accessing the Genesis2 Wiki ==
-* [[Special:UserLogin|Login|Create User Account]] -- You can modify the wiki if you have an account, otherwise it is read only.  If you are new to this wiki and want or need an account, email one of the following Wiki administrators and ask for one:
-
-  [[file/Shacham_email.jpg | Ofer Shacham]] - [[file/SteveAtStanfordDotEdu.jpg | Steve Richardson]] - [[file/WachsAtStanfordDotEdu.jpg | Megan Wachs]]
-
-
-===About This Mediawiki Installation===
-Consult the [http://meta.wikimedia.org/wiki/Help:Contents User's Guide] for information on using the wiki software.
-
-
-=== Getting started with MediaWiki ===
-* [http://www.mediawiki.org/wiki/Manual:Configuration_settings Configuration settings list]
-* [http://www.mediawiki.org/wiki/Manual:FAQ MediaWiki FAQ]
-* [https://lists.wikimedia.org/mailman/listinfo/mediawiki-announce MediaWiki release mailing list]
--->

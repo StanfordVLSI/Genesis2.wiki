@@ -91,44 +91,44 @@ Once Genesis2 has been installed, you should be able to do this from your comman
 </pre>
 
 <!-- --------------------------------------------------------------------------------------------------------------
-# <li> Now you should see a folder named <tt>r#####/Genesis2Tools</tt> that contains various sub-folders including:
-#      <tt>bin</tt>, <tt>demo</tt>, <tt>gui</tt>, <tt>Info</tt>, <tt>PythonLibs</tt> and <tt>PerlLibs</tt>.
-#      The demo contains a few small design examples for you to play with/get started, including makefiles. </li>
-# 
-# <li> Add Genesis2 (and GUI) to your execution path, and some key libraries that it uses:
-#      simply type (or add to the end of your .cshrc file)
-# <pre>
-#   % setenv GENESIS_HOME "$GENESIS/r#####/Genesis2Tools"
-#   % set path=($GENESIS_HOME/bin $GENESIS_HOME/gui/bin $path)
-#   % setenv PERL5LIB "$PERL5LIB":$GENESIS_HOME/PerlLibs/ExtrasForOldPerlDistributions
-# </pre> </li>
-# 
-# <li>
-# To build a private standalone GUI (easy!)
-# [[StewieTheStandaloneGUI#Offsite_procedure_for_installing_and_running_Stewie|follow this link]]
-# and/or simply do the following:
-# <pre>
-#   % $GENESIS_HOME/gui/bin/stewie start ~/mystewie
-# </pre>
-# 
-# * If your local perl distribution lacks HTTP libraries, stewie might complain.
-# To fix this, you can either install HTTP via CPAN (for Perl wizards only!)
-# or you can use the CPAN included with the GUI distribution, as shown below.
-# Note: code has been added recently such that <i>you should never have to do this,</i>
-# so feel free to complain if it happens :)
-# <pre>
-#   % setenv PERL5LIB "$PERL5LIB":$GENESIS_HOME/gui/configs/install/perlfiles
-# </pre>
-# </li>
-# 
-# <li>
-# To build a public GUI that runs on your company's server (harder),
-# [[Original_GUI_Installation_Details|follow this link]]
-# and/or you can try simply running the install script:
-# <pre>
-#   % $GENESIS_HOME/gui/configs/install/INSTALL.sh
-# </pre>
-# </li>
+XXX <li> Now you should see a folder named <tt>r#####/Genesis2Tools</tt> that contains various sub-folders including:
+XXX      <tt>bin</tt>, <tt>demo</tt>, <tt>gui</tt>, <tt>Info</tt>, <tt>PythonLibs</tt> and <tt>PerlLibs</tt>.
+XXX      The demo contains a few small design examples for you to play with/get started, including makefiles. </li>
+XXX 
+XXX <li> Add Genesis2 (and GUI) to your execution path, and some key libraries that it uses:
+XXX      simply type (or add to the end of your .cshrc file)
+XXX <pre>
+XXX   % setenv GENESIS_HOME "$GENESIS/r#####/Genesis2Tools"
+XXX   % set path=($GENESIS_HOME/bin $GENESIS_HOME/gui/bin $path)
+XXX   % setenv PERL5LIB "$PERL5LIB":$GENESIS_HOME/PerlLibs/ExtrasForOldPerlDistributions
+XXX </pre> </li>
+XXX 
+XXX <li>
+XXX To build a private standalone GUI (easy!)
+XXX [[StewieTheStandaloneGUI#Offsite_procedure_for_installing_and_running_Stewie|follow this link]]
+XXX and/or simply do the following:
+XXX <pre>
+XXX   % $GENESIS_HOME/gui/bin/stewie start ~/mystewie
+XXX </pre>
+XXX 
+XXX * If your local perl distribution lacks HTTP libraries, stewie might complain.
+XXX To fix this, you can either install HTTP via CPAN (for Perl wizards only!)
+XXX or you can use the CPAN included with the GUI distribution, as shown below.
+XXX Note: code has been added recently such that <i>you should never have to do this,</i>
+XXX so feel free to complain if it happens :)
+XXX <pre>
+XXX   % setenv PERL5LIB "$PERL5LIB":$GENESIS_HOME/gui/configs/install/perlfiles
+XXX </pre>
+XXX </li>
+XXX 
+XXX <li>
+XXX To build a public GUI that runs on your company's server (harder),
+XXX [[Original_GUI_Installation_Details|follow this link]]
+XXX and/or you can try simply running the install script:
+XXX <pre>
+XXX   % $GENESIS_HOME/gui/configs/install/INSTALL.sh
+XXX </pre>
+XXX </li>
 ------------------------------------------------------------------------ -->
 
 == <span id="StanfordMachines">Working On Stanford Machines</span> ==
@@ -154,15 +154,15 @@ SHOULD INSTEAD PROBABLY INSTALL THE LATEST VERSION USING PYTHON OR DIY METHODS A
 </b>
 
 <!-- ------------------------------------------------------------------------
-Meanwhile, you can access Genesis2 via the public Stanford GUI
-[http://vlsiweb.stanford.edu/genesis here]
-and/or
-[[StewieTheStandaloneGUI#Quick_.28Stanford-specific.29_summary_of_Stewie_installation_and_startup_options|start
-your own Stewie standalone GUI]].
+XXX Meanwhile, you can access Genesis2 via the public Stanford GUI
+XXX [http://vlsiweb.stanford.edu/genesis here] and/or
+XXX [[StewieTheStandaloneGUI#Quick_.28Stanford-specific.29_summary_of_Stewie_installation_and_startup_options|start
+XXX your own Stewie standalone GUI]].
 ---------------------------------------------------------------------------- -->
 
 
 <!-- ------------------------------------------------------------------------ -->
+
 = Getting Started With Genesis2 =
 == Setting Your Environment ==
 === Missing Perl Libraries? ===
@@ -324,12 +324,15 @@ Auxiliary Options:
    [-license file]              # Pointer to license file
 </pre>
 
-== Graphical User Interface and Demo ==
-
-* [http://www-vlsi.stanford.edu/genesis Click here for interactive chip generator GUI and demo based on Genesis2.]
-* [[Interactive-Genesis2-GUI | Documentation for the GUI]]
+<!--
+XXX == Graphical User Interface and Demo ==
+XXX 
+XXX * [http://www-vlsi.stanford.edu/genesis Click here for interactive chip generator GUI and demo based on Genesis2.]
+XXX * [[Interactive-Genesis2-GUI | Documentation for the GUI]]
+-->
 
 <!-- ------------------------------------------------------------------------ -->
+
 = Extending Genesis2 With Homemade Perl Libraries =
 
 One of the best things about using Perl as the language on top of Verilog,
