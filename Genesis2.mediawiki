@@ -34,11 +34,11 @@ Comments are welcome: Ofer Shacham, [[files/ShachamAtStanfordDotEdu.jpg | Ofer S
 
 = Download and Install =
 
-<!- ----------------------------------------------------------
+<!-- ----------------------------------------------------------
 The following are instructions for installing genesis2 on your
 machine. If you're at Stanford however, skip this section and
 [[Genesis2#working-on-stanford-machines| read this instead]]
------------------------------------------------------------- ->
+------------------------------------------------------------ -->
 
 == Requirements ==
 
@@ -139,27 +139,30 @@ YOU SHOULD INSTEAD PROBABLY INSTALL THE LATEST VERSION USING PYTHON OR DIY METHO
 </pre>
 
 Genesis2 is available at Stanford through the common ''module load'' system just like any other cad tool.
-To load Genesis2 do the following:
-
-<ol><li> If you have not already done so, source the module loader by typing: 
+Simply initialize the tool for your favorite shell (e.g. bash, csh, etc) and load genesis2 like so
 <pre>
-source /cad/modules/tcl/init/<yourFavoriteShell>  
-</pre></li>
-<li> Load the Genesis2 module
-<pre>module load genesis2</pre></li>
-</ol>
+source /cad/modules/tcl/init/bash
+module help
+module avail  # (Resulting list should include genesis2) 
+module load base
+module load genesis2
+</pre>
 
-That's it. You are good to go.
+<pre>
+WARNING GENESIS VERSIONS AVAILABLE THROUGH THIS METHOD ARE *VERY OLD*
+YOU SHOULD INSTEAD PROBABLY INSTALL THE LATEST VERSION USING PYTHON OR DIY METHODS ABOVE...
+</pre>
 
-<!- ------------------------------------------------------------------------
+<!-- ------------------------------------------------------------------------
 Meanwhile, you can access Genesis2 via the public Stanford GUI
 [http://vlsiweb.stanford.edu/genesis here]
 and/or
 [[StewieTheStandaloneGUI#Quick_.28Stanford-specific.29_summary_of_Stewie_installation_and_startup_options|start
 your own Stewie standalone GUI]].
----------------------------------------------------------------------------- ->
+---------------------------------------------------------------------------- -->
 
-<!- ------------------------------------------------------------------------ ->
+
+<!-- ------------------------------------------------------------------------ -->
 = Getting Started With Genesis2 =
 == Setting Your Environment ==
 === Missing Perl Libraries? ===
@@ -172,24 +175,25 @@ need to do anything. So far, libraries that I have seen missing
 include ''XML::Simple'' and ''PAR'' and their dependencies.
 
 All the libraries used in Genesis2 are freely available from [http://search.cpan.org/ CPAN].
-To install these libraries simply follow the steps below.
+On an Ubuntu system, you can simply do an "apt-get install."
+Otherwise, you can install using a more generic method. Both ways are described below
 
 ==== Ubuntu (requires root/sudo permission) ====
-::<pre>apt-get install libxml-simple-perl</pre>
-::<pre>apt-get install libpar-perl</pre>
-
+```
+apt-get install libxml-simple-perl
+apt-get install libpar-perl
+```
 ==== Generic Method ====
 # Login as root
-#* If you cannot login as root you may also install these modules locally, but you first need a your cpan distribution to be 1.9463. 
-#* Alternatively you can also follow the instructions here: [http://perl.jonallen.info/writing/articles/install-perl-modules-without-root "Installing Perl modules without root access"]. This webpage teaches how to create a <tt>local::lib</tt>, which sets everything up so you can install distributions from CPAN into your home directory. This means you won't need root access, and ensures that anything you install will not interfere with the either the system Perl or any other users.
+#* If you cannot login as root you may also install these modules locally, but your cpan distribution might need to be 1.9463. 
+#* Alternatively you can also follow the instructions here: [http://perl.jonallen.info/writing/articles/install-perl-modules-without-root "Installing Perl modules without root access"]. This webpage shows how to create a <tt>local::lib</tt>, which lets you install distributions from CPAN into your home directory. This means you won't need root access, and ensures that anything you install will not interfere with the either the system Perl or any other users.
 # Open a CPAN shell: 
 #: <pre> perl -MCPAN -e shell</pre>
-# Install a package:
-## Example 1: Install the library ''XML::SAX'' (required by ''XML::Simple''). Make sure to answer ''yes'' for installing all library dependencies!
+# Install a package
+## Example 1: Install the library ''XML::SAX'' (required by ''XML::Simple''), then install ''XML::Simple.'' Make sure to answer ''yes'' for installing all library dependencies!
 ##: <pre> cpan> install XML::SAX </pre>
-##: Install the library ''XML::Simple''
 ##: <pre> cpan> install XML::Simple </pre>
-## Example 2: Or Install the library ''PAR::Packer''
+## Example 2: Install the library ''PAR::Packer''
 ##: <pre> cpan> install PAR::Packer </pre>
 
 = Genesis2 File Types =
@@ -252,7 +256,7 @@ Important notes:
 * Please don't use weird parameters like "assign my_signal = your_signal". Try to make the leaf elements of any parameter simple strings or scalars.
 * For security reasons, parameters can only be composed out of alphanumeric characters, plus a few other characters like arithmetic +-/*, spaces, etc. No ; (semicolon) and no (parenthesis) and no {curly-braces}.
 
-<!- ------------------------------------------------------------------------ ->
+<!-- ------------------------------------------------------------------------ -->
 = Invoking The Genesis2 Tool =
 
 If you followed the [[Genesis2#Installing_Genesis2|installation instructions]],
@@ -329,7 +333,7 @@ Auxiliary Options:
 * [http://www-vlsi.stanford.edu/genesis Click here for interactive chip generator GUI and demo based on Genesis2.]
 * [[Interactive-Genesis2-GUI | Documentation for the GUI]]
 
-<- ------------------------------------------------------------------------ ->
+<!-- ------------------------------------------------------------------------ -->
 = Extending Genesis2 With Homemade Perl Libraries =
 
 One of the best things about using Perl as the language on top of Verilog,
