@@ -37,13 +37,15 @@ You might need to do this:
 
 Also see [[Genesis2#Installing_Genesis2 | Genesis2 installation instructions]]
 
-== Tarball ==
-
-Download the tar ball, then follow the installation instructions.
-
-* [https://github.com/StanfordVLSI/Genesis2/blob/master/tarball/r11879-bsd.tar.bz2 Genesis2 tar ball (Github)]
-* [http://171.64.100.57/mediawiki/index.php/File:R11879-bsd.tar.bz2 Genesis2 tar ball (Stanford)]
-* [[Genesis2#Installing_Genesis2 | Genesis2 installation instructions]]
+<!-- NO MORE TARBALL
+XXX == Tarball ==
+XXX 
+XXX Download the tar ball, then follow the installation instructions.
+XXX 
+XXX * [https://github.com/StanfordVLSI/Genesis2/blob/master/tarball/r11879-bsd.tar.bz2 Genesis2 tar ball (Github)]
+XXX * [http://171.64.100.57/mediawiki/index.php/File:R11879-bsd.tar.bz2 Genesis2 tar ball (Stanford)]
+XXX * [[Genesis2#Installing_Genesis2 | Genesis2 installation instructions]]
+XXX -->
 
 = Creating Chip Generators Using Genesis2 =
 
