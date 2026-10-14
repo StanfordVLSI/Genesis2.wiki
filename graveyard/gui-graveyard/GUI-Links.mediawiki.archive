@@ -1,0 +1,30 @@
+'''[http://genesis2.stanford.edu/mediawiki/index.php/Main_Page Genesis2 Main Page].'''
+
+'''[http://genesis2.stanford.edu/mediawiki/index.php/Main_Page#The_Genesis2_GUI Main-Page GUI info].'''
+
+
+'''GUI Documentation'''
+* [http://genesis2.stanford.edu/mediawiki/index.php/Interactive_Genesis2_GUI Interactive Genesis2 GUI] - Describes the GUI, including both <i>original GUI</i> and <i>Stewie.</i>
+
+* [http://genesis2.stanford.edu/mediawiki/index.php/StewieTheStandaloneGUI Stewie the Standalone GUI]
+
+* [http://genesis2.stanford.edu/mediawiki/index.php/Original_GUI_Installation_Details Original-GUI installation details]
+
+* <i>Deprecated Links</i>
+** <small>https://www-vlsi.stanford.edu/mediawiki/index.php/CG/GUI</small>
+
+'''Where to interact with a live GUI'''
+* [http://www-vlsi.stanford.edu/genesis Stanford official public GUI (vlsiweb:genesis)]
+* [http://www-vlsi.stanford.edu/genesis_dev_sr Development version (vlsiweb:genesis_dev_sr)]
+* [http://kiwi.stanford.edu:8081     kiwi:8081 (stewie - live as of 6/2012)]
+* [http://neva-2.stanford.edu:8080 neva-2:8080 (stewie - live as of 6/2012)]
+* Where is CMU GUI?
+
+'''GUI Maintenance'''
+* [[GUI To-Do List]] <b>=====></b> [[GUI Done List]].
+* [http://aegir.stanford.edu/bugzilla/buglist.cgi?quicksearch=GUI&component=GUI Bugzilla: all bugs]
+* [http://aegir.stanford.edu/bugzilla/show_bug.cgi?id=725 Bugzilla: Bug 725 (fixed)]
+* [[GUI Source Code Guide]]
+
+'''GUI Links'''
+* [http://genesis2.stanford.edu/mediawiki/index.php/GUI_Links Complete list of GUI-related links].
