@@ -20,11 +20,8 @@ I added two design examples with makefile etc. One is just the design example th
 
 * I still plan to work out some small demo based on your code but that might take a little longer. (unless by the time I get to do that you already tell me that everything is working perfectly ;-))
 
-You will notice that Genesis2 interfaces with the world through an XML config file. That’s the interface that our GUI uses. I’ll send the GUI once we can package it nicely but we are still working out some bugs. Meanwhile, you will see that this XML is also easily changeable manually (XML parsing/dumping libraries exist in pretty much every language if you want to simply connect it to your existing GUI).
-
-If you have any problems, please feel absolutely free to email or call me (xxx-xxx-xxxx). Any feedback would be greatly appreciated.
-
-Ofer
+You will notice that Genesis2 interfaces with the world through an XML config file,
+which is easily changeable for creating your own custom configuration.
 
 == I get "make: vcs: Command not found" when I type "make clean run" ==
 
@@ -50,40 +47,43 @@ We now have a makefile that supports mentor tools. You will still need to do wha
 
 Since the makefile now supports both environments, you need to do: ‘make clean run SIM_ENGINE=mentor’ (i.e. add SIM_ENGINE=mentor to whatever make command you are using).
 
-== Can genesis produce a GUI for me automatically? ==
-
-'''Q.''' Can genesis produce the GUI (graphical user interface) for me automatically?  I want a graphical user interface for the students in my advisor's class, so they can make experiments on my design. Is it possible/easy to do that?
-
-'''A.''' Aha, excellent question. So remember, what we wanted to do was make it easier and standardize for people to make generators, right?
-
-So with this in mind, we created the XML as genesis’ interface to the world, with a simple and standard schema. Our gui is completely independent of genesis---it reads the xml-out and draws that on the screen. It does not know (or care)if this is xml for a Pentium or an FFT. All it needs is to know the location of the source code (the .vp files). It then shows all the <Parameters> (hierarchically) and makes them available for users to tweak. It also shows the <ImmutableParameters> but does not let users tweak them.
-
-You can see a couple of examples at http://www-vlsi.stanford.edu/ig/.  Here is one:
-
-<pre>
-* Click on “(Real-ish) CMP Generator.”
-
-* Click on DUT and look for processors – there is only one and it is called p0.
-
-* Click “up” (don’t hit the back arrow!)
-
-* Change the number of processors to 3 and click on submit.
-
-* Click on DUT.
-
-* Now there are p0, p1 and p2 (there are also a bunch of other 
-modules like I- and D-caches etc).
-
-* Click on rf (register file). This is much like the regfile that 
-I sent you in the example. You can now change its base address etc. 
-Genesis will uniquify it and rename modules and files etc.
-</pre>
-
-See http://genesis2.stanford.edu/mediawiki/index.php/InteractiveGenesis2GUI for more information on how to install and use the GUI on your own local machine.
+<!-- NO MORE GUI
+XXX == Can genesis produce a GUI for me automatically? ==
+XXX 
+XXX '''Q.''' Can genesis produce the GUI (graphical user interface) for me automatically?  I want a graphical user interface for the students in my advisor's class, so they can make experiments on my design. Is it possible/easy to do that?
+XXX 
+XXX '''A.''' Aha, excellent question. So remember, what we wanted to do was make it easier and standardize for people to make generators, right?
+XXX 
+XXX So with this in mind, we created the XML as genesis’ interface to the world, with a simple and standard schema. Our gui is completely independent of genesis---it reads the xml-out and draws that on the screen. It does not know (or care)if this is xml for a Pentium or an FFT. All it needs is to know the location of the source code (the .vp files). It then shows all the <Parameters> (hierarchically) and makes them available for users to tweak. It also shows the <ImmutableParameters> but does not let users tweak them.
+XXX 
+XXX You can see a couple of examples at http://www-vlsi.stanford.edu/ig/.  Here is one:
+XXX 
+XXX <pre>
+XXX * Click on “(Real-ish) CMP Generator.”
+XXX 
+XXX * Click on DUT and look for processors – there is only one and it is called p0.
+XXX 
+XXX * Click “up” (don’t hit the back arrow!)
+XXX 
+XXX * Change the number of processors to 3 and click on submit.
+XXX 
+XXX * Click on DUT.
+XXX 
+XXX * Now there are p0, p1 and p2 (there are also a bunch of other 
+XXX modules like I- and D-caches etc).
+XXX 
+XXX * Click on rf (register file). This is much like the regfile that 
+XXX I sent you in the example. You can now change its base address etc. 
+XXX Genesis will uniquify it and rename modules and files etc.
+XXX </pre>
+XXX 
+XXX See http://genesis2.stanford.edu/mediawiki/index.php/InteractiveGenesis2GUI for more information on how to install and use the GUI on your own local machine.
+-->
 
 == How can I change parameters on-the-fly, from outside the chip generator? ==
 
-'''A.''' Small tip: in many cases, a parameter is local to a module and does not change its interface. In these cases, it sometimes makes sense to add the parameter but to NOT bind it at instantiation (i.e. in the ‘generate’ call). When you do that, this parameter can be controlled from the outside by the XML configuration (and eventually by the gui).
+'''A.''' Small tip: in many cases, a parameter is local to a module and does not change its interface. In these cases, it sometimes makes sense to add the parameter but to NOT bind it at instantiation (i.e. in the ‘generate’ call).
+When you do that, this parameter can be controlled from the outside by the XML configuration.
 
 (Of course, you can always just propagate the parameter to the top level and control it from there if you find that more convenient.)
 
@@ -112,7 +112,8 @@ from one module to another: module A uses force_param to declare something.
 Module B uses $A->get_param to read that. )
 </pre>
 
-To make life easy and also to interact with the gui, genesis also dumps out (optional) a complete xml of the hierarchy. In the example makefiles these would be the “-hierarchy wallace.xml” for the wallace tree (I should probably fix that), and “-hierarchy $(GENESIS_HIERARCHY)” for the regfile. The output XML is a superset of the input xml because:
+To make life easy, genesis also dumps out (optional) a complete xml of the hierarchy.
+In the example makefiles these would be the “-hierarchy wallace.xml” for the wallace tree (I should probably fix that), and “-hierarchy $(GENESIS_HIERARCHY)” for the regfile. The output XML is a superset of the input xml because:
 
 * For the input xml, you only need to specify modules that you care about and parameters that you want to override. The output XML contains all the modules and all the parameters. Whether override-able or not.
 
@@ -153,7 +154,8 @@ In the Wallace tree, all parameters were bound at instantiation. In the regfile,
        </DataIn_reg>
 </pre>
 
-Note that the ‘FLOP_DEFAULT’ param is the only one that is not bound, so genesis identifies it and puts it on the <Parameters> list. All other properties of the flop were bound at instantiation so those are on the <ImmutableParameters> list. This way I can (either manually or through the gui) tweak the value of each and every parameter individually. Makes sense?
+Note that the ‘FLOP_DEFAULT’ param is the only one that is not bound, so genesis identifies it and puts it on the <Parameters> list. All other properties of the flop were bound at instantiation so those are on the <ImmutableParameters> list.
+This way I can tweak the value of each and every parameter individually. Makes sense?
    
 Having said all that, I could have created a default value parameter for each flop at the top level and then propagate it to the flops through the code. Then those default values would have been immutable in the flop, but then they would be override-able at the top level (i.e. they would show up in the <Parameters> list at the <top> item of the XML.
 ----
